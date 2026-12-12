@@ -302,5 +302,80 @@ const snapshot = {
 };
 
 const fs = await import('node:fs');
+
+// previous snapshot is read BEFORE it is overwritten, so the signal log can diff
+let prevSnap = null;
+try { prevSnap = JSON.parse(fs.readFileSync('data/checks.json', 'utf8')); } catch (e) {}
+
+// growth history: one dated point per day, feeding the momentum charts
+const today = new Date().toISOString().slice(0, 10);
+let history = [];
+try { const h = JSON.parse(fs.readFileSync('data/history.json', 'utf8')); if (Array.isArray(h)) history = h; } catch (e) {}
+const point = {
+  date: today, at: snapshot.checked_at, answer,
+  visits: snapshot.stats ? (snapshot.stats.visits ?? null) : null,
+  members: snapshot.stats ? (snapshot.stats.members ?? null) : null,
+  playing: snapshot.stats ? (snapshot.stats.playing ?? null) : null,
+  favs: snapshot.stats ? (snapshot.stats.favs ?? null) : null
+};
+const hi = history.findIndex(h => h.date === today);
+if (hi >= 0) history[hi] = point; else history.push(point);
+history.sort((a, b) => (a.date < b.date ? -1 : 1));
+if (history.length > 180) history = history.slice(-180);
+
+function spanDelta(key){
+  const pts = history.filter(x => x[key] != null);
+  if (pts.length < 2) return null;
+  const days = Math.max(1, Math.round((new Date(pts[pts.length - 1].date) - new Date(pts[0].date)) / 86400000));
+  const delta = pts[pts.length - 1][key] - pts[0][key];
+  return { delta, perDay: Math.round(delta / days), days, from: pts[0][key], to: pts[pts.length - 1][key] };
+}
+snapshot.momentum = { since: history[0].date, points: history.length, visits: spanDelta('visits'), members: spanDelta('members') };
+
 fs.writeFileSync('data/checks.json', JSON.stringify(snapshot, null, 2));
-console.log(`answer=${answer} ${yesCount}/${total} checks say yes; autoReady=${autoReady} (unavailable=${readiness.unavailable}); testing=${testing ? testing.status + ' (' + testing.universeCount + ' universes, ' + testing.flagged.length + ' flagged)' : 'unavailable'}; snapshot written.`);
+fs.writeFileSync('data/history.json', JSON.stringify(history, null, 2));
+
+// signal log: diff this run against the previous snapshot, record every real change
+const events = [];
+try { const e = JSON.parse(fs.readFileSync('data/events.json', 'utf8')); if (e && Array.isArray(e.events)) events.push(...e.events); } catch (e) {}
+const pushEvent = (kind, text) => { if (text) events.unshift({ at: snapshot.checked_at, kind, text }); };
+if (prevSnap){
+  const STATES = ['YEAH', 'YES', 'MAYBE', 'NO'];
+  if (prevSnap.answer && prevSnap.answer !== snapshot.answer && STATES.includes(prevSnap.answer) && STATES.includes(snapshot.answer)){
+    pushEvent('answer', 'The automatic answer moved from ' + prevSnap.answer + ' to ' + snapshot.answer + '.');
+  }
+  if (prevSnap.description && snapshot.description && prevSnap.description !== snapshot.description){
+    pushEvent('description', 'The Tableboard Studios group description changed on Roblox.');
+  }
+  if (prevSnap.testing && testing){
+    const prevIds = new Set(prevSnap.testing.knownIds || []);
+    const seenNew = new Set();
+    for (const g of (testing.games || [])){
+      if (!prevIds.has(g.id) && !seenNew.has(g.id)){ seenNew.add(g.id); pushEvent('universe', 'New universe on the studio group: "' + g.name + '".'); }
+    }
+    if (testing.devGroup && prevSnap.testing.devGroup){
+      const prevDevIds = new Set(prevSnap.testing.devGroup.knownIds || []);
+      for (const g of (testing.devGroup.flagged || [])){
+        if (g.newOne && !prevDevIds.has(g.id) && !seenNew.has(g.id)){ seenNew.add(g.id); pushEvent('devgroup', 'New universe on the dev group: "' + g.name + '".'); }
+      }
+    }
+  }
+  if (prevSnap.stats && snapshot.stats){
+    const memA = prevSnap.stats.members, memB = snapshot.stats.members;
+    if (memA != null && memB != null){
+      const a = Math.floor(memA / 1000), b = Math.floor(memB / 1000);
+      if (b > a) pushEvent('milestone', 'The Tableboard Studios group passed ' + (b * 1000).toLocaleString('en-US') + ' members.');
+    }
+    const visA = prevSnap.stats.visits, visB = snapshot.stats.visits;
+    if (visA != null && visB != null){
+      const a = Math.floor(visA / 100000), b = Math.floor(visB / 100000);
+      if (b > a) pushEvent('milestone', 'Cruise Ship Simulator passed ' + (b * 100000).toLocaleString('en-US') + ' visits.');
+    }
+  }
+  if (prevSnap.readiness && readiness && prevSnap.readiness.ready !== readiness.ready){
+    pushEvent('ready', readiness.ready ? 'A launch signal flipped on: a Project 2027 place is publicly playable.' : 'A launch signal flipped off again.');
+  }
+}
+while (events.length > 100) events.pop();
+fs.writeFileSync('data/events.json', JSON.stringify({ updated: snapshot.checked_at, events }, null, 2));
+console.log(`answer=${answer} ${yesCount}/${total} checks say yes; autoReady=${autoReady} (unavailable=${readiness.unavailable}); testing=${testing ? testing.status + ' (' + testing.universeCount + ' universes, ' + testing.flagged.length + ' flagged)' : 'unavailable'}; history=${history.length}d, signals=${events.length}; snapshot written.`);

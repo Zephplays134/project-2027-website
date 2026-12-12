@@ -28,3 +28,11 @@ Made by Roblox Tableboard Studios. Not affiliated with Roblox Corporation.
 ## Addon: the Dec 11 announcement
 
 The page carries the full next-project announcement from Lead Developer & CEO Bryce_TBS posted in the Tableboard Studios Discord on Dec 11, 2026: the real 6-second teaser video (`intro_v7.mp4`, a lighthouse in fog sweeping its beam over the sea with the TABLEBOARD STUDIOS title, set to music; autoplays muted, tap for sound), "Are you ready for our next project? We sure are!", credits to Senior Developers @gt_awsomejos and @Dxrq1, the @Game Development Pings tag, and the reaction counts. The live yes/no answer key and real-time Roblox data above it are unchanged.
+
+## Addon: growth & signals power pack (Dec 12, 2026)
+
+- **Momentum charts**: the automatic check records one data point per day into `data/history.json`; the page draws visits and members momentum with real growth rates.
+- **Signal log**: every change the checker catches (description edits, answer moves, new universes, member and visit milestones, launch-signal flips) is written to `data/events.json` and shown as a dated timeline.
+- **Universe radar**: every public universe under the studio group, live from Roblox, sortable and searchable, with players, visits and last-update columns.
+- **Speed**: a service worker (`sw.js`) precaches the page and serves instant repeat loads, with network-first refreshes for the data files.
+- The helper bot answers "how fast is the studio growing?" from the same history.
