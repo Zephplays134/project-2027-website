@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T18:02:27.735Z",
+  "checked_at": "2026-12-12T18:25:10.334Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -53,17 +53,112 @@
     ],
     "flagged": [],
     "status": "NO PUBLIC SIGNAL",
+    "readiness": {
+      "ready": false,
+      "unavailable": true,
+      "placeId": "107818503696653",
+      "placeName": "[TITLE UNAVAILABLE]",
+      "sellerId": 0,
+      "sellerName": "",
+      "pubServerCount": 0,
+      "signals": {
+        "placePagePlayable": false,
+        "mainGroupPublished": false,
+        "descriptionHasGameLink": false,
+        "ndaDroppedAndServersLive": false
+      },
+      "checkedAt": "2026-12-12T18:25:10.305Z"
+    },
     "project2026": {
       "status": "SHIPPED",
       "detail": "No separate public Project 2026 testing server is active across the 42 group universes — Project 2026 (Spirit class & Safety Systems) has shipped into Cruise Ship Simulator (updated Dec 11, 2026). 4 older test places on the group remain inactive.",
       "legacyTestCount": 4
+    },
+    "devGroup": {
+      "id": 7714371,
+      "name": "Tableboard Studios Development",
+      "memberCount": 33,
+      "description": "Invite-Only Development group of Tableboard Studios. \nLink to Main Group: https://www.roblox.com/groups/4795028/TableBoard-Studios#!/about \n----------------------------------------------- \n—Work in Progress—\nProject 2027 (Release: TBA)\nCruise Ship Simulator\n\n—Completed Games—\nCruise Line Simulator",
+      "universeCount": 50,
+      "knownIds": [
+        10764157170,
+        10762906811,
+        9954712124,
+        9894091085,
+        9448676509,
+        9360188936,
+        9358653255,
+        9312735138,
+        9312487979,
+        9309298557,
+        9014039221,
+        8739585190,
+        8507570339,
+        8320684303,
+        7522788683,
+        7209896066,
+        7179628820,
+        6860308239,
+        6800058395,
+        6027219644,
+        5897327079,
+        5758964258,
+        5746164284,
+        5677597369,
+        5638302379,
+        5638299985,
+        5526484962,
+        5485376553,
+        5453870882,
+        5411054240,
+        5369641906,
+        5297483987,
+        5297481701,
+        5297478862,
+        5287167204,
+        5269806872,
+        5257968617,
+        5257826956,
+        5158174021,
+        5045516089,
+        5044606783,
+        5024268261,
+        4950183123,
+        4945677758,
+        4942826247,
+        4832960550,
+        4806474863,
+        4806449015,
+        4522917662,
+        4455053752
+      ],
+      "flagged": [
+        {
+          "id": 10764157170,
+          "name": "Project 2027 Build System Development",
+          "updated": "2026-12-08T16:30:38.79Z",
+          "created": "2026-08-28T14:34:24.547Z",
+          "newOne": false,
+          "is2027": true
+        },
+        {
+          "id": 9312735138,
+          "name": "Project 2027 Testing Server",
+          "updated": "2026-12-03T15:49:50.337Z",
+          "created": "2025-12-07T01:27:35.37Z",
+          "newOne": false,
+          "is2027": true
+        }
+      ]
     },
     "devServers": {
       "p2027Testing": {
         "id": 9312735138,
         "rootPlaceId": 107818503696653,
         "name": "Project 2027 Testing Server",
-        "updated": "2026-12-12T17:57:37.538Z",
+        "description": "The official testing server for Tableboard Studios's newest Maritime Simulator. This game and it's contents are NDA, nothing may be posted publicly without permission from the development team.",
+        "price": null,
+        "updated": "2026-12-12T18:14:51.327Z",
         "created": "2025-12-07T01:27:35.247Z",
         "visits": 59,
         "playing": 0,
@@ -74,6 +169,8 @@
         "id": 10764157170,
         "rootPlaceId": 86392170052784,
         "name": "Project 2027 Build System Development",
+        "description": null,
+        "price": null,
         "updated": "2026-12-08T16:30:38.624Z",
         "created": "2026-08-28T14:34:24.322Z",
         "visits": 32,
@@ -85,6 +182,8 @@
         "id": 10762906811,
         "rootPlaceId": 119628144738935,
         "name": "P26 Ship Handling Development Place",
+        "description": null,
+        "price": null,
         "updated": "2026-08-27T15:04:10.578Z",
         "created": "2026-08-26T22:19:19.256Z",
         "visits": 0,
@@ -96,14 +195,45 @@
         "id": 5897327079,
         "rootPlaceId": 17234591235,
         "name": "Cruise Ship Simulator Testing Server",
+        "description": "Coming soon...\nMain Game Link: https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator",
+        "price": null,
         "updated": "2026-12-08T00:42:10.851Z",
         "created": "2024-04-21T05:03:09.89Z",
         "visits": 5933,
         "playing": 0,
         "favoritedCount": 45,
         "maxPlayers": 30
-      }
+      },
+      "discovered2027": [
+        {
+          "id": 9312735138,
+          "rootPlaceId": 107818503696653,
+          "name": "Project 2027 Testing Server",
+          "description": "The official testing server for Tableboard Studios's newest Maritime Simulator. This game and it's contents are NDA, nothing may be posted publicly without permission from the development team.",
+          "price": null,
+          "updated": "2026-12-12T18:14:51.327Z",
+          "created": "2025-12-07T01:27:35.247Z",
+          "visits": 59,
+          "playing": 0,
+          "favoritedCount": 4,
+          "maxPlayers": 50
+        },
+        {
+          "id": 10764157170,
+          "rootPlaceId": 86392170052784,
+          "name": "Project 2027 Build System Development",
+          "description": null,
+          "price": null,
+          "updated": "2026-12-08T16:30:38.624Z",
+          "created": "2026-08-28T14:34:24.322Z",
+          "visits": 32,
+          "playing": 0,
+          "favoritedCount": 3,
+          "maxPlayers": 50
+        }
+      ]
     },
+    "badges2027": [],
     "games": [
       {
         "id": 9280554509,
@@ -315,11 +445,179 @@
         "name": "Cargo Ship Tycoon Alpha",
         "updated": "2020-08-05T02:54:05.8Z"
       }
+    ],
+    "devGames": [
+      {
+        "id": 10764157170,
+        "name": "Project 2027 Build System Development",
+        "updated": "2026-12-08T16:30:38.79Z",
+        "created": "2026-08-28T14:34:24.547Z"
+      },
+      {
+        "id": 10762906811,
+        "name": "P26 Ship Handling Development Place",
+        "updated": "2026-08-26T22:19:26.003Z",
+        "created": "2026-08-26T22:19:19.42Z"
+      },
+      {
+        "id": 9954712124,
+        "name": "CSS Mobile controls test",
+        "updated": "2026-03-28T19:58:22.627Z",
+        "created": "2026-03-28T19:58:17.217Z"
+      },
+      {
+        "id": 9894091085,
+        "name": "NaviSim Ship Console Support Test",
+        "updated": "2026-03-16T17:28:28.847Z",
+        "created": "2026-03-16T17:28:25.077Z"
+      },
+      {
+        "id": 9448676509,
+        "name": "Island Creation CSS",
+        "updated": "2025-12-27T21:38:45.073Z",
+        "created": "2025-12-27T21:38:42.557Z"
+      },
+      {
+        "id": 9360188936,
+        "name": "triton bow art",
+        "updated": "2025-12-15T03:25:44.223Z",
+        "created": "2025-12-15T03:25:23.187Z"
+      },
+      {
+        "id": 9358653255,
+        "name": "new region dev?",
+        "updated": "2025-12-14T20:26:16.537Z",
+        "created": "2025-12-14T20:26:14.203Z"
+      },
+      {
+        "id": 9312735138,
+        "name": "Project 2027 Testing Server",
+        "updated": "2026-12-03T15:49:50.337Z",
+        "created": "2025-12-07T01:27:35.37Z"
+      },
+      {
+        "id": 9312487979,
+        "name": "Item Buyer (NO TBS RELATED)",
+        "updated": "2025-12-07T00:46:32.037Z",
+        "created": "2025-12-07T00:46:26.657Z"
+      },
+      {
+        "id": 9309298557,
+        "name": "dream class mods",
+        "updated": "2025-12-06T15:26:07.407Z",
+        "created": "2025-12-06T15:26:03.163Z"
+      },
+      {
+        "id": 9014039221,
+        "name": "Lighting Test Project 71",
+        "updated": "2025-10-24T02:28:20.57Z",
+        "created": "2025-10-24T02:28:18.42Z"
+      },
+      {
+        "id": 8739585190,
+        "name": "QM 2 Dev",
+        "updated": "2025-09-17T23:03:06.993Z",
+        "created": "2025-09-17T23:03:03.79Z"
+      },
+      {
+        "id": 8507570339,
+        "name": "Nextcloud Offsite Data Test",
+        "updated": "2025-08-22T03:16:15.74Z",
+        "created": "2025-08-22T03:16:13.53Z"
+      },
+      {
+        "id": 8320684303,
+        "name": "CSS Bahamas Region",
+        "updated": "2025-08-01T22:39:34.49Z",
+        "created": "2025-08-01T22:39:32.57Z"
+      },
+      {
+        "id": 7522788683,
+        "name": "FERU DEV Place",
+        "updated": "2025-04-11T18:43:38.417Z",
+        "created": "2025-04-11T18:43:36.463Z"
+      },
+      {
+        "id": 7209896066,
+        "name": "Dream Class Refurb",
+        "updated": "2025-02-07T22:45:50.65Z",
+        "created": "2025-02-07T22:45:48.613Z"
+      },
+      {
+        "id": 7179628820,
+        "name": "Adventure Development",
+        "updated": "2025-02-01T14:39:10.74Z",
+        "created": "2025-02-01T14:39:00.967Z"
+      },
+      {
+        "id": 6860308239,
+        "name": "#2 CSS Ship Development",
+        "updated": "2024-11-30T16:39:15.65Z",
+        "created": "2024-11-30T16:39:13.877Z"
+      },
+      {
+        "id": 6800058395,
+        "name": "Project 2024 (btc)",
+        "updated": "2024-11-15T22:47:21.657Z",
+        "created": "2024-11-15T22:47:19.823Z"
+      },
+      {
+        "id": 6027219644,
+        "name": "CSS Ship Development",
+        "updated": "2024-05-25T01:18:42.97Z",
+        "created": "2024-05-25T01:18:40.853Z"
+      },
+      {
+        "id": 5897327079,
+        "name": "Cruise Ship Simulator Testing Server",
+        "updated": "2025-05-08T15:29:54.883Z",
+        "created": "2024-04-21T05:03:10.007Z"
+      },
+      {
+        "id": 5758964258,
+        "name": "Build Mode Cam Development",
+        "updated": "2024-03-16T01:32:29.193Z",
+        "created": "2024-03-16T01:32:28.27Z"
+      },
+      {
+        "id": 5746164284,
+        "name": "Bryce_TBS's Place Number: 78",
+        "updated": "2024-03-11T23:27:07.383Z",
+        "created": "2024-03-11T23:27:07.383Z"
+      },
+      {
+        "id": 5677597369,
+        "name": "CptTrxpic's Place Number: 77",
+        "updated": "2024-02-22T22:19:18.703Z",
+        "created": "2024-02-22T22:19:18.703Z"
+      },
+      {
+        "id": 5638302379,
+        "name": "oh oh its magicccc u knowwwwww",
+        "updated": "2024-02-13T00:34:02.203Z",
+        "created": "2024-02-13T00:33:41.057Z"
+      }
     ]
   },
+  "readiness": {
+    "ready": false,
+    "unavailable": true,
+    "placeId": "107818503696653",
+    "placeName": "[TITLE UNAVAILABLE]",
+    "sellerId": 0,
+    "sellerName": "",
+    "pubServerCount": 0,
+    "signals": {
+      "placePagePlayable": false,
+      "mainGroupPublished": false,
+      "descriptionHasGameLink": false,
+      "ndaDroppedAndServersLive": false
+    },
+    "checkedAt": "2026-12-12T18:25:10.305Z"
+  },
   "stats": {
-    "visits": 6599571,
-    "playing": 100,
+    "visits": 6599743,
+    "playing": 97,
     "favs": 36134,
     "members": 46983,
     "updated": "2026-12-11T23:16:42.065Z",
@@ -351,7 +649,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "100 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "97 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },

@@ -4,11 +4,13 @@
 // paint before its own in-browser live refresh takes over.
 const UNIVERSE = 5897329101;   // Cruise Ship Simulator
 const GROUP    = 4795028;      // Tableboard Studios
+const DEV_GROUP = 7714371;     // Tableboard Studios Development (invite-only dev group)
 const P2027_TEST_UNIVERSE  = 9312735138;   // Project 2027 Testing Server (Tableboard Studios Development 7714371)
+const P2027_TEST_PLACE     = 107818503696653; // Project 2027 Testing Server place ID
 const P2027_BUILD_UNIVERSE = 10764157170;  // Project 2027 Build System Development
 const P2026_DEV_UNIVERSE   = 10762906811;  // P26 Ship Handling Development Place
 const CSS_TEST_UNIVERSE    = 5897327079;   // Cruise Ship Simulator Testing Server
-const PLACE_EXISTS = false;    // dated manual verification; drives YEAH, not a check row
+const PLACE_EXISTS = false;    // manual override floor; auto-detection flips YEAH live when ready
 
 async function j(url){
   const mirrors = [url];
@@ -27,6 +29,53 @@ async function j(url){
   return null;
 }
 
+function extractProject2027PlaceId(desc){
+  if (!desc) return null;
+  const currentSection = desc.split(/discontinued games/i)[0];
+  const idx = currentSection.search(/project\s*2027/i);
+  if (idx === -1) return null;
+  const slice = currentSection.slice(idx, idx + 280).split(/\r?\n\s*\r?\n|\r?\n-{4,}|\r?\n-\s*[A-Z]/)[0];
+  const m = slice.match(/roblox\.com\/games\/(\d{5,20})/i);
+  return m ? m[1] : null;
+}
+
+async function checkPlaceAvailability(placeId){
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(`https://www.roblox.com/games/${placeId}`, {
+      signal: ctl.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; project-2027-website-autocheck/2.0)',
+        'Accept': 'text/html'
+      }
+    });
+    clearTimeout(timer);
+    if (!r.ok) return null;
+    const html = await r.text();
+    const nameMatch = html.match(/data-place-name="([^"]*)"/i);
+    const uniMatch = html.match(/data-universe-id="(\d+)"/i);
+    const sellerMatch = html.match(/data-seller-id="(\d+)"/i);
+    const sellerNameMatch = html.match(/data-seller-name="([^"]*)"/i);
+    const hasUnavailableContainer = /id="game-details-unavailable-container"/i.test(html);
+    const placeName = nameMatch ? nameMatch[1] : null;
+    const sellerId = sellerMatch ? Number(sellerMatch[1]) : 0;
+    const unavailable = hasUnavailableContainer || placeName === '[TITLE UNAVAILABLE]' || sellerId === 0;
+    return {
+      placeId: String(placeId),
+      universeId: uniMatch ? Number(uniMatch[1]) : null,
+      placeName,
+      sellerId,
+      sellerName: sellerNameMatch ? sellerNameMatch[1] : '',
+      unavailable,
+      ready: Boolean(placeName && placeName !== '[TITLE UNAVAILABLE]' && !hasUnavailableContainer && sellerId > 0),
+      checkedAt: new Date().toISOString()
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
 function daysAgo(iso){ return (Date.now() - new Date(iso).getTime()) / 86400000; }
 function fmtDate(iso){
   try { return new Date(iso).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}); }
@@ -35,25 +84,79 @@ function fmtDate(iso){
 
 const pause = (ms) => new Promise(r => setTimeout(r, ms));
 const groups2 = await j(`https://groups.roproxy.com/v2/groups?groupIds=${GROUP}`).then(x => x && x.data && x.data[0]);
-await pause(400);
-const uIds = [UNIVERSE, P2027_TEST_UNIVERSE, P2027_BUILD_UNIVERSE, P2026_DEV_UNIVERSE, CSS_TEST_UNIVERSE].join(',');
-const uData = await j(`https://games.roproxy.com/v1/games?universeIds=${uIds}`).then(x => (x && Array.isArray(x.data)) ? x.data : []);
+await pause(350);
+const devGroupInfo = await j(`https://groups.roproxy.com/v1/groups/${DEV_GROUP}`);
+await pause(350);
+const devGamesRes = await j(`https://games.roproxy.com/v2/groups/${DEV_GROUP}/games?accessFilter=1&limit=50&sortOrder=Desc`);
+const devGamesList = devGamesRes && Array.isArray(devGamesRes.data) ? devGamesRes.data : [];
+await pause(350);
+const ggames = await j(`https://games.roproxy.com/v2/groups/${GROUP}/games?accessFilter=1&limit=50&sortOrder=Desc`);
+const mainGamesList = ggames && Array.isArray(ggames.data) ? ggames.data : [];
+
+const discoveredIds = new Set([UNIVERSE, P2027_TEST_UNIVERSE, P2027_BUILD_UNIVERSE, P2026_DEV_UNIVERSE, CSS_TEST_UNIVERSE]);
+for (const g of devGamesList.concat(mainGamesList)) {
+  if (/project\s*2027|p27/i.test(g.name || '') || (g.updated && daysAgo(g.updated) < 14)) {
+    discoveredIds.add(g.id);
+  }
+}
+const uIds = Array.from(discoveredIds).slice(0, 30).join(',');
+await pause(350);
+const uDataRaw = await j(`https://games.roproxy.com/v1/games?universeIds=${uIds}`).then(x => (x && Array.isArray(x.data)) ? x.data : []);
+const validUni = (u) => u && u.name !== '[TITLE UNAVAILABLE]' && (!u.updated || !String(u.updated).startsWith('0001-'));
+const uData = uDataRaw.filter(validUni);
 const games = uData.find(u => u.id === UNIVERSE) || null;
-const pickDev = (id) => {
-  const u = uData.find(x => x.id === id);
-  return u ? { id: u.id, rootPlaceId: u.rootPlaceId, name: u.name, updated: u.updated || null, created: u.created || null, visits: u.visits ?? null, playing: u.playing ?? null, favoritedCount: u.favoritedCount ?? null, maxPlayers: u.maxPlayers ?? null } : null;
-};
-const devServers = uData.length ? {
-  p2027Testing: pickDev(P2027_TEST_UNIVERSE),
-  p2027Build: pickDev(P2027_BUILD_UNIVERSE),
-  p2026Dev: pickDev(P2026_DEV_UNIVERSE),
-  cssTesting: pickDev(CSS_TEST_UNIVERSE)
+const pickDev = (u) => u ? {
+  id: u.id, rootPlaceId: u.rootPlaceId, name: u.name, description: u.description ?? null,
+  price: u.price ?? null, updated: u.updated || null, created: u.created || null,
+  visits: u.visits ?? null, playing: u.playing ?? null, favoritedCount: u.favoritedCount ?? null,
+  maxPlayers: u.maxPlayers ?? null
 } : null;
-await pause(400);
+const devServers = uData.length ? {
+  p2027Testing: pickDev(uData.find(x => x.id === P2027_TEST_UNIVERSE)),
+  p2027Build: pickDev(uData.find(x => x.id === P2027_BUILD_UNIVERSE)),
+  p2026Dev: pickDev(uData.find(x => x.id === P2026_DEV_UNIVERSE)),
+  cssTesting: pickDev(uData.find(x => x.id === CSS_TEST_UNIVERSE)),
+  discovered2027: uData.filter(x => /project\s*2027|p27/i.test(x.name || '')).map(pickDev)
+} : null;
+await pause(300);
+const badgesRes = await j(`https://badges.roproxy.com/v1/universes/${P2027_TEST_UNIVERSE}/badges?limit=25`);
+const badges2027 = badgesRes && Array.isArray(badgesRes.data) ? badgesRes.data.map(b => ({ id: b.id, name: b.name, description: b.description || '' })) : [];
+await pause(350);
 const groups1 = await j(`https://groups.roproxy.com/v1/groups/${GROUP}`);
 
-await pause(400);
-const ggames = await j(`https://games.roproxy.com/v2/groups/${GROUP}/games?accessFilter=1&limit=50&sortOrder=Desc`);
+const extractedPlaceId = extractProject2027PlaceId(groups2 && groups2.description);
+const targetPlaceId = extractedPlaceId || String((devServers && devServers.p2027Testing && devServers.p2027Testing.rootPlaceId) || P2027_TEST_PLACE);
+await pause(250);
+const placeCheck = await checkPlaceAvailability(targetPlaceId);
+await pause(250);
+const pubServersRes = await j(`https://games.roblox.com/v1/games/${targetPlaceId}/servers/Public?limit=10`);
+const pubServerCount = pubServersRes && Array.isArray(pubServersRes.data) ? pubServersRes.data.length : 0;
+const p27tsDesc = devServers && devServers.p2027Testing && devServers.p2027Testing.description ? devServers.p2027Testing.description : '';
+const ndaDropped = Boolean(p27tsDesc) && !/\bNDA\b/i.test(p27tsDesc);
+const mainGroupPublished = mainGamesList.some(g => /project\s*2027|p27/i.test(g.name || ''));
+const readinessSignals = {
+  placePagePlayable: Boolean(placeCheck && placeCheck.ready),
+  mainGroupPublished,
+  descriptionHasGameLink: Boolean(extractedPlaceId),
+  ndaDroppedAndServersLive: Boolean(ndaDropped && pubServerCount > 0)
+};
+const autoReady = Boolean(
+  readinessSignals.placePagePlayable ||
+  readinessSignals.mainGroupPublished ||
+  readinessSignals.descriptionHasGameLink ||
+  readinessSignals.ndaDroppedAndServersLive
+);
+const readiness = {
+  ready: autoReady,
+  unavailable: placeCheck ? placeCheck.unavailable : !autoReady,
+  placeId: targetPlaceId,
+  placeName: placeCheck ? placeCheck.placeName : null,
+  sellerId: placeCheck ? placeCheck.sellerId : 0,
+  sellerName: placeCheck ? placeCheck.sellerName : '',
+  pubServerCount,
+  signals: readinessSignals,
+  checkedAt: new Date().toISOString()
+};
 
 // testing server watch: a private test place is invisible to every public API,
 // so the watch reads the group public/unlisted game list and flags anything
@@ -62,9 +165,11 @@ let testing = null;
 if (ggames && Array.isArray(ggames.data)){
   const fsT = await import("node:fs");
   let prevKnown = null;
+  let prevDevKnown = null;
   try {
     const prev = JSON.parse(fsT.readFileSync("data/checks.json", "utf8"));
     if (prev && prev.testing && Array.isArray(prev.testing.knownIds)) prevKnown = prev.testing.knownIds;
+    if (prev && prev.testing && prev.testing.devGroup && Array.isArray(prev.testing.devGroup.knownIds)) prevDevKnown = prev.testing.devGroup.knownIds;
   } catch (e) {}
   const flagged = [];
   let p2026Match = null;
@@ -78,6 +183,12 @@ if (ggames && Array.isArray(ggames.data)){
     if (g.id !== UNIVERSE && /\b(testing\s*server|testing\s*grounds|test\s*ship)\b/i.test(name)) legacyTestCount++;
     if (g.id !== UNIVERSE && (recent || isNew)) flagged.push({id: g.id, name: g.name, updated: g.updated || null, newOne: !!isNew, testNamed: !!testy});
   }
+  const devFlagged = [];
+  for (const g of devGamesList) {
+    const isNewDev = prevDevKnown && !prevDevKnown.includes(g.id);
+    const is2027 = /project\s*2027|p27/i.test(g.name || '');
+    if (isNewDev || is2027) devFlagged.push({id: g.id, name: g.name, updated: g.updated || null, created: g.created || null, newOne: !!isNewDev, is2027});
+  }
   const p2026Status = p2026Match
     ? (p2026Match.updated && daysAgo(p2026Match.updated) < 3 ? "ACTIVE" : "LISTED")
     : (games && games.updated ? "SHIPPED" : "NOT PUBLIC");
@@ -89,13 +200,25 @@ if (ggames && Array.isArray(ggames.data)){
     knownIds: ggames.data.map(g => g.id),
     flagged,
     status: flagged.length ? "SIGNAL" : "NO PUBLIC SIGNAL",
+    readiness,
     project2026: {
       status: p2026Status,
       detail: p2026Detail,
       legacyTestCount
     },
+    devGroup: devGroupInfo ? {
+      id: DEV_GROUP,
+      name: devGroupInfo.name,
+      memberCount: devGroupInfo.memberCount ?? null,
+      description: devGroupInfo.description ?? null,
+      universeCount: devGamesList.length,
+      knownIds: devGamesList.map(g => g.id),
+      flagged: devFlagged
+    } : null,
     devServers,
-    games: ggames.data.slice(0, 50).map(g => ({id: g.id, name: g.name, updated: g.updated || null}))
+    badges2027,
+    games: ggames.data.slice(0, 50).map(g => ({id: g.id, name: g.name, updated: g.updated || null})),
+    devGames: devGamesList.slice(0, 25).map(g => ({id: g.id, name: g.name, updated: g.updated || null, created: g.created || null}))
   };
 }
 
@@ -148,14 +271,14 @@ if (groups1 && groups1.memberCount != null){
   checks.push({id:'group', title:'The Tableboard Studios group is active', detail:'Could not read the member count on this run.', state:'wait'});
 }
 
-// four-way answer: YEAH when description yes AND place yes; YES when description
+// four-way answer: YEAH when description yes AND (PLACE_EXISTS || autoReady); YES when description
 // yes; MAYBE when description dropped but 2+ other checks yes; NO otherwise
 const desc = checks.find(c => c.id === 'desc');
 const yesCount = checks.filter(c => c.state === 'yes').length;
 const total = checks.length;
 let answer = 'UNKNOWN';
 if (desc && desc.state !== 'wait'){
-  if (desc.state === 'yes' && PLACE_EXISTS) answer = 'YEAH';
+  if (desc.state === 'yes' && (PLACE_EXISTS || autoReady)) answer = 'YEAH';
   else if (desc.state === 'yes') answer = 'YES';
   else if (yesCount >= 2) answer = 'MAYBE';
   else answer = 'NO';
@@ -167,6 +290,7 @@ const snapshot = {
   answer, yesCount, total,
   description,
   testing,
+  readiness,
   stats: games ? {
     visits: games.visits ?? null, playing: games.playing ?? null,
     favs: games.favoritedCount ?? null,
@@ -179,4 +303,4 @@ const snapshot = {
 
 const fs = await import('node:fs');
 fs.writeFileSync('data/checks.json', JSON.stringify(snapshot, null, 2));
-console.log(`answer=${answer} ${yesCount}/${total} checks say yes; testing=${testing ? testing.status + ' (' + testing.universeCount + ' universes, ' + testing.flagged.length + ' flagged)' : 'unavailable'}; snapshot written.`);
+console.log(`answer=${answer} ${yesCount}/${total} checks say yes; autoReady=${autoReady} (unavailable=${readiness.unavailable}); testing=${testing ? testing.status + ' (' + testing.universeCount + ' universes, ' + testing.flagged.length + ' flagged)' : 'unavailable'}; snapshot written.`);
