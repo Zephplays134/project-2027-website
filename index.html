@@ -389,6 +389,7 @@
       <a href="#sec-answer">Answer</a>
       <a href="#sec-intel">Smart Intel</a>
       <a href="#sec-testing">Testing Watch</a>
+      <a href="#sec-growth">Growth</a>
       <a href="#sec-build">Build &amp; Contents</a>
       <a href="#sec-compare">Compare</a>
       <a href="#sec-faq">FAQ</a>
@@ -2465,8 +2466,9 @@ function renderGrowth(){
   const today = new Date().toISOString().slice(0, 10);
   const pts = HISTORY.slice(-30);
   if (pts.length && pts[pts.length - 1].date === today){
-    const sv = document.getElementById('s-visits'), sm = document.getElementById('s-members');
-    const lv = sparkVal(sv && sv.textContent), lm = sparkVal(sm && sm.textContent);
+    const lp = (typeof LAST_PAYLOAD !== 'undefined' && LAST_PAYLOAD) ? LAST_PAYLOAD : null;
+    const lv = lp && lp.game && lp.game.visits != null ? lp.game.visits : null;
+    const lm = lp && lp.members != null ? lp.members : null;
     if (lv) pts[pts.length - 1].visits = lv;
     if (lm) pts[pts.length - 1].members = lm;
   }
