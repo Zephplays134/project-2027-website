@@ -103,8 +103,8 @@
   .row:last-child{border-bottom:none}
   .row .icon{width:38px;height:38px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;
     font-size:18px;background:rgba(159,199,255,.07);border:1px solid var(--line)}
-  .row .mark{min-width:52px;flex:none;text-align:center;font-weight:800;font-size:11px;letter-spacing:.05em;
-    padding:6px 0;border-radius:8px;margin-top:2px}
+  .row .mark{min-width:56px;flex:none;text-align:center;font-weight:800;font-size:11px;letter-spacing:.05em;
+    padding:6px 8px;border-radius:8px;margin-top:2px}
   .mark.yes{background:var(--yes-soft);color:var(--yes);border:1px solid rgba(46,230,168,.4)}
   .mark.no{background:var(--no-soft);color:var(--no);border:1px solid rgba(255,107,122,.4)}
   .mark.maybe{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(255,209,102,.45)}
@@ -339,9 +339,11 @@
     <div class="row"><div class="icon sk">⏳</div><div class="txt"><div class="t sk">Loading checks…</div></div></div>
   </div>
 
-  <h2>Testing server watch<span class="h2sub">Project 2027 gets built on private test places, which no public Roblox API can see. This watch reads the public signals that reveal one, and an on-page AI analyst reasons over the same live data every refresh.</span></h2>
+  <h2>Testing server watch<span class="h2sub">Tracks the official <b>Project 2027 Testing Server</b> under Tableboard Studios Development (group 7714371), shows whether it was updated today, and watches Project 2026 &amp; main group universes live with an on-page AI analyst.</span></h2>
   <div class="card">
-    <div class="row"><div class="icon">🔒</div><div class="mark na" id="tsStatus">…</div><div class="txt"><div class="t">Testing server status</div><div class="d" id="tsWhy">Reading the public game list…</div><div class="src" id="tsSrc">reads: games ·v2 group game list (live)</div></div></div>
+    <div class="row"><div class="icon">🕒</div><div class="mark na" id="ts2027Today">…</div><div class="txt"><div class="t">Project 2027 Testing Server updated today?</div><div class="d" id="ts2027TodayD">Reading Project 2027 Testing Server live…</div><div class="src" id="ts2027TodaySrc">reads: games ·v1 universe 9312735138 (Tableboard Studios Development)</div></div></div>
+    <div class="row"><div class="icon">🔒</div><div class="mark na" id="tsStatus">…</div><div class="txt"><div class="t">Project 2027 testing server status</div><div class="d" id="tsWhy">Reading the public game list…</div><div class="src" id="tsSrc">reads: games ·v1 universe 9312735138 &amp; groups/4795028/games (live)</div></div></div>
+    <div class="row"><div class="icon">🧪</div><div class="mark na" id="ts2026Status">…</div><div class="txt"><div class="t">Project 2026 testing server status</div><div class="d" id="ts2026Why">Checking group universes and Cruise Ship Simulator…</div><div class="src" id="ts2026Src">reads: games ·v2 groups/4795028/games &amp; games ·v1 universe 5897329101, 10762906811 (live)</div></div></div>
     <div class="row"><div class="icon">📦</div><div class="mark na" id="tsCount">…</div><div class="txt"><div class="t">Universes under Tableboard Studios</div><div class="d" id="tsCountD">…</div><div class="src" id="tsCountSrc">reads: games ·v2 groups/4795028/games (live)</div></div></div>
     <div class="row"><div class="icon">🚩</div><div class="mark na" id="tsFlag">…</div><div class="txt"><div class="t">New or test-named universes</div><div class="d" id="tsFlagD">…</div><div class="src" id="tsFlagSrc">compares the live list against the automatic-check baseline</div></div></div>
   </div>
@@ -476,6 +478,7 @@
       <li>Group facts: <code>groups.roproxy.com/v2/groups?groupIds=4795028</code> — description, Current Games listing, founded date</li>
       <li>Member count: <code>groups.roproxy.com/v1/groups/4795028</code></li>
       <li>Game data: <code>games.roproxy.com/v1/games?universeIds=5897329101</code> — visits, playing now, favorites, last update</li>
+      <li>Testing &amp; dev servers: <code>games.roproxy.com/v1/games?universeIds=9312735138,10764157170,10762906811,5897327079</code> — live update timestamp, visits, favorites &amp; active count for Project 2027 Testing Server (Tableboard Studios Development group <code>7714371</code>) and related dev places</li>
       <li>Fallback chain: each endpoint tries <code>roproxy.com</code>, then <code>roblox.com</code> direct, then an allorigins relay; requests retry with backoff on failures and 429s</li>
       <li>Refresh cadence: every 60 seconds, in-browser, no tracking and no server of its own</li>
       <li>Announcement, teaser video, credits and reaction counts: Tableboard Studios Discord, forwarded from the Dec 11, 2026 post by Bryce_TBS</li>
@@ -522,6 +525,7 @@
     <tr><td>Signature ships</td><td>The Spirit class<span class="flag ok">CONFIRMED</span></td><td>Nothing announced<span class="flag ask">TBA</span></td></tr>
     <tr><td>Safety systems</td><td>Full alarm and safety-systems suite<span class="flag ok">CONFIRMED</span></td><td>Nothing announced<span class="flag ask">TBA</span></td></tr>
     <tr><td>Playable today</td><td>Yes<span class="flag ok">CONFIRMED</span></td><td>No public place exists yet<span class="flag no">NOT YET</span></td></tr>
+    <tr><td>Testing server</td><td>Shipped to Cruise Ship Simulator — P26 Ship Handling Dev Place inactive<span class="flag ok" id="cmp2026ts">SHIPPED</span></td><td>Project 2027 Testing Server active (group-only NDA)<span class="flag ask" id="cmp2027ts">GROUP ONLY</span></td></tr>
     <tr><td>Release date</td><td>Live in the game<span class="flag ok">CONFIRMED</span></td><td>"To be announced" — only the year 2027 is given<span class="flag ask">TBA</span></td></tr>
   </table></div>
 
@@ -582,6 +586,11 @@
 <script>
 const UNIVERSE = 5897329101;   // Cruise Ship Simulator
 const GROUP    = 4795028;      // Tableboard Studios
+const DEV_GROUP = 7714371;     // Tableboard Studios Development (invite-only dev group)
+const P2027_TEST_UNIVERSE  = 9312735138;   // Project 2027 Testing Server (place 107818503696653)
+const P2027_BUILD_UNIVERSE = 10764157170;  // Project 2027 Build System Development
+const P2026_DEV_UNIVERSE   = 10762906811;  // P26 Ship Handling Development Place
+const CSS_TEST_UNIVERSE    = 5897327079;   // Cruise Ship Simulator Testing Server
 const PLACE    = 17234598656;  // Cruise Ship Simulator place
 // Whether a PUBLIC Project 2027 place exists is a dated manual verification, not
 // a live API read (Roblox has no public CORS search endpoint). It drives the
@@ -614,12 +623,13 @@ function saveHold(){ try { localStorage.setItem('tbs_hold', JSON.stringify(HOLD)
 function holdFresh(h){ return !!(h && h.v != null && h.at && (Date.now() - h.at) < 24*3600*1000); }
 function holdTime(h){ return holdFresh(h) ? new Date(h.at).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : ''; }
 
-async function getJson(){
+async function getUniverses(){
+  const ids = [UNIVERSE, P2027_TEST_UNIVERSE, P2027_BUILD_UNIVERSE, P2026_DEV_UNIVERSE, CSS_TEST_UNIVERSE].join(',');
   return fetchWithRetry([
-    `https://games.roproxy.com/v1/games?universeIds=${UNIVERSE}`,
-    `https://games.roblox.com/v1/games?universeIds=${UNIVERSE}`,
-    `https://api.allorigins.win/raw?url=${encodeURIComponent('https://games.roblox.com/v1/games?universeIds='+UNIVERSE)}`
-  ]).then(j => j && j.data ? j.data[0] : null);
+    `https://games.roproxy.com/v1/games?universeIds=${ids}`,
+    `https://games.roblox.com/v1/games?universeIds=${ids}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent('https://games.roblox.com/v1/games?universeIds='+ids)}`
+  ]).then(j => (j && Array.isArray(j.data)) ? j.data : null);
 }
 async function getGroup(){
   return fetchWithRetry([
@@ -744,19 +754,29 @@ async function refresh(){
   // stagger the three reads (250ms apart) instead of firing them together:
   // fewer simultaneous hits on the same mirror means far fewer rate limits
   const g1 = await getGroup(); await sleep(250);
-  const g2 = await getJson();  await sleep(250);
+  const uList = await getUniverses(); await sleep(250);
+  const g2 = uList ? uList.find(u => u.id === UNIVERSE) || null : null;
+  const dServers = uList ? {
+    p2027Testing: uList.find(u => u.id === P2027_TEST_UNIVERSE) || null,
+    p2027Build: uList.find(u => u.id === P2027_BUILD_UNIVERSE) || null,
+    p2026Dev: uList.find(u => u.id === P2026_DEV_UNIVERSE) || null,
+    cssTesting: uList.find(u => u.id === CSS_TEST_UNIVERSE) || null
+  } : null;
   const g3 = await getMemberCount();
   await sleep(250);
   const g4 = await getGroupGames();
   if (g1) HOLD.group   = {v: g1, at: Date.now()};
   if (g2) HOLD.game    = {v: g2, at: Date.now()};
+  if (dServers) HOLD.devServers = {v: dServers, at: Date.now()};
   if (g3 != null) HOLD.members = {v: g3, at: Date.now()};
   if (g4) HOLD.games = {v: g4, at: Date.now()};
   saveHold();
   const groupHeld = !g1 && holdFresh(HOLD.group);
   const gameHeld  = !g2 && holdFresh(HOLD.game);
+  const devHeld   = !dServers && holdFresh(HOLD.devServers);
   const group   = g1 || (groupHeld ? HOLD.group.v : null);
   const game    = g2 || (gameHeld  ? HOLD.game.v  : null);
+  const devServers = dServers || (devHeld ? HOLD.devServers.v : null);
   const members = g3 != null ? g3 : (holdFresh(HOLD.members) ? HOLD.members.v : null);
   const gamesHeld = !g4 && holdFresh(HOLD.games);
   const games = g4 || (gamesHeld ? HOLD.games.v : null);
@@ -827,7 +847,7 @@ async function refresh(){
 
   renderChecks();
   renderAnswer();
-  renderTesting(games, members, game);
+  renderTesting(games, members, game, devServers);
   
 }
 
@@ -856,6 +876,8 @@ async function loadSnapshot(){
       HOLD.members = {v: snap.stats.members, at: at};
     if (!HOLD.games && snap.testing && Array.isArray(snap.testing.games))
       HOLD.games = {v: snap.testing.games, at: at};
+    if (!HOLD.devServers && snap.testing && snap.testing.devServers)
+      HOLD.devServers = {v: snap.testing.devServers, at: at};
     if (!HOLD.group && snap.description)
       HOLD.group = {v: {description: snap.description, created: snap.stats && snap.stats.created}, at: at};
     saveHold();
@@ -876,7 +898,12 @@ async function loadSnapshot(){
     TS_BASE = snap.testing || TS_BASE;
     renderChecks();
     renderAnswer();
-    renderTesting(snap.testing && snap.testing.games ? snap.testing.games : (HOLD.games ? HOLD.games.v : null), snap.stats ? snap.stats.members : null, snap.stats ? {updated: snap.stats.updated} : null);
+    renderTesting(
+      snap.testing && snap.testing.games ? snap.testing.games : (HOLD.games ? HOLD.games.v : null),
+      snap.stats ? snap.stats.members : null,
+      snap.stats ? {updated: snap.stats.updated, playing: snap.stats.playing} : null,
+      snap.testing && snap.testing.devServers ? snap.testing.devServers : (HOLD.devServers ? HOLD.devServers.v : null)
+    );
     const st = document.getElementById('autostamp');
     if (st && snap.checked_at) st.textContent = 'Last automatic check: ' + new Date(snap.checked_at).toLocaleString() + ' · GitHub re-runs every 30 minutes · this page still re-reads Roblox live every 60s';
   } catch(e){}
@@ -905,20 +932,91 @@ renderAnswer = function(){
 
 // ---- testing server watch + AI status analyst ------------------------------
 let TS_BASE = null;
-const TS_LIVE = {score:null, count:null, flagged:0, verdict:"...", when:""};
+const TS_LIVE = {score:null, count:null, flagged:0, verdict:"...", p2026Status:"...", p2026Why:"", p2027UpdatedToday:null, p2027UpdatedAt:"", p2027Why:"", when:""};
 
-function renderTesting(games, members, game){
+function isSameLocalDay(iso){
+  if (!iso) return false;
+  const a = new Date(iso), b = new Date();
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+function fmtTimeShort(iso){
+  try { return new Date(iso).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); }
+  catch(e){ return ''; }
+}
+function relTime(iso){
+  if (!iso) return '';
+  const sec = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+  if (sec < 60) return 'just now';
+  const min = Math.round(sec / 60);
+  if (min < 60) return min + ' minute' + (min === 1 ? '' : 's') + ' ago';
+  const hr = Math.round(min / 60);
+  if (hr < 24) return hr + ' hour' + (hr === 1 ? '' : 's') + ' ago';
+  const d = Math.round(hr / 24);
+  return d + ' day' + (d === 1 ? '' : 's') + ' ago';
+}
+
+function renderTesting(games, members, game, devServers){
   const st = document.getElementById("tsStatus");
   if (!st) return;
   const why = document.getElementById("tsWhy");
   const src = document.getElementById("tsSrc");
+  const tdEl = document.getElementById("ts2027Today"), tdD = document.getElementById("ts2027TodayD"), tdSrc = document.getElementById("ts2027TodaySrc");
+  const st26 = document.getElementById("ts2026Status"), why26 = document.getElementById("ts2026Why"), src26 = document.getElementById("ts2026Src");
   const cEl = document.getElementById("tsCount"), cD = document.getElementById("tsCountD");
   const fEl = document.getElementById("tsFlag"), fD = document.getElementById("tsFlagD");
   const pEl = document.getElementById("aiPct"), rBox = document.getElementById("aiReasons");
+  const cmp26 = document.getElementById("cmp2026ts"), cmp27 = document.getElementById("cmp2027ts");
+
+  const p27ts = devServers && devServers.p2027Testing ? devServers.p2027Testing : null;
+  const p27build = devServers && devServers.p2027Build ? devServers.p2027Build : null;
+  const p26dev = devServers && devServers.p2026Dev ? devServers.p2026Dev : null;
+  const cssTs = devServers && devServers.cssTesting ? devServers.cssTesting : null;
+
+  if (tdEl){
+    if (p27ts && p27ts.updated){
+      const today = isSameLocalDay(p27ts.updated);
+      TS_LIVE.p2027UpdatedToday = today;
+      TS_LIVE.p2027UpdatedAt = fmtDate(p27ts.updated) + " at " + fmtTimeShort(p27ts.updated);
+      tdEl.textContent = today ? "YES" : "NO";
+      tdEl.className = "mark " + (today ? "yes" : "no");
+      const metaBits = [
+        p27ts.visits != null ? p27ts.visits.toLocaleString() + " visits" : null,
+        p27ts.favoritedCount != null ? p27ts.favoritedCount.toLocaleString() + " favorites" : null,
+        p27ts.playing != null ? p27ts.playing.toLocaleString() + " active" : null,
+        p27ts.maxPlayers ? "server size " + p27ts.maxPlayers : null
+      ].filter(Boolean).join(" · ");
+      const buildNote = p27build && p27build.updated
+        ? " Project 2027 Build System Development was last updated " + (isSameLocalDay(p27build.updated) ? "today at " + fmtTimeShort(p27build.updated) : fmtDate(p27build.updated)) + "."
+        : "";
+      const linkUrl = "https://www.roblox.com/games/" + (p27ts.rootPlaceId || 107818503696653) + "/Project-2027-Testing-Server";
+      TS_LIVE.p2027Why = (today
+        ? "Updated today at " + fmtTimeShort(p27ts.updated) + " (" + relTime(p27ts.updated) + ")"
+        : "Not updated today — last updated " + fmtDate(p27ts.updated) + " at " + fmtTimeShort(p27ts.updated) + " (" + relTime(p27ts.updated) + ")")
+        + " · Created " + (p27ts.created ? fmtDate(p27ts.created) : "Dec 6, 2025")
+        + (metaBits ? " · " + metaBits : "") + "." + buildNote;
+      tdD.innerHTML = esc(TS_LIVE.p2027Why) + ' <a href="' + linkUrl + '" target="_blank" rel="noopener" style="color:var(--beam);font-weight:700;text-decoration:none">Roblox page ↗</a>';
+      tdSrc.textContent = "reads: games ·v1 universe " + P2027_TEST_UNIVERSE + " (Tableboard Studios Development · live)";
+    } else {
+      tdEl.textContent = "…";
+      tdEl.className = "mark na";
+      tdD.textContent = "Reading Project 2027 Testing Server live…";
+    }
+  }
 
   if (!games){
     st.textContent = "…";
+    st.className = "mark na";
     why.textContent = TS_BASE ? "Holding the last automatic reading (" + fmtDate(TS_BASE.checked_at) + "): " + TS_BASE.universeCount + " universes under the group, " + (TS_BASE.flagged && TS_BASE.flagged.length ? TS_BASE.flagged.length + " flagged." : "none flagged.") : "Reading the public game list…";
+    if (st26){
+      if (TS_BASE && TS_BASE.project2026){
+        st26.textContent = TS_BASE.project2026.status || "SHIPPED";
+        st26.className = "mark " + (TS_BASE.project2026.status === "ACTIVE" || TS_BASE.project2026.status === "SHIPPED" ? "yes" : "na");
+        why26.textContent = TS_BASE.project2026.detail || "Holding the last automatic reading for Project 2026 testing server.";
+      } else {
+        st26.textContent = "…";
+        st26.className = "mark na";
+      }
+    }
     pEl.textContent = "…";
     return;
   }
@@ -926,10 +1024,16 @@ function renderTesting(games, members, game){
   // flag anything that could be testing activity: a test-named universe, a
   // recently-touched universe other than the main game, or a brand-new id
   const fl = [];
+  let p2027Match = null;
+  let p2026Match = null;
+  let legacyTestCount = 0;
   for (const g of games){
+    const name = g.name || "";
     const recent = g.updated && daysAgo(g.updated) < 3;
-    const testy = /(project\s*202[7]|\btest\b|\bbeta\b)/i.test(g.name || "");
     const isNew = TS_BASE && Array.isArray(TS_BASE.knownIds) && !TS_BASE.knownIds.includes(g.id);
+    if (/project\s*2027/i.test(name)) p2027Match = g;
+    if (/project\s*2026/i.test(name)) p2026Match = g;
+    if (g.id !== UNIVERSE && /\b(testing\s*server|testing\s*grounds|test\s*ship)\b/i.test(name)) legacyTestCount++;
     if (g.id !== UNIVERSE && (recent || isNew)) fl.push(Object.assign({}, g, {newOne: !!isNew}));
   }
   const seen = {}, fl2 = [];
@@ -940,40 +1044,105 @@ function renderTesting(games, members, game){
   let newest = null, newestName = "";
   for (const g of games) if (g.updated && (!newest || new Date(g.updated) > new Date(newest))){ newest = g.updated; newestName = g.name; }
 
-  st.textContent = "NOT PUBLIC";
-  why.textContent = "A testing server is a private Roblox place, and private places are invisible to every public Roblox API, so no public trace is expected while it tests. What is observable: " + count + " universes under the Tableboard Studios group, none of them Project 2027.";
-  src.textContent = "reads: games ·v2 groups/" + GROUP + "/games (live) · private places are never listed";
+  if (p2027Match){
+    st.textContent = "PUBLIC";
+    st.className = "mark yes";
+    why.textContent = "A Project 2027 universe (" + p2027Match.name + ", ID " + p2027Match.id + ") is listed under Tableboard Studios" + (p2027Match.updated ? ", updated " + fmtDate(p2027Match.updated) : "") + ".";
+    if (cmp27){ cmp27.textContent = "PUBLIC"; cmp27.className = "flag ok"; }
+  } else if (p27ts){
+    const today = isSameLocalDay(p27ts.updated);
+    st.textContent = "GROUP ONLY";
+    st.className = "mark " + (today ? "yes" : "maybe");
+    why.textContent = "Project 2027 Testing Server exists under Tableboard Studios Development (group " + DEV_GROUP + ", universe " + P2027_TEST_UNIVERSE + ") and is restricted to group members under NDA (" + (p27ts.playing != null ? p27ts.playing + " active" : "0 active") + ", " + (p27ts.visits != null ? p27ts.visits + " visits" : "") + ", " + (today ? "updated today at " + fmtTimeShort(p27ts.updated) : "last updated " + fmtDate(p27ts.updated)) + "). Not yet open to the public on main group " + GROUP + ".";
+    if (cmp27){ cmp27.textContent = today ? "UPDATED TODAY" : "GROUP ONLY"; cmp27.className = "flag " + (today ? "ok" : "ask"); }
+  } else if (fl2.length){
+    st.textContent = "SIGNAL";
+    st.className = "mark maybe";
+    why.textContent = fl2.length + " flagged universe(s) detected on the group list (" + fl2.map(f => f.name).join(", ") + "), while private Project 2027 test places remain hidden.";
+    if (cmp27){ cmp27.textContent = "SIGNAL"; cmp27.className = "flag ask"; }
+  } else {
+    st.textContent = "NOT PUBLIC";
+    st.className = "mark na";
+    why.textContent = "A testing server is a private Roblox place, and private places are invisible to every public Roblox API, so no public trace is expected while it tests. What is observable: " + count + " universes under the Tableboard Studios group, none of them Project 2027.";
+    if (cmp27){ cmp27.textContent = "NOT PUBLIC"; cmp27.className = "flag ask"; }
+  }
+  src.textContent = "reads: games ·v1 universe " + P2027_TEST_UNIVERSE + " & games ·v2 groups/" + GROUP + "/games (live)";
+
+  if (st26){
+    const p26DevNote = p26dev && p26dev.updated ? " P26 Ship Handling Development Place (group " + DEV_GROUP + ") was last updated " + fmtDate(p26dev.updated) + "." : "";
+    const cssTsNote = cssTs && cssTs.updated ? " Cruise Ship Simulator Testing Server was last updated " + fmtDate(cssTs.updated) + " (" + (cssTs.visits || 0).toLocaleString() + " visits)." : "";
+    if (p2026Match){
+      const p26Recent = p2026Match.updated && daysAgo(p2026Match.updated) < 3;
+      TS_LIVE.p2026Status = p26Recent ? "ACTIVE" : "LISTED";
+      st26.textContent = TS_LIVE.p2026Status;
+      st26.className = "mark " + (p26Recent ? "yes" : "maybe");
+      TS_LIVE.p2026Why = "Found universe \"" + p2026Match.name + "\" (ID " + p2026Match.id + ")" + (p2026Match.updated ? ", last updated " + fmtDate(p2026Match.updated) : "") + ".";
+      if (cmp26){ cmp26.textContent = TS_LIVE.p2026Status; cmp26.className = "flag ok"; }
+    } else if (game && game.updated){
+      TS_LIVE.p2026Status = "SHIPPED";
+      st26.textContent = "SHIPPED";
+      st26.className = "mark yes";
+      TS_LIVE.p2026Why = "No separate public Project 2026 testing server is active across the " + count + " main group universes — Project 2026 (Spirit class & Safety Systems) has shipped into Cruise Ship Simulator" + (game.playing != null ? " (" + game.playing.toLocaleString() + " playing now, updated " + fmtDate(game.updated) + ")" : " (updated " + fmtDate(game.updated) + ")") + "." + p26DevNote + cssTsNote + " " + legacyTestCount + " older test places on the main group remain inactive.";
+      if (cmp26){ cmp26.textContent = "SHIPPED"; cmp26.className = "flag ok"; }
+    } else {
+      TS_LIVE.p2026Status = "NOT PUBLIC";
+      st26.textContent = "NOT PUBLIC";
+      st26.className = "mark na";
+      TS_LIVE.p2026Why = "No separate public Project 2026 testing server appears among the " + count + " group universes; Project 2026 already shipped into Cruise Ship Simulator." + p26DevNote;
+      if (cmp26){ cmp26.textContent = "SHIPPED"; cmp26.className = "flag ok"; }
+    }
+    why26.textContent = TS_LIVE.p2026Why;
+    src26.textContent = "reads: games ·v2 groups/" + GROUP + "/games & games ·v1 universe " + UNIVERSE + ", " + P2026_DEV_UNIVERSE + " (live)";
+  }
 
   cEl.textContent = String(count);
-  cD.textContent = "Newest activity: " + (newestName ? newestName + ", " + fmtDate(newest) + "." : "none listed") + " A new Project 2027 universe would appear on this list the moment it goes public.";
+  cD.textContent = "Newest activity on main group: " + (newestName ? newestName + ", " + fmtDate(newest) + "." : "none listed") + " A public Project 2027 universe would appear on this list the moment it opens.";
 
   if (fl2.length){
     fEl.textContent = fl2.length + " FLAG" + (fl2.length > 1 ? "S" : "");
+    fEl.className = "mark maybe";
     fD.textContent = fl2.map(f => (f.newOne ? "NEW: " : "") + f.name).join(" · ") + ". Possible test activity, worth watching.";
   } else {
     fEl.textContent = "NONE";
-    fD.textContent = "Nothing new and nothing recently touched against the automatic-check baseline. Old leftovers (Untitled Game, void, test ship wip from 2019) sit untouched, clearly not Project 2027.";
+    fEl.className = "mark na";
+    fD.textContent = "Nothing new and nothing recently touched against the automatic-check baseline on main group " + GROUP + ". Active 2027 testing sits on Tableboard Studios Development (" + DEV_GROUP + ").";
   }
 
   // AI analyst: deterministic reasoning over the same live data, shown openly
   const R = []; let score = 0;
-  R.push("Live list read: " + count + " universes under the group, " + fl2.length + " flagged. A clean public list is the strongest single signal that nothing test-related has gone public.");
-  if (fl2.length){ score += 35; R.push("Flagged: " + fl2.map(f => f.name).join(", ") + " — testing-server signal raised."); }
+  if (p27ts && p27ts.updated){
+    const today = isSameLocalDay(p27ts.updated);
+    if (today){
+      score += 45;
+      R.push("Project 2027 Testing Server (ID " + P2027_TEST_UNIVERSE + ", Tableboard Studios Development): UPDATED TODAY at " + fmtTimeShort(p27ts.updated) + " (" + relTime(p27ts.updated) + ") — " + (p27ts.visits || 0) + " visits, " + (p27ts.favoritedCount || 0) + " favorites, " + (p27ts.playing || 0) + " active, NDA group-only.");
+    } else if (daysAgo(p27ts.updated) < 7){
+      score += 25;
+      R.push("Project 2027 Testing Server (ID " + P2027_TEST_UNIVERSE + "): not updated today, last updated " + fmtDate(p27ts.updated) + " (" + relTime(p27ts.updated) + ").");
+    } else {
+      R.push("Project 2027 Testing Server (ID " + P2027_TEST_UNIVERSE + "): not updated today (last updated " + fmtDate(p27ts.updated) + ").");
+    }
+  }
+  if (p27build && p27build.updated){
+    if (daysAgo(p27build.updated) < 7) score += 15;
+    R.push("Project 2027 Build System Development (ID " + P2027_BUILD_UNIVERSE + "): last updated " + fmtDate(p27build.updated) + " (" + (p27build.visits || 0) + " visits, " + (p27build.favoritedCount || 0) + " favorites).");
+  }
+  R.push("Main group list (" + count + " universes): " + fl2.length + " flagged. No public Project 2027 experience has opened on the main group yet.");
+  R.push("Project 2026 testing server status (" + (TS_LIVE.p2026Status || "SHIPPED") + "): " + (p2026Match ? p2026Match.name + " detected in group universes." : "Spirit class and Safety Systems are already shipped in Cruise Ship Simulator" + (p26dev && p26dev.updated ? "; P26 Ship Handling Dev Place last updated " + fmtDate(p26dev.updated) + "." : ".")));
+  if (fl2.length){ score += 20; R.push("Flagged on main group: " + fl2.map(f => f.name).join(", ") + " — public testing signal raised."); }
   const upd = game && game.updated ? daysAgo(game.updated) : null;
-  if (upd != null && upd < 2){ score += 20; R.push("Cruise Ship Simulator was updated about " + Math.max(1, Math.round(upd)) + " day(s) ago — the team is in build mode, the likeliest window for test sessions."); }
-  else if (upd != null) R.push("Cruise Ship Simulator was last updated " + fmtDate(game.updated) + " — no fresh build activity in the last two days.");
-  R.push("Project 2027 is announced and in build-out through 2026, which is exactly when testing happens, but testing itself stays invisible until the studio makes something public.");
-  if (members) R.push(members.toLocaleString() + " members in the group; test news breaks in the TBS Discord first, which this page cannot read live.");
-  R.push("Honest limit: a private test place leaves no public signal at all, so no signal does not mean no testing.");
+  if (upd != null && upd < 2){ score += 20; R.push("Cruise Ship Simulator was updated about " + Math.max(1, Math.round(upd)) + " day(s) ago — the team is actively shipping across both groups."); }
+  else if (upd != null) R.push("Cruise Ship Simulator was last updated " + fmtDate(game.updated) + ".");
+  if (members) R.push(members.toLocaleString() + " members in the main group; invite-only development group (" + DEV_GROUP + ") carries the NDA testing server.");
   TS_LIVE.score = Math.min(100, score);
   TS_LIVE.verdict = TS_LIVE.score >= 50 ? "STRONG SIGNALS" : (TS_LIVE.score >= 20 ? "EARLY SIGNALS" : "NO PUBLIC SIGNAL");
   pEl.textContent = TS_LIVE.score + "%";
+  pEl.className = "mark " + (TS_LIVE.score >= 50 ? "yes" : (TS_LIVE.score >= 20 ? "maybe" : "na"));
   rBox.innerHTML = R.map(r => "<li>" + esc(r) + "</li>").join("");
   TS_LIVE.when = new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
 }
 
 // ---- helper bot ------------------------------------------------------------
-const CHIPS = ["What's the answer right now?", "Testing server status?", "When does it come out?", "What does YEAH mean?", "Show the stats", "How do automatic checks work?"];
+const CHIPS = ["Is the test server updated today?", "Project 2026 testing server?", "Testing server status?", "What's the answer right now?", "When does it come out?", "Show the stats"];
 const log = document.getElementById('chatlog');
 function stamp(){ return new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); }
 function addMsg(text, who){
@@ -994,13 +1163,17 @@ function botAnswer(q){
   const A = LIVE.answer || '…';
 
   if (has('hi','hello','hey','yo ') || t.trim()==='yo') {
-    return 'Hey! I read this page\'s live Roblox data. Right now the big answer is **' + A + '** (' + (LIVE.score||'checks loading') + '). Ask me anything: the teaser, the release date, the stats, how the checks work.';
+    return 'Hey! I read this page\'s live Roblox data. Right now the big answer is **' + A + '** (' + (LIVE.score||'checks loading') + '). Ask me anything: if the testing server was updated today, the teaser, the release date, the stats, or how the checks work.';
+  }
+  if (has('updated today','today','nda','development group','7714371','9312735138')) {
+    if (TS_LIVE.p2027UpdatedToday == null) return "Still reading Project 2027 Testing Server live — give it a second and ask again.";
+    return "**Project 2027 Testing Server updated today:** **" + (TS_LIVE.p2027UpdatedToday ? "YES" : "NO") + "** — " + TS_LIVE.p2027Why + " It sits under Tableboard Studios Development (invite-only, NDA, group members only).";
   }
   if (has('answer right now','current answer','what is the answer','whats the answer','is tableboard making','is it real','still making')) {
     return 'The page\'s answer right now is **' + A + '**. ' + esc(LIVE.why||'') + '\n' + (LIVE.score||'') + (LIVE.pct && LIVE.pct !== '—' ? ' · confidence ' + LIVE.pct : '');
   }
   if (has('yeah')) {
-    return '**YEAH** is the strongest answer this page can give: it fires only when the group description lists Project 2027 AND a public Roblox place for it exists — announced and playable. Today there is no public place yet, so the top reachable answer is YES.';
+    return '**YEAH** is the strongest answer this page can give: it fires only when the group description lists Project 2027 AND a public Roblox place for it exists — announced and playable. Today the Project 2027 Testing Server is group-members-only under NDA, so the top reachable answer is YES.';
   }
   if (has('maybe')) {
     return '**MAYBE** fires when the group description drops Project 2027 but two or more other checks still say yes — for example the announcement is real and the studio keeps shipping updates. It means the project is plausibly alive but no longer confirmed on Roblox.';
@@ -1019,9 +1192,14 @@ function botAnswer(q){
   }
   if (has('test server','testing server','playtest','beta')) {
     if (TS_LIVE.count == null) return "The testing server watch is still reading its first live list. Give it a few seconds and ask again.";
-    return TS_LIVE.verdict === "NO PUBLIC SIGNAL"
-      ? "No public testing signal: " + TS_LIVE.count + " universes under the Tableboard Studios group and none is Project 2027 or new. Private test places leave no public trace, so the watch waits for the moment one becomes visible."
-      : "The testing server watch has " + TS_LIVE.flagged + " flag(s) — possible test activity just went public. Details are in the Testing server watch section.";
+    const p27Today = TS_LIVE.p2027UpdatedToday == null ? "" : ("\n\n**Updated today (Project 2027 Testing Server):** **" + (TS_LIVE.p2027UpdatedToday ? "YES" : "NO") + "** — " + TS_LIVE.p2027Why);
+    const p26 = "**Project 2026 testing server:** **" + (TS_LIVE.p2026Status || "SHIPPED") + "** — " + (TS_LIVE.p2026Why || "Project 2026 shipped into Cruise Ship Simulator with no separate public 2026 test place active.");
+    const p27 = TS_LIVE.p2027UpdatedToday != null
+      ? "**Project 2027 testing server:** **GROUP ONLY (NDA)** under Tableboard Studios Development — not open to the public yet."
+      : (TS_LIVE.verdict === "NO PUBLIC SIGNAL"
+        ? "**Project 2027 testing server:** **NOT PUBLIC** — " + TS_LIVE.count + " universes under the Tableboard Studios group and none is Project 2027 or new."
+        : "**Project 2027 testing server:** **" + TS_LIVE.flagged + " flag(s)** — possible test activity just went public. Details are in the Testing server watch section.");
+    return p27 + p27Today + "\n\n" + p26;
   }
   if (has('play','try it','can i play')) {
     return 'Not yet — no public Roblox place for Project 2027 exists yet (it is in the unknowns list on this page, and it is the one fact that flips the answer to YEAH). What you can play today is Cruise Ship Simulator, freshly updated Dec 11 with the Seaside region and a new port. The buttons at the bottom of the page take you there.';
@@ -1036,7 +1214,7 @@ function botAnswer(q){
     return 'The page calls Roblox\'s public APIs straight from your browser: the group endpoints for the description and member count, the games endpoint for visits, players, favorites and last update. Six checks each read that data; the overall answer follows the YES/MAYBE/NO/YEAH rules in the table on the page. The Method & sources section lists every endpoint.';
   }
   if (has('2026','spirit','safety','alarm')) {
-    return 'Project 2026 brought the Spirit class and its Safety Systems and alarms to Cruise Ship Simulator. Nothing official connects 2027 to it yet — the comparison table on this page keeps confirmed facts and unknowns separate.';
+    return 'Project 2026 brought the Spirit class and its Safety Systems and alarms to Cruise Ship Simulator. Its testing server status is **' + (TS_LIVE.p2026Status || 'SHIPPED') + '**' + (TS_LIVE.p2026Why ? ' (' + TS_LIVE.p2026Why + ')' : '') + ' Nothing official connects 2027 to it yet.';
   }
   if (has('cruise ship simulator','css','main game','what game')) {
     return 'Cruise Ship Simulator is the studio\'s main game: drive cruise ships around Mediterranean and Bahamas ports, start small and buy larger classes. It is in BETA and just shipped [SEASIDE + NEW PORT!] on Dec 8, 2026.';

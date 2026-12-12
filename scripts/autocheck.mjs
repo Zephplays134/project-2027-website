@@ -4,6 +4,10 @@
 // paint before its own in-browser live refresh takes over.
 const UNIVERSE = 5897329101;   // Cruise Ship Simulator
 const GROUP    = 4795028;      // Tableboard Studios
+const P2027_TEST_UNIVERSE  = 9312735138;   // Project 2027 Testing Server (Tableboard Studios Development 7714371)
+const P2027_BUILD_UNIVERSE = 10764157170;  // Project 2027 Build System Development
+const P2026_DEV_UNIVERSE   = 10762906811;  // P26 Ship Handling Development Place
+const CSS_TEST_UNIVERSE    = 5897327079;   // Cruise Ship Simulator Testing Server
 const PLACE_EXISTS = false;    // dated manual verification; drives YEAH, not a check row
 
 async function j(url){
@@ -32,7 +36,19 @@ function fmtDate(iso){
 const pause = (ms) => new Promise(r => setTimeout(r, ms));
 const groups2 = await j(`https://groups.roproxy.com/v2/groups?groupIds=${GROUP}`).then(x => x && x.data && x.data[0]);
 await pause(400);
-const games = await j(`https://games.roproxy.com/v1/games?universeIds=${UNIVERSE}`).then(x => x && x.data && x.data[0]);
+const uIds = [UNIVERSE, P2027_TEST_UNIVERSE, P2027_BUILD_UNIVERSE, P2026_DEV_UNIVERSE, CSS_TEST_UNIVERSE].join(',');
+const uData = await j(`https://games.roproxy.com/v1/games?universeIds=${uIds}`).then(x => (x && Array.isArray(x.data)) ? x.data : []);
+const games = uData.find(u => u.id === UNIVERSE) || null;
+const pickDev = (id) => {
+  const u = uData.find(x => x.id === id);
+  return u ? { id: u.id, rootPlaceId: u.rootPlaceId, name: u.name, updated: u.updated || null, created: u.created || null, visits: u.visits ?? null, playing: u.playing ?? null, favoritedCount: u.favoritedCount ?? null, maxPlayers: u.maxPlayers ?? null } : null;
+};
+const devServers = uData.length ? {
+  p2027Testing: pickDev(P2027_TEST_UNIVERSE),
+  p2027Build: pickDev(P2027_BUILD_UNIVERSE),
+  p2026Dev: pickDev(P2026_DEV_UNIVERSE),
+  cssTesting: pickDev(CSS_TEST_UNIVERSE)
+} : null;
 await pause(400);
 const groups1 = await j(`https://groups.roproxy.com/v1/groups/${GROUP}`);
 
@@ -51,17 +67,34 @@ if (ggames && Array.isArray(ggames.data)){
     if (prev && prev.testing && Array.isArray(prev.testing.knownIds)) prevKnown = prev.testing.knownIds;
   } catch (e) {}
   const flagged = [];
+  let p2026Match = null;
+  let legacyTestCount = 0;
   for (const g of ggames.data){
+    const name = g.name || "";
     const recent = g.updated && daysAgo(g.updated) < 3;
-    const testy = /(project\s*202[7]|\btest\b|\bbeta\b)/i.test(g.name || "");
+    const testy = /(project\s*202[7]|\btest\b|\bbeta\b)/i.test(name);
     const isNew = prevKnown && !prevKnown.includes(g.id);
+    if (/project\s*2026/i.test(name)) p2026Match = g;
+    if (g.id !== UNIVERSE && /\b(testing\s*server|testing\s*grounds|test\s*ship)\b/i.test(name)) legacyTestCount++;
     if (g.id !== UNIVERSE && (recent || isNew)) flagged.push({id: g.id, name: g.name, updated: g.updated || null, newOne: !!isNew, testNamed: !!testy});
   }
+  const p2026Status = p2026Match
+    ? (p2026Match.updated && daysAgo(p2026Match.updated) < 3 ? "ACTIVE" : "LISTED")
+    : (games && games.updated ? "SHIPPED" : "NOT PUBLIC");
+  const p2026Detail = p2026Match
+    ? `Found universe "${p2026Match.name}" (ID ${p2026Match.id})${p2026Match.updated ? `, last updated ${fmtDate(p2026Match.updated)}` : ""}.`
+    : `No separate public Project 2026 testing server is active across the ${ggames.data.length} group universes — Project 2026 (Spirit class & Safety Systems) has shipped into Cruise Ship Simulator${games && games.updated ? ` (updated ${fmtDate(games.updated)})` : ""}. ${legacyTestCount} older test places on the group remain inactive.`;
   testing = {
     universeCount: ggames.data.length,
     knownIds: ggames.data.map(g => g.id),
     flagged,
     status: flagged.length ? "SIGNAL" : "NO PUBLIC SIGNAL",
+    project2026: {
+      status: p2026Status,
+      detail: p2026Detail,
+      legacyTestCount
+    },
+    devServers,
     games: ggames.data.slice(0, 50).map(g => ({id: g.id, name: g.name, updated: g.updated || null}))
   };
 }

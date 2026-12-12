@@ -1,0 +1,16 @@
+{
+  "name": "project-2027-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live answer key and tracker for Tableboard Studios' Project 2027",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check scripts/autocheck.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,63 +1,10 @@
 {
-  "checked_at": "2026-12-12T17:35:29.974476+00:00",
+  "checked_at": "2026-12-12T18:02:27.735Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
   "total": 6,
   "description": "--------------------------------------------------------------------\nHere at Tableboard Studios, we create enjoyable maritime games you may enjoy for countless hours and give you a memorable experience.\n--------------------------------------------------------------------\nCurrent Games: \n-Cruise Ship Simulator (2025)\nhttps://www.roblox.com/games/17234598656/Cruise-Ship-Simulator\n\n-Project 2027 (2027)\nTo be announced.\n--------------------------------------------------------------------\nDiscontinued Games: \n-Cruise Line Simulator: A New Era\nhttps://www.roblox.com/games/11955907947/Cruise-Line-Simulator-A-New-Era\n\n-Cruise Line Simulator: Classic\nhttps://www.roblox.com/games/6834929523/Cruise-Line-Simulator",
-  "stats": {
-    "visits": 6599384,
-    "playing": 95,
-    "favs": 36134,
-    "members": 46983,
-    "updated": "2026-12-11T23:16:42.065Z",
-    "updatedNote": "under 2 weeks ago",
-    "created": "2019-03-13T02:09:35.973Z"
-  },
-  "checks": [
-    {
-      "id": "desc",
-      "title": "Group description on Roblox",
-      "detail": "The Tableboard Studios group description mentions Project 2027.",
-      "state": "yes",
-      "src": "groups \u00b7v2 description (auto)"
-    },
-    {
-      "id": "current",
-      "title": "Listed under Current Games",
-      "detail": "It is listed under Current Games (not discontinued).",
-      "state": "yes",
-      "src": "groups \u00b7v2 description (auto)"
-    },
-    {
-      "id": "active",
-      "title": "The studio is actively building",
-      "detail": "Cruise Ship Simulator last updated Dec 11, 2026 \u2014 under two weeks ago, the studio is actively building.",
-      "state": "yes",
-      "src": "games \u00b7v1 (auto)"
-    },
-    {
-      "id": "community",
-      "title": "Players are on right now",
-      "detail": "95 players in Cruise Ship Simulator on this automatic run \u2014 the community is live.",
-      "state": "yes",
-      "src": "games \u00b7v1 (auto)"
-    },
-    {
-      "id": "tease",
-      "title": "The studio announced it themselves",
-      "detail": "Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: \"Are you ready for our next project? We sure are!\" \u2014 credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.",
-      "state": "yes",
-      "src": "TBS Discord \u00b7 forwarded (static)"
-    },
-    {
-      "id": "group",
-      "title": "The Tableboard Studios group is active",
-      "detail": "46,983 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 \u2014 an active studio with the audience ready for its next project.",
-      "state": "yes",
-      "src": "groups \u00b7v1 members (auto)"
-    }
-  ],
   "testing": {
     "universeCount": 42,
     "knownIds": [
@@ -106,6 +53,57 @@
     ],
     "flagged": [],
     "status": "NO PUBLIC SIGNAL",
+    "project2026": {
+      "status": "SHIPPED",
+      "detail": "No separate public Project 2026 testing server is active across the 42 group universes — Project 2026 (Spirit class & Safety Systems) has shipped into Cruise Ship Simulator (updated Dec 11, 2026). 4 older test places on the group remain inactive.",
+      "legacyTestCount": 4
+    },
+    "devServers": {
+      "p2027Testing": {
+        "id": 9312735138,
+        "rootPlaceId": 107818503696653,
+        "name": "Project 2027 Testing Server",
+        "updated": "2026-12-12T17:57:37.538Z",
+        "created": "2025-12-07T01:27:35.247Z",
+        "visits": 59,
+        "playing": 0,
+        "favoritedCount": 4,
+        "maxPlayers": 50
+      },
+      "p2027Build": {
+        "id": 10764157170,
+        "rootPlaceId": 86392170052784,
+        "name": "Project 2027 Build System Development",
+        "updated": "2026-12-08T16:30:38.624Z",
+        "created": "2026-08-28T14:34:24.322Z",
+        "visits": 32,
+        "playing": 0,
+        "favoritedCount": 3,
+        "maxPlayers": 50
+      },
+      "p2026Dev": {
+        "id": 10762906811,
+        "rootPlaceId": 119628144738935,
+        "name": "P26 Ship Handling Development Place",
+        "updated": "2026-08-27T15:04:10.578Z",
+        "created": "2026-08-26T22:19:19.256Z",
+        "visits": 0,
+        "playing": 0,
+        "favoritedCount": 0,
+        "maxPlayers": 50
+      },
+      "cssTesting": {
+        "id": 5897327079,
+        "rootPlaceId": 17234591235,
+        "name": "Cruise Ship Simulator Testing Server",
+        "updated": "2026-12-08T00:42:10.851Z",
+        "created": "2024-04-21T05:03:09.89Z",
+        "visits": 5933,
+        "playing": 0,
+        "favoritedCount": 45,
+        "maxPlayers": 30
+      }
+    },
     "games": [
       {
         "id": 9280554509,
@@ -317,7 +315,59 @@
         "name": "Cargo Ship Tycoon Alpha",
         "updated": "2020-08-05T02:54:05.8Z"
       }
-    ],
-    "checked_at": "2026-12-12T17:35:29.974476+00:00"
-  }
+    ]
+  },
+  "stats": {
+    "visits": 6599571,
+    "playing": 100,
+    "favs": 36134,
+    "members": 46983,
+    "updated": "2026-12-11T23:16:42.065Z",
+    "updatedNote": "under 2 weeks ago",
+    "created": "2019-03-13T02:09:35.973Z"
+  },
+  "checks": [
+    {
+      "id": "desc",
+      "title": "Group description on Roblox",
+      "detail": "The Tableboard Studios group description mentions Project 2027.",
+      "state": "yes",
+      "src": "groups ·v2 description (auto)"
+    },
+    {
+      "id": "current",
+      "title": "Listed under Current Games",
+      "detail": "It is listed under Current Games (not discontinued).",
+      "state": "yes",
+      "src": "groups ·v2 description (auto)"
+    },
+    {
+      "id": "active",
+      "title": "The studio is actively building",
+      "detail": "Cruise Ship Simulator last updated Dec 11, 2026 — under two weeks ago, the studio is actively building.",
+      "state": "yes",
+      "src": "games ·v1 (auto)"
+    },
+    {
+      "id": "community",
+      "title": "Players are on right now",
+      "detail": "100 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "state": "yes",
+      "src": "games ·v1 (auto)"
+    },
+    {
+      "id": "tease",
+      "title": "The studio announced it themselves",
+      "detail": "Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: \"Are you ready for our next project? We sure are!\" — credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.",
+      "state": "yes",
+      "src": "TBS Discord · forwarded (static)"
+    },
+    {
+      "id": "group",
+      "title": "The Tableboard Studios group is active",
+      "detail": "46,983 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "state": "yes",
+      "src": "groups ·v1 members (auto)"
+    }
+  ]
 }
