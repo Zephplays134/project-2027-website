@@ -914,7 +914,7 @@ function botAnswer(q){
     return 'Bryce_TBS (Lead Developer & CEO) made the announcement, crediting Senior Developers @gt_awsomejos and @Dxrq1, with @Game Development Pings tagged. That is everyone the studio has named so far.';
   }
   if (has('play','try it','can i play')) {
-    return 'Not yet — no public Roblox place for Project 2027 exists yet (it is in the What we don't know yet list, and it is the one fact that flips the answer to YEAH). What you can play today is Cruise Ship Simulator, freshly updated Dec 11 with the Seaside region and a new port. The buttons at the bottom of the page take you there.';
+    return 'Not yet — no public Roblox place for Project 2027 exists yet (it is in the unknowns list on this page, and it is the one fact that flips the answer to YEAH). What you can play today is Cruise Ship Simulator, freshly updated Dec 11 with the Seaside region and a new port. The buttons at the bottom of the page take you there.';
   }
   if (has('stat','number','visits','players','members','favorites','how many')) {
     return 'Live from the Roblox API: ' + (LIVE.visits||'—') + ' visits all time, ' + (LIVE.playing||'—') + ' playing right now, ' + (LIVE.favs||'—') + ' favorites' + (LIVE.members ? ', ' + LIVE.members + ' group members' : '') + '. Cruise Ship Simulator last updated ' + (LIVE.updated||'recently') + '. The grid on the page counts these up as they land.';
