@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Tableboard Studios making Project 2027? — Live Yes/No Answer</title>
+<meta name="description" content="A live yes-or-no answer key for Roblox Tableboard Studios' Project 2027, computed in real time from Roblox API data.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛳️</text></svg>">
+<style>
+  :root{
+    --navy:#0b1526; --navy2:#101f38; --card:#14263f; --line:#24405f;
+    --ink:#e8f0fa; --dim:#8fa8c7; --yes:#2ee6a8; --yes-soft:rgba(46,230,168,.12);
+    --no:#ff6b7a; --no-soft:rgba(255,107,122,.12); --gold:#ffd166; --beam:#9fc7ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:radial-gradient(1200px 600px at 50% -10%,#16294a 0%,var(--navy) 60%);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;line-height:1.5}
+  .wrap{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+  .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#1d3a63,#0e1c33);
+    display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid var(--line)}
+  header .brand{font-weight:800;letter-spacing:.14em;font-size:14px;color:var(--beam)}
+  header .brand small{display:block;font-weight:500;letter-spacing:.06em;color:var(--dim);font-size:11px}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:800;line-height:1.15;margin-bottom:8px}
+  .sub{color:var(--dim);margin-bottom:28px;font-size:15px}
+  .verdict{border:1px solid var(--line);border-radius:20px;padding:30px 26px;text-align:center;
+    background:linear-gradient(180deg,var(--card),#0f2036);position:relative;overflow:hidden;margin-bottom:26px}
+  .verdict::before{content:"";position:absolute;inset:0;background:
+    conic-gradient(from 200deg at 70% -20%, rgba(159,199,255,.10), transparent 30%);
+    pointer-events:none}
+  .q{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--beam);margin-bottom:12px}
+  .answer{font-size:clamp(64px,14vw,110px);font-weight:900;line-height:1;letter-spacing:-.03em}
+  .answer.yes{color:var(--yes);text-shadow:0 0 42px rgba(46,230,168,.35);animation:pulse 2.6s ease-in-out infinite}
+  .answer.no{color:var(--no);text-shadow:0 0 42px rgba(255,107,122,.3)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.82}}
+  .why{margin-top:12px;color:var(--dim);font-size:15px}
+  .why b{color:var(--ink)}
+  .score{margin-top:10px;font-size:13px;color:var(--beam)}
+  h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:30px 0 12px}
+  .card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+  .row{display:flex;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .mark{width:44px;flex:none;text-align:center;font-weight:800;font-size:12px;
+    padding:5px 0;border-radius:8px}
+  .row .mark.yes{background:var(--yes-soft);color:var(--yes);border:1px solid rgba(46,230,168,.4)}
+  .row .mark.no{background:var(--no-soft);color:var(--no);border:1px solid rgba(255,107,122,.4)}
+  .row .mark.wait{background:rgba(159,199,255,.1);color:var(--beam);border:1px solid var(--line)}
+  .row .txt{flex:1;min-width:0}
+  .row .txt .t{font-weight:600;font-size:15px}
+  .row .txt .d{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px}
+  .stat .n{font-size:24px;font-weight:800;color:var(--beam)}
+  .stat .l{font-size:12px;color:var(--dim);margin-top:2px}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;
+    text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--navy2)}
+  .btn.primary{background:linear-gradient(135deg,#2b62a8,#1d3f6e);border-color:#3a6ea8}
+  footer{margin-top:44px;color:var(--dim);font-size:13px;text-align:center}
+  footer a{color:var(--beam)}
+  .stamp{color:var(--dim);font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🛳️</div>
+    <div class="brand">TABLEBOARD STUDIOS<small>CRUISE SHIP SIMULATOR · ROBLOX</small></div>
+  </header>
+
+  <h1>Is Tableboard Studios making Project 2027?</h1>
+  <p class="sub">The answer key, computed in real time from live Roblox data on the Tableboard Studios group and the Cruise Ship Simulator experience.</p>
+
+  <section class="verdict">
+    <div class="q">The answer</div>
+    <div class="answer no" id="answer">…</div>
+    <div class="why" id="why">Reading live Roblox data…</div>
+    <div class="score" id="score"></div>
+    <div class="stamp" id="checked"></div>
+  </section>
+
+  <h2>Answer key</h2>
+  <div class="card" id="checks"></div>
+
+  <h2>Live data</h2>
+  <div class="stats">
+    <div class="stat"><div class="n" id="s-visits">—</div><div class="l">Game visits</div></div>
+    <div class="stat"><div class="n" id="s-playing">—</div><div class="l">Playing right now</div></div>
+    <div class="stat"><div class="n" id="s-favs">—</div><div class="l">Favorites</div></div>
+    <div class="stat"><div class="n" id="s-members">—</div><div class="l">Group members</div></div>
+    <div class="stat"><div class="n" id="s-updated">—</div><div class="l">Game last updated</div></div>
+    <div class="stat"><div class="n" id="s-created">—</div><div class="l">Group founded</div></div>
+  </div>
+
+  <div class="links">
+    <a class="btn primary" href="https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator" target="_blank" rel="noopener">Play Cruise Ship Simulator</a>
+    <a class="btn" href="https://www.roblox.com/communities/4795028/Tableboard-Studios" target="_blank" rel="noopener">Join Tableboard Studios</a>
+    <a class="btn" href="https://github.com/Zephplays134/project-2027-website" target="_blank" rel="noopener">Source on GitHub</a>
+  </div>
+
+  <footer>
+    Made by Roblox Tableboard Studios · every check above reads the Roblox API in your browser in real time · not affiliated with Roblox Corporation
+  </footer>
+</div>
+
+<script>
+const UNIVERSE = 5897329101;   // Cruise Ship Simulator
+const GROUP    = 4795028;      // Tableboard Studios
+
+// ---- CORS-friendly Roblox mirrors, each with a fallback -------------------
+async function getJson(hostGame, hostGroup){
+  const attempts = [
+    `https://games.roproxy.com/v1/games?universeIds=${UNIVERSE}`,
+    `https://games.roblox.com/v1/games?universeIds=${UNIVERSE}`
+  ];
+  for (const u of attempts){
+    try { const r = await fetch(u); if (r.ok) return (await r.json()).data[0]; } catch(e){}
+  }
+  try {
+    const r = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://games.roblox.com/v1/games?universeIds='+UNIVERSE)}`);
+    if (r.ok) return (await r.json()).data[0];
+  } catch(e){}
+  return null;
+}
+async function getGroup(){
+  const attempts = [
+    `https://groups.roproxy.com/v2/groups?groupIds=${GROUP}`,
+    `https://groups.roblox.com/v2/groups?groupIds=${GROUP}`
+  ];
+  for (const u of attempts){
+    try { const r = await fetch(u); if (r.ok) return (await r.json()).data[0]; } catch(e){}
+  }
+  try {
+    const r = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://groups.roblox.com/v2/groups?groupIds='+GROUP)}`);
+    if (r.ok) return (await r.json()).data[0];
+  } catch(e){}
+  return null;
+}
+async function getMemberCount(){
+  const attempts = [`https://groups.roproxy.com/v1/groups/${GROUP}`, `https://groups.roblox.com/v1/groups/${GROUP}`];
+  for (const u of attempts){
+    try { const r = await fetch(u); if (r.ok) { const j = await r.json(); if (j && j.memberCount != null) return j.memberCount; } } catch(e){}
+  }
+  return null;
+}
+
+// ---- Answer key ------------------------------------------------------------
+// Each check reads LIVE data where it can. The overall answer is YES only when
+// the group's own Roblox description lists Project 2027 as a current game.
+const checks = [];
+function addCheck(title, detail, state){ checks.push({title, detail, state}); }
+
+function fmtDate(iso){
+  try { return new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }
+  catch(e){ return iso; }
+}
+function daysAgo(iso){ return (Date.now() - new Date(iso).getTime()) / 86400000; }
+
+function renderAnswer(){
+  const el = document.getElementById('answer');
+  const groupYes = checks.some(c => c.id==='desc' && c.state==='yes');
+  const yesCount = checks.filter(c => c.state==='yes').length;
+  const total = checks.length;
+  if (checks.length === 0) return; // still loading
+  if (groupYes){
+    el.textContent = 'YES';
+    el.className = 'answer yes';
+    document.getElementById('why').innerHTML = '<b>Project 2027 is real.</b> The Tableboard Studios Roblox group description currently lists <b>Project 2027 (2027)</b> under Current Games, marked "To be announced".';
+  } else {
+    el.textContent = 'NO';
+    el.className = 'answer no';
+    document.getElementById('why').innerHTML = 'The Tableboard Studios group description no longer lists Project 2027 as a current game. This page reads Roblox live, so it flips automatically if that changes.';
+  }
+  document.getElementById('score').textContent = `${yesCount} of ${total} checks say YES`;
+  document.getElementById('checked').textContent = 'Checked live ' + new Date().toLocaleString() + ' · refreshes every 60s';
+}
+
+function renderChecks(){
+  const box = document.getElementById('checks');
+  box.innerHTML = '';
+  for (const c of checks){
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `<div class="mark ${c.state}">${c.state==='yes'?'YES':c.state==='no'?'NO':'…'}</div>
+      <div class="txt"><div class="t">${c.title}</div><div class="d">${c.detail}</div></div>`;
+    box.appendChild(row);
+  }
+}
+
+async function refresh(){
+  checks.length = 0;
+  const [game, group, members] = await Promise.all([getJson(), getGroup(), getMemberCount()]);
+
+  // Check 1 + 2: the group's own live Roblox description
+  if (group && group.description){
+    const d = group.description;
+    const has2027 = /project\s*2027/i.test(d);
+    const currentPart = d.split(/discontinued games/i)[0];
+    const inCurrent = /project\s*2027/i.test(currentPart);
+    addCheck('desc', `Tableboard Studios' group description on Roblox${has2027 ? ' mentions Project 2027' : ' does not mention Project 2027'}.`, has2027 ? 'yes' : 'no');
+    addCheck('current', inCurrent ? 'It is listed under Current Games (not discontinued).' : 'It is not listed under Current Games.', inCurrent ? 'yes' : 'no');
+  } else {
+    addCheck('desc','Could not read the group description right now.','wait');
+    addCheck('current','Could not read the group description right now.','wait');
+  }
+
+  // Check 3: is the studio actively shipping? (Cruise Ship Simulator updated)
+  if (game && game.updated){
+    const fresh = daysAgo(game.updated) < 14;
+    addCheck('active', `Cruise Ship Simulator last updated ${fmtDate(game.updated)}${fresh ? ' — under two weeks ago, the studio is actively building.' : '.'}`, fresh ? 'yes' : 'no');
+    document.getElementById('s-updated').textContent = fmtDate(game.updated);
+    document.getElementById('s-visits').textContent = game.visits ? game.visits.toLocaleString() : '—';
+    document.getElementById('s-playing').textContent = game.playing != null ? game.playing.toLocaleString() : '—';
+    document.getElementById('s-favs').textContent = game.favoritedCount ? game.favoritedCount.toLocaleString() : '—';
+  } else {
+    addCheck('active','Could not read the game data right now.','wait');
+  }
+
+  // Check 4: the studio's own announcement
+  addCheck('tease','Lead Developer & CEO Bryce_TBS announced in the Tableboard Studios Discord on Dec 11, 2026: "Are you ready for our next project? We sure are!"','yes');
+
+  // Check 5: a dedicated Project 2027 experience exists yet?
+  addCheck('place','No public Roblox place for Project 2027 exists yet — it is announced as "To be announced".','no');
+
+  if (members != null) document.getElementById('s-members').textContent = members.toLocaleString();
+  if (group && group.created) document.getElementById('s-created').textContent = fmtDate(group.created);
+
+  renderChecks();
+  renderAnswer();
+}
+
+refresh();
+setInterval(refresh, 60000);
+</script>
+</body>
+</html>

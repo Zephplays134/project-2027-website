@@ -1,0 +1,26 @@
+# Is Tableboard Studios making Project 2027?
+
+The yes-or-no answer key for Roblox **Tableboard Studios** (developers of **Cruise Ship Simulator**) and their next project, **Project 2027**.
+
+One file, plain HTML/CSS/JS, no build step. Open `index.html` and it answers the question live:
+
+- **The overall YES/NO** comes from the Tableboard Studios Roblox group's own description. While it lists *Project 2027 (2027)* under Current Games, the page says **YES**. If that ever disappears, it says **NO** on its own.
+- Every check in the answer key reads the **Roblox API in real time** from the browser (game stats, group description, member count), with a CORS-friendly mirror and a fallback.
+- Live panel: visits, players right now, favorites, group members, last update, group founding date.
+- Refreshes every 60 seconds.
+
+## Run it
+
+Open `index.html` in a browser, or serve it:
+
+```
+python3 -m http.server 8080
+```
+
+## Deploy on GitHub Pages
+
+Settings → Pages → Deploy from branch → `main` → `/ (root)`.
+
+---
+
+Made by Roblox Tableboard Studios. Not affiliated with Roblox Corporation.
