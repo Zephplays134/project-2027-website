@@ -930,7 +930,7 @@ function renderTesting(games, members, game){
     const recent = g.updated && daysAgo(g.updated) < 3;
     const testy = /(project\s*202[7]|\btest\b|\bbeta\b)/i.test(g.name || "");
     const isNew = TS_BASE && Array.isArray(TS_BASE.knownIds) && !TS_BASE.knownIds.includes(g.id);
-    if (g.id !== UNIVERSE && (recent || testy || isNew)) fl.push(Object.assign({}, g, {newOne: !!isNew}));
+    if (g.id !== UNIVERSE && (recent || isNew)) fl.push(Object.assign({}, g, {newOne: !!isNew}));
   }
   const seen = {}, fl2 = [];
   for (const f of fl){ if (!seen[f.id]){ seen[f.id] = 1; fl2.push(f); } }
@@ -952,7 +952,7 @@ function renderTesting(games, members, game){
     fD.textContent = fl2.map(f => (f.newOne ? "NEW: " : "") + f.name).join(" · ") + ". Possible test activity, worth watching.";
   } else {
     fEl.textContent = "NONE";
-    fD.textContent = "No new or test-named universes against the automatic-check baseline. The old extras (Untitled Game, void) have sat untouched for months.";
+    fD.textContent = "Nothing new and nothing recently touched against the automatic-check baseline. Old leftovers (Untitled Game, void, test ship wip from 2019) sit untouched, clearly not Project 2027.";
   }
 
   // AI analyst: deterministic reasoning over the same live data, shown openly

@@ -104,15 +104,8 @@
       1130069300,
       1120960757
     ],
-    "flagged": [
-      {
-        "id": 1453596329,
-        "name": "test ship wip",
-        "updated": "2019-12-19T02:50:33.497Z",
-        "newOne": false
-      }
-    ],
-    "status": "SIGNAL",
+    "flagged": [],
+    "status": "NO PUBLIC SIGNAL",
     "games": [
       {
         "id": 9280554509,

@@ -55,7 +55,7 @@ if (ggames && Array.isArray(ggames.data)){
     const recent = g.updated && daysAgo(g.updated) < 3;
     const testy = /(project\s*202[7]|\btest\b|\bbeta\b)/i.test(g.name || "");
     const isNew = prevKnown && !prevKnown.includes(g.id);
-    if (g.id !== UNIVERSE && (recent || testy || isNew)) flagged.push({id: g.id, name: g.name, updated: g.updated || null, newOne: !!isNew});
+    if (g.id !== UNIVERSE && (recent || isNew)) flagged.push({id: g.id, name: g.name, updated: g.updated || null, newOne: !!isNew, testNamed: !!testy});
   }
   testing = {
     universeCount: ggames.data.length,
