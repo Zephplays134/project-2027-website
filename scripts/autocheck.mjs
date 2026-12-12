@@ -6,12 +6,18 @@ const UNIVERSE = 5897329101;   // Cruise Ship Simulator
 const GROUP    = 4795028;      // Tableboard Studios
 
 async function j(url){
+  const mirrors = [url];
+  const direct = url.replace(/\.roproxy\.com/, '.roblox.com');
+  if (direct !== url) mirrors.push(direct);
+  mirrors.push('https://api.allorigins.win/raw?url=' + encodeURIComponent(direct));
   for (let t = 0; t < 3; t++){
-    try {
-      const r = await fetch(url, {headers: {'User-Agent': 'project-2027-website-autocheck'}});
-      if (r.ok) return await r.json();
-    } catch (e) {}
-    await new Promise(r => setTimeout(r, 800 * (t + 1)));
+    for (const u of mirrors){
+      try {
+        const r = await fetch(u, {headers: {'User-Agent': 'project-2027-website-autocheck'}});
+        if (r.ok) return await r.json();
+      } catch (e) {}
+    }
+    await new Promise(r => setTimeout(r, 800 * (t + 1) + Math.floor(Math.random() * 400)));
   }
   return null;
 }
@@ -22,11 +28,12 @@ function fmtDate(iso){
   catch (e) { return iso; }
 }
 
-const [games, groups2, groups1] = await Promise.all([
-  j(`https://games.roblox.com/v1/games?universeIds=${UNIVERSE}`).then(x => x && x.data && x.data[0]),
-  j(`https://groups.roblox.com/v2/groups?groupIds=${GROUP}`).then(x => x && x.data && x.data[0]),
-  j(`https://groups.roblox.com/v1/groups/${GROUP}`)
-]);
+const pause = (ms) => new Promise(r => setTimeout(r, ms));
+const groups2 = await j(`https://groups.roproxy.com/v2/groups?groupIds=${GROUP}`).then(x => x && x.data && x.data[0]);
+await pause(400);
+const games = await j(`https://games.roproxy.com/v1/games?universeIds=${UNIVERSE}`).then(x => x && x.data && x.data[0]);
+await pause(400);
+const groups1 = await j(`https://groups.roproxy.com/v1/groups/${GROUP}`);
 
 const checks = [];
 let description = null;
@@ -58,9 +65,12 @@ if (games && games.updated){
     checks.push({id:'community', title:'Players are on right now',
       detail:`${games.playing.toLocaleString('en-US')} players in Cruise Ship Simulator on this automatic run${games.playing > 0 ? ' — the community is live.' : ' — quiet at this moment.'}`,
       state: games.playing > 0 ? 'yes' : 'no', src:'games ·v1 (auto)'});
+  } else {
+    checks.push({id:'community', title:'Players are on right now', detail:'The game data on this run carried no live player count.', state:'wait'});
   }
 } else {
   checks.push({id:'active', title:'The studio is actively building', detail:'Could not read the game data on this run.', state:'wait'});
+  checks.push({id:'community', title:'Players are on right now', detail:'Could not read the player count on this run.', state:'wait'});
 }
 
 checks.push({id:'tease', title:'The studio announced it themselves',

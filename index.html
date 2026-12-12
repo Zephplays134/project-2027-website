@@ -570,19 +570,29 @@ const PLACE    = 17234598656;  // Cruise Ship Simulator place
 
 // ---- CORS-friendly Roblox mirrors with retry/backoff ----------------------
 function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+let mirrorRound = 0;
 async function fetchWithRetry(urls, tries=3){
   for (let t=0; t<tries; t++){
-    for (const u of urls){
+    const off = (mirrorRound++) % urls.length;   // rotate which mirror leads, so no single one is hammered
+    const order = urls.slice(off).concat(urls.slice(0, off));
+    for (const u of order){
       try {
         const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 9000);
         const r = await fetch(u, {signal: ctl.signal}); clearTimeout(to);
         if (r.ok) return await r.json();
       } catch(e){}
     }
-    if (t < tries-1) await sleep(600*(t+1));   // backoff before the next round
+    if (t < tries-1) await sleep(600*(t+1) + Math.floor(Math.random()*500));   // jittered backoff
   }
   return null;
 }
+// ---- hold-last-known: when a fetch fails, keep the last good reading (up to
+// 24h) so every check keeps answering instead of dropping out of the tally ----
+const HOLD = (function(){ try { return JSON.parse(localStorage.getItem('tbs_hold') || '{}'); } catch(e){ return {}; } })();
+function saveHold(){ try { localStorage.setItem('tbs_hold', JSON.stringify(HOLD)); } catch(e){} }
+function holdFresh(h){ return !!(h && h.v != null && h.at && (Date.now() - h.at) < 24*3600*1000); }
+function holdTime(h){ return holdFresh(h) ? new Date(h.at).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : ''; }
+
 async function getJson(){
   return fetchWithRetry([
     `https://games.roproxy.com/v1/games?universeIds=${UNIVERSE}`,
@@ -703,7 +713,22 @@ function renderDescription(d){
 }
 
 async function refresh(){
-  const [game, group, members] = await Promise.all([getJson(), getGroup(), getMemberCount()]);
+  // stagger the three reads (250ms apart) instead of firing them together:
+  // fewer simultaneous hits on the same mirror means far fewer rate limits
+  const g1 = await getGroup(); await sleep(250);
+  const g2 = await getJson();  await sleep(250);
+  const g3 = await getMemberCount();
+  if (g1) HOLD.group   = {v: g1, at: Date.now()};
+  if (g2) HOLD.game    = {v: g2, at: Date.now()};
+  if (g3 != null) HOLD.members = {v: g3, at: Date.now()};
+  saveHold();
+  const groupHeld = !g1 && holdFresh(HOLD.group);
+  const gameHeld  = !g2 && holdFresh(HOLD.game);
+  const group   = g1 || (groupHeld ? HOLD.group.v : null);
+  const game    = g2 || (gameHeld  ? HOLD.game.v  : null);
+  const members = g3 != null ? g3 : (holdFresh(HOLD.members) ? HOLD.members.v : null);
+  const gsrc = 'groups ·v2 description ' + (groupHeld ? '(held · last read ' + holdTime(HOLD.group) + ')' : '(live)');
+  const ysrc = 'games ·v1 ' + (gameHeld ? '(held · last read ' + holdTime(HOLD.game) + ')' : '(live)');
   checks.length = 0;
 
   // Check 1 + 2: the group's own live Roblox description
@@ -714,10 +739,10 @@ async function refresh(){
     const inCurrent = /project\s*2027/i.test(currentPart);
     addCheck('desc', 'Group description on Roblox',
       `The Tableboard Studios group description${has2027 ? ' mentions Project 2027' : ' does not mention Project 2027'}.`,
-      has2027 ? 'yes' : 'no', 'groups ·v2 description (live)');
+      has2027 ? 'yes' : 'no', gsrc);
     addCheck('current', 'Listed under Current Games',
       inCurrent ? 'It is listed under Current Games (not discontinued).' : 'It is not listed under Current Games.',
-      inCurrent ? 'yes' : 'no', 'groups ·v2 description (live)');
+      inCurrent ? 'yes' : 'no', gsrc);
     renderDescription(d);
   } else {
     addCheck('desc','Group description on Roblox','Could not read the group description right now.','wait');
@@ -729,7 +754,7 @@ async function refresh(){
     const fresh = daysAgo(game.updated) < 14;
     addCheck('active', 'The studio is actively building',
       `Cruise Ship Simulator last updated ${fmtDate(game.updated)}${fresh ? ' — under two weeks ago, the studio is actively building.' : '.'}`,
-      fresh ? 'yes' : 'no', 'games ·v1 (live)');
+      fresh ? 'yes' : 'no', ysrc);
     countUp('s-visits', game.visits);
     countUp('s-playing', game.playing);
     countUp('s-favs', game.favoritedCount);
@@ -744,7 +769,9 @@ async function refresh(){
     const lively = game.playing > 0;
     addCheck('community', 'Players are on right now',
       `${game.playing.toLocaleString()} players in Cruise Ship Simulator this minute${lively ? ' — the community around the announcement is live.' : ' — quiet at this moment.'}`,
-      lively ? 'yes' : 'no', 'games ·v1 (live)');
+      lively ? 'yes' : 'no', ysrc);
+  } else {
+    addCheck('community', 'Players are on right now', 'Could not read the player count right now.', 'wait');
   }
 
   // Check 5: the studio's own announcement
@@ -784,6 +811,14 @@ async function loadSnapshot(){
     if (!r.ok) return;
     const snap = await r.json();
     if (!snap || !Array.isArray(snap.checks) || !snap.checks.length) return;
+    const at = Date.parse(snap.checked_at) || Date.now();
+    if (!HOLD.game && snap.stats && snap.stats.updated != null)
+      HOLD.game = {v: {updated: snap.stats.updated, playing: snap.stats.playing, visits: snap.stats.visits, favoritedCount: snap.stats.favs}, at: at};
+    if (!HOLD.members && snap.stats && snap.stats.members != null)
+      HOLD.members = {v: snap.stats.members, at: at};
+    if (!HOLD.group && snap.description)
+      HOLD.group = {v: {description: snap.description, created: snap.stats && snap.stats.created}, at: at};
+    saveHold();
     checks.length = 0;
     snap.checks.forEach(c => checks.push(c));
     if (snap.description) renderDescription(snap.description);
@@ -931,8 +966,7 @@ document.getElementById('chatclose').addEventListener('click', () => document.ge
 document.getElementById('chatsend').addEventListener('click', send);
 document.getElementById('chatinput').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
 
-loadSnapshot();
-refresh();
+loadSnapshot().catch(function(){}).finally(refresh);
 setInterval(refresh, 60000);
 </script>
 </body>
