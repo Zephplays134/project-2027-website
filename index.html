@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Is Tableboard Studios making Project 2027? — Live Yes/No Answer</title>
-<meta name="description" content="A live yes-or-no answer key for Roblox Tableboard Studios' Project 2027, computed in real time from Roblox API data.">
+<title>Is Tableboard Studios making Project 2027? — Live Yes/Maybe/No/Yeah Answer</title>
+<meta name="description" content="A live yes-maybe-no-yeah answer key for Roblox Tableboard Studios' Project 2027, computed in real time from Roblox API data.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛳️</text></svg>">
 <style>
   :root{
@@ -33,6 +33,8 @@
   .answer{font-size:clamp(64px,14vw,110px);font-weight:900;line-height:1;letter-spacing:-.03em}
   .answer.yes{color:var(--yes);text-shadow:0 0 42px rgba(46,230,168,.35);animation:pulse 2.6s ease-in-out infinite}
   .answer.no{color:var(--no);text-shadow:0 0 42px rgba(255,107,122,.3)}
+  .answer.yeah{color:var(--beam);text-shadow:0 0 42px rgba(159,199,255,.4);animation:pulse 2.2s ease-in-out infinite}
+  .answer.maybe{color:var(--gold);text-shadow:0 0 42px rgba(255,209,102,.35)}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.82}}
   .why{margin-top:12px;color:var(--dim);font-size:15px}
   .why b{color:var(--ink)}
@@ -45,6 +47,8 @@
     padding:5px 0;border-radius:8px}
   .row .mark.yes{background:var(--yes-soft);color:var(--yes);border:1px solid rgba(46,230,168,.4)}
   .row .mark.no{background:var(--no-soft);color:var(--no);border:1px solid rgba(255,107,122,.4)}
+  .row .mark.yeah{background:rgba(159,199,255,.12);color:var(--beam);border:1px solid rgba(159,199,255,.45)}
+  .row .mark.maybe{background:rgba(255,209,102,.12);color:var(--gold);border:1px solid rgba(255,209,102,.45)}
   .row .mark.wait{background:rgba(159,199,255,.1);color:var(--beam);border:1px solid var(--line)}
   .row .txt{flex:1;min-width:0}
   .row .txt .t{font-weight:600;font-size:15px}
@@ -90,7 +94,7 @@
   </header>
 
   <h1>Is Tableboard Studios making Project 2027?</h1>
-  <p class="sub">The answer key, computed in real time from live Roblox data on the Tableboard Studios group and the Cruise Ship Simulator experience.</p>
+  <p class="sub">The answer key answers YES, MAYBE, NO or YEAH from live Roblox data on the Tableboard Studios group and the Cruise Ship Simulator experience.</p>
 
   <section class="verdict">
     <div class="q">The answer</div>
@@ -216,20 +220,29 @@ function daysAgo(iso){ return (Date.now() - new Date(iso).getTime()) / 86400000;
 function renderAnswer(){
   const el = document.getElementById('answer');
   const desc = checks.find(c => c.id==='desc');
+  const place = checks.find(c => c.id==='place');
   const yesCount = checks.filter(c => c.state==='yes').length;
   const total = checks.length;
   if (!desc || desc.state==='wait'){
     el.textContent = '\u2026';
     el.className = 'answer';
     document.getElementById('why').innerHTML = 'Could not read the group description just now \u2014 it refreshes automatically.';
+  } else if (desc.state==='yes' && place && place.state==='yes'){
+    el.textContent = 'YEAH';
+    el.className = 'answer yeah';
+    document.getElementById('why').innerHTML = '<b>It is officially happening.</b> The group description lists <b>Project 2027 (2027)</b> under Current Games <b>and</b> a public Roblox place for it exists. Playable, not just promised.';
   } else if (desc.state==='yes'){
     el.textContent = 'YES';
     el.className = 'answer yes';
     document.getElementById('why').innerHTML = '<b>Project 2027 is real.</b> The Tableboard Studios Roblox group description currently lists <b>Project 2027 (2027)</b> under Current Games, marked "To be announced".';
+  } else if (yesCount >= 2){
+    el.textContent = 'MAYBE';
+    el.className = 'answer maybe';
+    document.getElementById('why').innerHTML = 'The group description no longer lists Project 2027 as a current game, but the announcement and other checks still say yes. It may be between announcements \u2014 this flips automatically when Roblox changes.';
   } else {
     el.textContent = 'NO';
     el.className = 'answer no';
-    document.getElementById('why').innerHTML = 'The Tableboard Studios group description no longer lists Project 2027 as a current game. This page reads Roblox live, so it flips automatically if that changes.';
+    document.getElementById('why').innerHTML = 'The Tableboard Studios group description no longer lists Project 2027 as a current game, and the other checks are not carrying it either. This page reads Roblox live, so it flips automatically if that changes.';
   }
   document.getElementById('score').textContent = `${yesCount} of ${total} checks say YES`;
   document.getElementById('checked').textContent = 'Checked live ' + new Date().toLocaleString() + ' · refreshes every 60s';
