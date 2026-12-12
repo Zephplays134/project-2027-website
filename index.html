@@ -381,6 +381,8 @@
   .studio-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
   .studio-pill{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:#8fb7ff;background:rgba(159,199,255,.07)}
   .studio-pill.live{color:#6effc0;border-color:rgba(110,255,192,.35);background:rgba(110,255,192,.08)}
+  .navlinks{gap:9px}
+  .navlinks a{font-size:11.5px}
 </style>
 </head>
 <body>
@@ -455,8 +457,7 @@
   <section class="studio-sec">
   <h2 id="sec-studio">Roblox Studio link<span class="h2sub">Connect Roblox Studio to this tracker: the <b>Poke Tracker Bridge</b> plugin shows the live answer, momentum and signal log inside Studio, and this page shows your Studio build feed once one is published.</span></h2>
   <div class="card">
-    <div class="row" style="align-items:center"><div class="icon">&#128736;&#65039;</div><div class="txt"><div class="t">Studio build feed</div><div class="d" id="studioFeedD">Waiting for the first Studio feed&hellip; publish one in data/studio.json (project, status, version, note, at) and it shows here on the next load.</div></div><div class="studio-pill" id="studioFeedPill">WAITING</div></div>
-    <div class="meta">reads: data/studio.json (published Studio feed &middot; Studio itself cannot write to GitHub; commit the file or ask Fo)</div>
+    <div class="row" style="align-items:center"><div class="icon">&#128736;&#65039;</div><div class="txt"><div class="t">Studio build feed</div><div class="d" id="studioFeedD">Waiting for the first Studio feed&hellip; publish one in data/studio.json (project, status, version, note, at) and it shows here on the next load.</div><div class="src">reads: data/studio.json (published Studio feed &middot; Studio itself cannot write to GitHub; commit the file or ask Fo)</div></div><div class="studio-pill" id="studioFeedPill">WAITING</div></div>
   </div>
   <div class="card">
     <div class="row" style="align-items:center"><div class="icon">&#128279;</div><div class="txt"><div class="t">Connect Studio in one minute</div><div class="d">The bridge plugin pulls the live tracker &mdash; answer, checks, stats, momentum, signal log &mdash; into a Studio dock panel that re-reads every 5 minutes.</div></div></div>
@@ -469,8 +470,7 @@
     <div class="studio-row">
       <button class="chip" id="copyBridgeBtn" style="cursor:pointer">Copy the bridge code</button>
       <a class="chip" href="https://github.com/Zephplays134/project-2027-website/blob/main/studio/poke-tracker-bridge.lua" target="_blank" rel="noopener">View on GitHub</a>
-    </div>
-    <div class="meta">the copy button reads studio/poke-tracker-bridge.lua straight from this site</div>
+    <div class="src">the copy button reads studio/poke-tracker-bridge.lua straight from this site</div></div>
   </div>
 </section>
 
