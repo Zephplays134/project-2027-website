@@ -36,3 +36,24 @@ The page carries the full next-project announcement from Lead Developer & CEO Br
 - **Universe radar**: every public universe under the studio group, live from Roblox, sortable and searchable, with players, visits and last-update columns.
 - **Speed**: a service worker (`sw.js`) precaches the page and serves instant repeat loads, with network-first refreshes for the data files.
 - The helper bot answers "how fast is the studio growing?" from the same history.
+
+
+## Addon: Roblox Studio link — the Poke Tracker Bridge (Dec 12, 2026)
+
+Connects Roblox Studio to the tracker in both directions.
+
+**Studio → you:** `studio/poke-tracker-bridge.lua` is a Roblox Studio plugin. It shows the live answer, check tally, stats, momentum and the last signals in a Studio dock panel, re-reading every 5 minutes and every time it opens. Install: paste the file into a new Script, right-click the Script → **Save as Plugin**, enable **Allow HTTP Requests** (Game Settings → Security), then click the **Tracker** toolbar button.
+
+**Studio → the site:** publish a build ping in `data/studio.json`:
+
+```json
+{
+  "project": "Project 2027",
+  "status": "in build",
+  "version": "0.4.2",
+  "note": "Spirit-class hull systems test",
+  "at": "2026-12-12T19:00:00Z"
+}
+```
+
+The site's **Roblox Studio link** section shows the feed live (a LIVE pill once it exists, WAITING before that), and the on-page helper bot answers studio questions with the same steps. Studio itself cannot write to GitHub, so the file is committed like any other (or ask Fo).

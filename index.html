@@ -376,6 +376,11 @@
   .rbar{height:5px;border-radius:999px;background:rgba(159,199,255,.1);margin-top:4px;max-width:180px;overflow:hidden}
   .rbar i{display:block;height:100%;background:linear-gradient(90deg,#2b62a8,#2ee6a8)}
   #radarTable td{padding:7px 8px;font-size:13.5px}
+  .studio-steps{margin:10px 0 0 20px;padding:0;font-size:14px;color:#cfe0ff;line-height:1.7}
+  .studio-steps a{color:#7fc7ff}
+  .studio-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+  .studio-pill{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:#8fb7ff;background:rgba(159,199,255,.07)}
+  .studio-pill.live{color:#6effc0;border-color:rgba(110,255,192,.35);background:rgba(110,255,192,.08)}
 </style>
 </head>
 <body>
@@ -390,6 +395,7 @@
       <a href="#sec-intel">Smart Intel</a>
       <a href="#sec-testing">Testing Watch</a>
       <a href="#sec-growth">Growth</a>
+      <a href="#sec-studio">Studio</a>
       <a href="#sec-build">Build &amp; Contents</a>
       <a href="#sec-compare">Compare</a>
       <a href="#sec-faq">FAQ</a>
@@ -445,6 +451,28 @@
       </div>
     </div>
   </section>
+
+  <section class="studio-sec">
+  <h2 id="sec-studio">Roblox Studio link<span class="h2sub">Connect Roblox Studio to this tracker: the <b>Poke Tracker Bridge</b> plugin shows the live answer, momentum and signal log inside Studio, and this page shows your Studio build feed once one is published.</span></h2>
+  <div class="card">
+    <div class="row" style="align-items:center"><div class="icon">&#128736;&#65039;</div><div class="txt"><div class="t">Studio build feed</div><div class="d" id="studioFeedD">Waiting for the first Studio feed&hellip; publish one in data/studio.json (project, status, version, note, at) and it shows here on the next load.</div></div><div class="studio-pill" id="studioFeedPill">WAITING</div></div>
+    <div class="meta">reads: data/studio.json (published Studio feed &middot; Studio itself cannot write to GitHub; commit the file or ask Fo)</div>
+  </div>
+  <div class="card">
+    <div class="row" style="align-items:center"><div class="icon">&#128279;</div><div class="txt"><div class="t">Connect Studio in one minute</div><div class="d">The bridge plugin pulls the live tracker &mdash; answer, checks, stats, momentum, signal log &mdash; into a Studio dock panel that re-reads every 5 minutes.</div></div></div>
+    <ol class="studio-steps">
+      <li>Get the code: <a href="./studio/poke-tracker-bridge.lua">studio/poke-tracker-bridge.lua</a> (or the copy button below).</li>
+      <li>In Roblox Studio create a new <b>Script</b> and paste the code in.</li>
+      <li>Right-click the Script &rarr; <b>Save as Plugin</b>.</li>
+      <li>Enable <b>Allow HTTP Requests</b> (Game Settings &rarr; Security), then click the <b>Tracker</b> toolbar button.</li>
+    </ol>
+    <div class="studio-row">
+      <button class="chip" id="copyBridgeBtn" style="cursor:pointer">Copy the bridge code</button>
+      <a class="chip" href="https://github.com/Zephplays134/project-2027-website/blob/main/studio/poke-tracker-bridge.lua" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+    <div class="meta">the copy button reads studio/poke-tracker-bridge.lua straight from this site</div>
+  </div>
+</section>
 
   <section class="announce">
     <div class="a-head">
@@ -2166,6 +2194,7 @@ const DEFAULT_CHIPS = [
   "Compare Project 2026 and 2027",
   "How many devs & how old is the server?",
   "How fast is the studio growing?",
+  "Connect Roblox Studio",
   "What's the answer right now?"
 ];
 
@@ -2204,6 +2233,7 @@ const INTENT_DICT = {
   play: ['play','try','playable','link','join game'],
   stats: ['stat','stats','visits','favorites','active','playing','numbers','cruise ship simulator','css'],
   growth: ['growth','growing','momentum','trend','how fast','velocity'],
+  studio: ['studio','plugin','bridge','connect studio','roblox studio','dock'],
   p2026: ['2026','spirit','safety','alarm'],
   autocheck: ['github','snapshot','automatic','auto check','how does this page','how is the answer','api','source','proxy'],
   thanks: ['thank','thanks','ty','cool','nice','awesome','smart']
@@ -2246,6 +2276,9 @@ function renderIntentSection(intent){
   switch (intent){
   case 'growth': {
       return { text: growthText(), chips: ['What is the answer right now?', 'Testing server status?', 'What is in Project 2027?'] };
+    }
+    case 'studio': {
+      return { text: studioText(), chips: ['What is the answer right now?', 'How fast is the studio growing?', 'Testing server status?'] };
     }
       case 'greeting':
       return `Hey! I run on this page's live Roblox telemetry across both studio groups. Right now the verdict is **${A}** (${LIVE.score || 'loading'}), build pipeline is **${TS_LIVE.buildStatus}** (**${TS_LIVE.buildPct ?? '—'}%**), and price is **${TS_LIVE.priceStatus}**.`;
@@ -2462,6 +2495,33 @@ function growthText(){
   return 'Momentum from the automatic daily history: visits ' + note(v, 'visits') + ', members ' + note(m, 'members') + '. The charts live in the Growth & signals section.';
 }
 
+function studioText(){
+  return '**Roblox Studio link:** the **Poke Tracker Bridge** plugin pulls this tracker into Roblox Studio \u2014 live answer, checks, stats, momentum and the signal log in a dock panel. Code: **studio/poke-tracker-bridge.lua** (Copy button in the Roblox Studio link section). Paste it into a Script, right-click \u2192 **Save as Plugin**, enable **Allow HTTP Requests**, then click the **Tracker** toolbar button. To publish your Studio build status back on this page, put it in **data/studio.json** (project, status, version, note, at) and commit \u2014 the feed card goes live on the next load.';
+}
+function escStudio(sv){
+  return String(sv == null ? '' : sv).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+async function loadStudioFeed(){
+  const d = document.getElementById('studioFeedD');
+  const pill = document.getElementById('studioFeedPill');
+  if (!d) return;
+  try {
+    const r = await fetch('./data/studio.json?ts=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('no feed yet');
+    const f = await r.json();
+    const at = f.at ? new Date(f.at) : null;
+    d.innerHTML = '<b>' + escStudio(f.project || 'Studio build') + '</b>' +
+      (f.status ? ' &mdash; ' + escStudio(f.status) : '') +
+      (f.version ? ' &middot; version ' + escStudio(f.version) : '') +
+      (f.note ? '<br>' + escStudio(f.note) : '') +
+      (at && !isNaN(at) ? '<br>pinged ' + at.toLocaleString() : '');
+    if (pill){ pill.textContent = 'LIVE'; pill.classList.add('live'); }
+  } catch(e){
+    if (pill){ pill.textContent = 'WAITING'; pill.classList.remove('live'); }
+  }
+}
 function renderGrowth(){
   const today = new Date().toISOString().slice(0, 10);
   const pts = HISTORY.slice(-30);
@@ -2584,6 +2644,22 @@ document.addEventListener('DOMContentLoaded', function(){
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(function(){}); } catch(e){} }
 loadSnapshot().catch(function(){}).finally(refresh);
 loadGrowthData().catch(function(){});
+loadStudioFeed().catch(function(){});
+(function(){
+  const b = document.getElementById('copyBridgeBtn');
+  if (!b) return;
+  b.addEventListener('click', async function(){
+    try {
+      const r = await fetch('./studio/poke-tracker-bridge.lua?ts=' + Date.now(), { cache: 'no-store' });
+      const t = await r.text();
+      await navigator.clipboard.writeText(t);
+      b.textContent = 'Copied \u2713';
+    } catch(e){
+      b.textContent = 'Copy failed \u2014 use the raw file link';
+    }
+    setTimeout(function(){ b.textContent = 'Copy the bridge code'; }, 2500);
+  });
+})();
 </script>
 </body>
 </html>
