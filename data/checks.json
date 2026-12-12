@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-12T17:20:05.008998+00:00",
+  "runner": "local-first-run",
+  "answer": "YES",
+  "yesCount": 5,
+  "total": 6,
+  "description": "--------------------------------------------------------------------\nHere at Tableboard Studios, we create enjoyable maritime games you may enjoy for countless hours and give you a memorable experience.\n--------------------------------------------------------------------\nCurrent Games: \n-Cruise Ship Simulator (2025)\nhttps://www.roblox.com/games/17234598656/Cruise-Ship-Simulator\n\n-Project 2027 (2027)\nTo be announced.\n--------------------------------------------------------------------\nDiscontinued Games: \n-Cruise Line Simulator: A New Era\nhttps://www.roblox.com/games/11955907947/Cruise-Line-Simulator-A-New-Era\n\n-Cruise Line Simulator: Classic\nhttps://www.roblox.com/games/6834929523/Cruise-Line-Simulator",
+  "stats": {
+    "visits": 6599268,
+    "playing": 106,
+    "favs": 36134,
+    "members": 46983,
+    "updated": "2026-12-11T23:16:42.065Z",
+    "updatedNote": "under 2 weeks ago",
+    "created": "2019-03-13T02:09:35.973Z"
+  },
+  "checks": [
+    {
+      "id": "desc",
+      "title": "Group description on Roblox",
+      "detail": "The Tableboard Studios group description mentions Project 2027.",
+      "state": "yes",
+      "src": "groups \u00b7v2 description (auto)"
+    },
+    {
+      "id": "current",
+      "title": "Listed under Current Games",
+      "detail": "It is listed under Current Games (not discontinued).",
+      "state": "yes",
+      "src": "groups \u00b7v2 description (auto)"
+    },
+    {
+      "id": "active",
+      "title": "The studio is actively building",
+      "detail": "Cruise Ship Simulator last updated Dec 11, 2026 \u2014 under two weeks ago, the studio is actively building.",
+      "state": "yes",
+      "src": "games \u00b7v1 (auto)"
+    },
+    {
+      "id": "community",
+      "title": "Players are on right now",
+      "detail": "106 players in Cruise Ship Simulator on this automatic run \u2014 the community is live.",
+      "state": "yes",
+      "src": "games \u00b7v1 (auto)"
+    },
+    {
+      "id": "tease",
+      "title": "The studio announced it themselves",
+      "detail": "Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: \"Are you ready for our next project? We sure are!\" \u2014 credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.",
+      "state": "yes",
+      "src": "TBS Discord \u00b7 forwarded (static)"
+    },
+    {
+      "id": "place",
+      "title": "A public Project 2027 place",
+      "detail": "No public Roblox place for Project 2027 exists yet \u2014 it is announced as \"To be announced\" (verified Dec 12, 2026).",
+      "state": "no",
+      "src": "Roblox catalog \u00b7 checked Dec 12, 2026"
+    }
+  ]
+}

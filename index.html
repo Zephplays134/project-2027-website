@@ -9,7 +9,8 @@
 <meta property="og:title" content="Is Tableboard Studios making Project 2027?">
 <meta property="og:description" content="A live four-way answer key reading Roblox in real time. YES, MAYBE, NO or YEAH.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛳️</text></svg>">
+<link rel="icon" type="image/png" href="tbs_logo.png">
+<link rel="apple-touch-icon" href="tbs_logo.png">
 <style>
   :root{
     --navy:#0b1526; --navy2:#101f38; --card:#132540; --card2:#0f2036; --line:#24405f;
@@ -41,9 +42,8 @@
 
   /* ---------- header ---------- */
   header{display:flex;align-items:center;gap:12px;margin-bottom:36px}
-  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1d3a63,#0e1c33);
-    display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--line);
-    box-shadow:0 4px 18px rgba(0,0,0,.35)}
+  .logo{width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid var(--line);
+    box-shadow:0 4px 18px rgba(0,0,0,.35);background:#0e1c33}
   header .brand{font-weight:800;letter-spacing:.14em;font-size:14px;color:var(--beam)}
   header .brand small{display:block;font-weight:500;letter-spacing:.06em;color:var(--dim);font-size:11px}
   .live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
@@ -200,6 +200,80 @@
   .sources{padding:16px 18px;font-size:13px;color:var(--dim)}
   .sources li{margin:4px 0 4px 18px}
   .sources code{background:rgba(159,199,255,.08);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px;color:var(--beam)}
+  
+  /* ---------- news feed ---------- */
+  .news-item{display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .news-item:last-child{border-bottom:none}
+  .news-item .nd{flex:none;width:92px;font-size:12px;color:var(--faint);font-weight:700;letter-spacing:.04em;padding-top:2px}
+  .news-item .nt{font-size:14px;font-weight:600}
+  .news-item .nb{font-size:13px;color:var(--dim);margin-top:2px}
+  .news-item .ns{font-size:11px;color:var(--faint);margin-top:3px}
+  .news-item.tag-new .nd{color:var(--yes)}
+
+  /* ---------- comparison ---------- */
+  .cmp{width:100%;border-collapse:collapse;font-size:14px}
+  .cmp th,.cmp td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  .cmp th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--beam);font-weight:800}
+  .cmp td:first-child{color:var(--dim);font-weight:700;width:130px;font-size:12.5px}
+  .cmp tr:last-child td{border-bottom:none}
+  .cmp .flag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+  .cmp .flag.ok{background:var(--yes-soft);color:var(--yes);border:1px solid rgba(46,230,168,.4)}
+  .cmp .flag.no{background:var(--no-soft);color:var(--no);border:1px solid rgba(255,107,122,.4)}
+  .cmp .flag.ask{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(255,209,102,.4)}
+
+  /* ---------- states table ---------- */
+  .states{width:100%;border-collapse:collapse;font-size:14px}
+  .states th,.states td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  .states th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--beam);font-weight:800}
+  .states td:first-child{font-weight:900;font-size:16px;width:90px}
+  .states tr:last-child td{border-bottom:none}
+  .states .sy{color:var(--yes)} .states .sn{color:var(--no)} .states .sm{color:var(--gold)} .states .sh{color:var(--beam)}
+  .states .sd{color:var(--dim)}
+
+  /* ---------- countdown ---------- */
+  .count{display:flex;align-items:center;gap:18px;padding:18px;flex-wrap:wrap}
+  .count .big{font-size:44px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+  .count .cap{color:var(--dim);font-size:14px}
+  .count .cap b{color:var(--ink)}
+
+  /* ---------- auto check banner ---------- */
+  .auto{display:flex;align-items:flex-start;gap:14px;padding:16px 18px}
+  .auto .icon{width:38px;height:38px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:18px;background:var(--yes-soft);border:1px solid rgba(46,230,168,.4)}
+  .auto .t{font-weight:700;font-size:15px}
+  .auto .d{font-size:13px;color:var(--dim);margin-top:2px}
+  .auto .stamp{font-size:12px;color:var(--faint);margin-top:4px}
+
+  /* ---------- chatbot ---------- */
+  .chatfab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;border:1px solid rgba(159,199,255,.45);
+    background:linear-gradient(135deg,#2b62a8,#16345c);color:#fff;font-size:24px;cursor:pointer;z-index:60;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+  .chatfab:hover{transform:scale(1.07)}
+  .chatbox{position:fixed;right:20px;bottom:88px;width:min(370px,calc(100vw - 32px));height:min(520px,70vh);z-index:60;
+    background:linear-gradient(180deg,rgba(16,31,56,.98),rgba(11,21,38,.98));border:1px solid var(--line);border-radius:18px;
+    display:none;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+  .chatbox.open{display:flex}
+  .chat-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(159,199,255,.05)}
+  .chat-head img{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid var(--line)}
+  .chat-head .cn{font-weight:800;font-size:14px}
+  .chat-head .cs{font-size:11px;color:var(--dim)}
+  .chat-head button{margin-left:auto;background:none;border:none;color:var(--dim);font-size:20px;cursor:pointer}
+  .chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-wrap}
+  .msg.bot{align-self:flex-start;background:rgba(159,199,255,.09);border:1px solid var(--line);border-bottom-left-radius:5px}
+  .msg.me{align-self:flex-end;background:linear-gradient(135deg,#2b62a8,#1d3f6e);border:1px solid #3a6ea8;border-bottom-right-radius:5px}
+  .msg b{color:var(--beam)}
+  .msg .tstamp{display:block;font-size:10px;color:var(--faint);margin-top:4px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+  .chip{font-size:11.5px;font-weight:700;color:var(--beam);background:rgba(159,199,255,.07);border:1px solid var(--line);
+    border-radius:999px;padding:5px 11px;cursor:pointer}
+  .chip:hover{background:rgba(159,199,255,.15)}
+  .chat-in{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+  .chat-in input{flex:1;background:rgba(159,199,255,.06);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;color:var(--ink);font-size:13.5px;outline:none;font-family:inherit}
+  .chat-in input:focus{border-color:var(--beam)}
+  .chat-in button{background:linear-gradient(135deg,#2b62a8,#1d3f6e);border:1px solid #3a6ea8;color:#fff;
+    border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer;font-size:14px}
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -208,13 +282,13 @@
 <div class="wrap">
 
   <header>
-    <div class="logo">🛳️</div>
+    <img class="logo" src="tbs_logo.png" alt="TBS — the Tableboard Studios logo">
     <div class="brand">TABLEBOARD STUDIOS<small>CRUISE SHIP SIMULATOR · ROBLOX</small></div>
     <div class="live"><span class="dot"></span>LIVE</div>
   </header>
 
   <h1>Is Tableboard Studios making Project 2027?</h1>
-  <p class="sub">The answer key answers <b>YES, MAYBE, NO or YEAH</b> from live Roblox data on the Tableboard Studios group and the Cruise Ship Simulator experience — refreshed every 60 seconds, right in your browser. Below the answer: the full announcement, the evidence trail, the studio's real numbers, and everything we know and don't know yet.</p>
+  <p class="sub">The answer key answers <b>YES, MAYBE, NO or YEAH</b> from live Roblox data on the Tableboard Studios group and the Cruise Ship Simulator experience — refreshed every 60 seconds in your browser AND re-verified automatically every 30 minutes by GitHub. Below the answer: the full announcement, the evidence trail, the studio's real numbers, everything we know and don't know yet — and a TBS helper bot (bottom-right) that answers questions from this page's own data.</p>
 
   <section class="hero">
     <div class="verdict">
@@ -393,6 +467,76 @@
     </ul>
   </div>
 
+
+  <h2>Automatic checks<span class="h2sub">The page never sleeps: GitHub re-runs every check for you.</span></h2>
+  <div class="card">
+    <div class="auto">
+      <div class="icon">⚙️</div>
+      <div>
+        <div class="t">GitHub re-verifies the whole answer key every 30 minutes</div>
+        <div class="d">A scheduled GitHub Action calls the same Roblox endpoints server-side, recomputes all six checks and the four-way answer, and saves a fresh snapshot into this repo. The page loads that snapshot instantly on open (no waiting for the API), then keeps reading Roblox live every 60 seconds on top of it. You can watch every run in the repo's Actions tab.</div>
+        <div class="stamp" id="autostamp">loading the last automatic check…</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>How each answer state is reached<span class="h2sub">The exact rule behind YES, MAYBE, NO and YEAH.</span></h2>
+  <div class="card"><table class="states">
+    <tr><th>Answer</th><th>Fires when</th><th>Meaning</th></tr>
+    <tr><td class="sh">YEAH</td><td class="sd">Description lists Project 2027 <b>and</b> a public Roblox place for it exists</td><td class="sd">Announced <b>and</b> playable. The strongest possible yes.</td></tr>
+    <tr><td class="sy">YES</td><td class="sd">The group description lists Project 2027 under Current Games</td><td class="sd">The studio's own Roblox page confirms it as a current project.</td></tr>
+    <tr><td class="sm">MAYBE</td><td class="sd">The description dropped it, but 2+ other checks still say yes</td><td class="sd">Announced earlier, quiet now — possibly between announcements.</td></tr>
+    <tr><td class="sn">NO</td><td class="sd">The description dropped it and the other checks can't carry it</td><td class="sd">No live evidence anywhere that the project is still happening.</td></tr>
+  </table></div>
+
+  <h2>Project news feed<span class="h2sub">Everything on record, dated. Checked against the web on Dec 12, 2026.</span></h2>
+  <div class="card">
+    <div class="news-item tag-new"><div class="nd">Dec 12, 2026</div><div><div class="nt">This tracker goes live with automatic checks</div><div class="nb">The answer key now re-verifies itself every 30 minutes on GitHub, serves a pre-computed snapshot on open, and answers questions right on the page.</div><div class="ns">this website · GitHub Actions</div></div></div>
+    <div class="news-item"><div class="nd">Dec 12, 2026</div><div><div class="nt">Web sweep: no third-party coverage of Project 2027 yet</div><div class="nb">A fresh news search over the past day found no articles about Tableboard Studios or Project 2027 — so far the story lives entirely on the studio's own Roblox page and Discord.</div><div class="ns">Google News web search, Dec 12, 2026</div></div></div>
+    <div class="news-item"><div class="nd">Dec 11, 2026</div><div><div class="nt">Group description lists Project 2027 (2027) as a current game</div><div class="nb">The listing sits under Current Games, marked "To be announced" — the single strongest fact this page's answer rests on.</div><div class="ns">Roblox group 4795028 description (live)</div></div></div>
+    <div class="news-item"><div class="nd">Dec 11, 2026</div><div><div class="nt">Bryce_TBS teases the next project with a real teaser</div><div class="nb">"Are you ready for our next project? We sure are!" — posted 10:21 AM in the TBS Discord with the 6-second lighthouse teaser, credits to Senior Developers @gt_awsomejos and @Dxrq1, @Game Development Pings tagged.</div><div class="ns">Tableboard Studios Discord · forwarded</div></div></div>
+    <div class="news-item"><div class="nd">Dec 11, 2026</div><div><div class="nt">Cruise Ship Simulator gets a same-day update</div><div class="nb">The studio's main game was updated the same day as the teaser — the team is demonstrably in build mode.</div><div class="ns">Roblox games API (live)</div></div></div>
+    <div class="news-item"><div class="nd">Dec 8, 2026</div><div><div class="nt">[SEASIDE + NEW PORT!] ships in Cruise Ship Simulator</div><div class="nb">A new seaside region, a new port and a new ship land in the main game days before the teaser.</div><div class="ns">Cruise Ship Simulator game page on Roblox</div></div></div>
+  </div>
+
+  <h2>Project 2026 → Project 2027<span class="h2sub">What the last project delivered, and what is actually on record for 2027.</span></h2>
+  <div class="card"><table class="cmp">
+    <tr><th></th><th>Project 2026</th><th>Project 2027</th></tr>
+    <tr><td>Status</td><td>Shipped and updated in Cruise Ship Simulator<span class="flag ok">CONFIRMED</span></td><td>Announced, in development<span class="flag ok">CONFIRMED</span></td></tr>
+    <tr><td>Signature ships</td><td>The Spirit class<span class="flag ok">CONFIRMED</span></td><td>Nothing announced<span class="flag ask">TBA</span></td></tr>
+    <tr><td>Safety systems</td><td>Full alarm and safety-systems suite<span class="flag ok">CONFIRMED</span></td><td>Nothing announced<span class="flag ask">TBA</span></td></tr>
+    <tr><td>Playable today</td><td>Yes<span class="flag ok">CONFIRMED</span></td><td>No public place exists yet<span class="flag no">NOT YET</span></td></tr>
+    <tr><td>Release date</td><td>Live in the game<span class="flag ok">CONFIRMED</span></td><td>"To be announced" — only the year 2027 is given<span class="flag ask">TBA</span></td></tr>
+  </table></div>
+
+  <h2>The countdown<span class="h2sub">The only date the studio has committed to: the year itself.</span></h2>
+  <div class="card"><div class="count">
+    <div class="big" id="cdays">—</div>
+    <div class="cap"><b>days until January 1, 2027</b> — the year Project 2027 is named for.<br>The project has no date beyond that. This page keeps reading Roblox until something changes.</div>
+  </div></div>
+
+  <h2>What Project 2027 could bring<span class="h2sub">Honest labeling: informed guessing from the studio's own pattern. Nothing here is confirmed.</span></h2>
+  <div class="two">
+    <div class="know y">
+      <h3>Reasonable to expect</h3>
+      <ul>
+        <li><b>New ships.</b> Every studio era so far brought new ship classes; 2027 is the next era.<span class="flag ask" style="margin-left:8px">GUESS</span></li>
+        <li><b>New ports and regions.</b> Seaside just landed in Cruise Ship Simulator — the team is actively building new places.<span class="flag ask" style="margin-left:8px">GUESS</span></li>
+        <li><b>Deeper ship systems.</b> Project 2026's alarm and safety systems suggest the studio keeps adding operational depth.<span class="flag ask" style="margin-left:8px">GUESS</span></li>
+        <li><b>A Discord-first rollout.</b> The 2027 announcement started in the Discord, so reveals and betas will likely surface there first.<span class="flag ask" style="margin-left:8px">GUESS</span></li>
+      </ul>
+    </div>
+    <div class="know n">
+      <h3>Pure speculation — no signal</h3>
+      <ul>
+        <li><b>Any ship class name.</b> No 2027 class has been named anywhere.<span class="flag no" style="margin-left:8px">NO SIGNAL</span></li>
+        <li><b>A release window.</b> Nothing beyond "2027" exists.<span class="flag no" style="margin-left:8px">NO SIGNAL</span></li>
+        <li><b>Whether it is a new game or a Cruise Ship Simulator expansion.</b> The teaser does not say.<span class="flag no" style="margin-left:8px">NO SIGNAL</span></li>
+        <li><b>Connection to Project 2026.</b> Nothing official links the two projects.<span class="flag no" style="margin-left:8px">NO SIGNAL</span></li>
+      </ul>
+    </div>
+  </div>
+
   <div class="links">
     <a class="btn primary" href="https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator" target="_blank" rel="noopener">Play Cruise Ship Simulator</a>
     <a class="btn" href="https://www.roblox.com/communities/4795028/Tableboard-Studios" target="_blank" rel="noopener">Join Tableboard Studios</a>
@@ -402,6 +546,21 @@
   <footer>
     Made by Roblox Tableboard Studios · every check above reads the Roblox API in your browser in real time · not affiliated with Roblox Corporation
   </footer>
+</div>
+
+<div class="chatfab" id="chatfab" title="Ask the TBS helper bot">🛳️</div>
+<div class="chatbox" id="chatbox" role="dialog" aria-label="TBS helper bot">
+  <div class="chat-head">
+    <img src="tbs_logo.png" alt="TBS logo">
+    <div><div class="cn">TBS Helper Bot</div><div class="cs">answers from this page's live data · runs locally, no server</div></div>
+    <button id="chatclose" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-log" id="chatlog"></div>
+  <div class="chips" id="chips"></div>
+  <div class="chat-in">
+    <input id="chatinput" type="text" placeholder="Ask about Project 2027…" autocomplete="off">
+    <button id="chatsend">Send</button>
+  </div>
 </div>
 
 <script>
@@ -607,6 +766,172 @@ async function refresh(){
   renderAnswer();
 }
 
+
+// ---- live-state store for the helper bot -----------------------------------
+const LIVE = {answer:null, score:'', why:'', pct:null, playing:null, visits:null, favs:null, members:null, updated:''};
+
+// ---- countdown -------------------------------------------------------------
+(function(){
+  const target = new Date(2027, 0, 1, 0, 0, 0);
+  const days = Math.max(0, Math.ceil((target - new Date()) / 86400000));
+  document.getElementById('cdays').textContent = days;
+})();
+
+// ---- automatic-check snapshot: instant first paint from the repo -----------
+async function loadSnapshot(){
+  try {
+    const r = await fetch('data/checks.json?ts=' + Date.now());
+    if (!r.ok) return;
+    const snap = await r.json();
+    if (!snap || !Array.isArray(snap.checks) || !snap.checks.length) return;
+    checks.length = 0;
+    snap.checks.forEach(c => checks.push(c));
+    if (snap.description) renderDescription(snap.description);
+    if (snap.stats){
+      countUp('s-visits', snap.stats.visits);
+      countUp('s-playing', snap.stats.playing);
+      countUp('s-favs', snap.stats.favs);
+      countUp('s-members', snap.stats.members);
+      if (snap.stats.updated){
+        document.getElementById('s-updated').textContent = fmtDate(snap.stats.updated);
+        document.getElementById('s-updated-t').textContent = snap.stats.updatedNote || '';
+      }
+      if (snap.stats.created) document.getElementById('s-created').textContent = fmtDate(snap.stats.created);
+    }
+    renderChecks();
+    renderAnswer();
+    const st = document.getElementById('autostamp');
+    if (st && snap.checked_at) st.textContent = 'Last automatic check: ' + new Date(snap.checked_at).toLocaleString() + ' · GitHub re-runs every 30 minutes · this page still re-reads Roblox live every 60s';
+  } catch(e){}
+}
+
+// keep LIVE fresh wherever the answer and stats are rendered
+const _renderAnswer = renderAnswer;
+renderAnswer = function(){
+  _renderAnswer();
+  const el = document.getElementById('answer');
+  LIVE.answer = (el.textContent || '').trim();
+  LIVE.score = document.getElementById('score').textContent;
+  LIVE.pct = document.getElementById('confpct').textContent;
+  LIVE.why = document.getElementById('why').textContent;
+  const g = document.getElementById('s-playing');
+  if (g && g.textContent && g.textContent !== '—') LIVE.playing = g.textContent;
+  const v = document.getElementById('s-visits');
+  if (v && v.textContent && v.textContent !== '—') LIVE.visits = v.textContent;
+  const f = document.getElementById('s-favs');
+  if (f && f.textContent && f.textContent !== '—') LIVE.favs = f.textContent;
+  const m = document.getElementById('s-members');
+  if (m && m.textContent && m.textContent !== '—') LIVE.members = m.textContent;
+  const u = document.getElementById('s-updated');
+  if (u && u.textContent && u.textContent !== '—') LIVE.updated = u.textContent;
+};
+
+// ---- helper bot ------------------------------------------------------------
+const CHIPS = ["What's the answer right now?", "When does it come out?", "What does YEAH mean?", "Show the stats", "How do automatic checks work?"];
+const log = document.getElementById('chatlog');
+function stamp(){ return new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); }
+function addMsg(text, who){
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.innerHTML = text;
+  const t = document.createElement('span');
+  t.className = 'tstamp'; t.textContent = stamp();
+  d.appendChild(t);
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function botAnswer(q){
+  const t = q.toLowerCase();
+  const has = (...ws) => ws.some(w => t.includes(w));
+  const A = LIVE.answer || '…';
+
+  if (has('hi','hello','hey','yo ') || t.trim()==='yo') {
+    return 'Hey! I read this page\'s live Roblox data. Right now the big answer is **' + A + '** (' + (LIVE.score||'checks loading') + '). Ask me anything: the teaser, the release date, the stats, how the checks work.';
+  }
+  if (has('answer right now','current answer','what is the answer','whats the answer','is tableboard making','is it real','still making')) {
+    return 'The page\'s answer right now is **' + A + '**. ' + esc(LIVE.why||'') + '\n' + (LIVE.score||'') + (LIVE.pct && LIVE.pct !== '—' ? ' · confidence ' + LIVE.pct : '');
+  }
+  if (has('yeah')) {
+    return '**YEAH** is the strongest answer this page can give: it fires only when the group description lists Project 2027 AND a public Roblox place for it exists — announced and playable. Today there is no public place yet, so the top reachable answer is YES.';
+  }
+  if (has('maybe')) {
+    return '**MAYBE** fires when the group description drops Project 2027 but two or more other checks still say yes — for example the announcement is real and the studio keeps shipping updates. It means the project is plausibly alive but no longer confirmed on Roblox.';
+  }
+  if (has('what does no mean','what does the no','meaning of no')) {
+    return '**NO** fires when the group description no longer lists Project 2027 and the other checks cannot carry it. The page reads Roblox live, so it would flip back automatically the moment the listing returns.';
+  }
+  if (has('when','release','date','come out','launch')) {
+    return 'No release date exists. The studio\'s own listing says "To be announced" and gives only the year: Project 2027 (2027). The moment anything changes it would show on the group description or the Discord first. By the way: **' + document.getElementById('cdays').textContent + '** days until the year 2027 begins.';
+  }
+  if (has('teaser','video','lighthouse')) {
+    return 'The teaser is real: 6 seconds, a lighthouse in fog sweeping its beam over the sea with the TABLEBOARD STUDIOS title, set to music. Bryce_TBS posted it in the TBS Discord on Dec 11, 2026 with "Are you ready for our next project? We sure are!". It plays right on this page, muted, tap for sound.';
+  }
+  if (has('credit','developer','who is making','bryce','gt_awsomejos','dxrq1')) {
+    return 'Bryce_TBS (Lead Developer & CEO) made the announcement, crediting Senior Developers @gt_awsomejos and @Dxrq1, with @Game Development Pings tagged. That is everyone the studio has named so far.';
+  }
+  if (has('play','try it','can i play')) {
+    return 'Not yet — no public Roblox place for Project 2027 exists (the check row shows NO). What you can play today is Cruise Ship Simulator, freshly updated Dec 11 with the Seaside region and a new port. The buttons at the bottom of the page take you there.';
+  }
+  if (has('stat','number','visits','players','members','favorites','how many')) {
+    return 'Live from the Roblox API: ' + (LIVE.visits||'—') + ' visits all time, ' + (LIVE.playing||'—') + ' playing right now, ' + (LIVE.favs||'—') + ' favorites' + (LIVE.members ? ', ' + LIVE.members + ' group members' : '') + '. Cruise Ship Simulator last updated ' + (LIVE.updated||'recently') + '. The grid on the page counts these up as they land.';
+  }
+  if (has('automatic check','auto check','github','every 30','snapshot','action')) {
+    return 'A scheduled GitHub Action re-runs every check on this page every 30 minutes from GitHub\'s own servers, recomputes the four-way answer, and saves a snapshot (data/checks.json) into the repo. When you open the page, that snapshot paints the answer instantly, then the browser keeps re-reading Roblox live every 60 seconds. Every run is visible in the repo\'s Actions tab.';
+  }
+  if (has('how does this page','how is the answer','computed','how does it work','source','api')) {
+    return 'The page calls Roblox\'s public APIs straight from your browser: the group endpoints for the description and member count, the games endpoint for visits, players, favorites and last update. Six checks each read that data; the overall answer follows the YES/MAYBE/NO/YEAH rules in the table on the page. The Method & sources section lists every endpoint.';
+  }
+  if (has('2026','spirit','safety','alarm')) {
+    return 'Project 2026 brought the Spirit class and its Safety Systems and alarms to Cruise Ship Simulator. Nothing official connects 2027 to it yet — the comparison table on this page keeps confirmed facts and unknowns separate.';
+  }
+  if (has('cruise ship simulator','css','main game','what game')) {
+    return 'Cruise Ship Simulator is the studio\'s main game: drive cruise ships around Mediterranean and Bahamas ports, start small and buy larger classes. It is in BETA and just shipped [SEASIDE + NEW PORT!] on Dec 8, 2026.';
+  }
+  if (has('ship class','ships','oasis','vista','allegra')) {
+    return 'Cruise Ship Simulator lets you grow from the compact Allegra class up through the Vista class to the mighty Oasis class, sailing port to port in the Med and Bahamas. What ships Project 2027 will have is unannounced.';
+  }
+  if (has('news','what happened','latest')) {
+    return 'Latest on record: Dec 11 teaser + group-description listing, Dec 11 same-day game update, Dec 8 Seaside update. A Dec 12 web sweep found no third-party news coverage yet — the story lives on the studio\'s Roblox page and Discord.';
+  }
+  if (has('who made this page','this website','this site')) {
+    return 'This page is a fan-built tracker for the Tableboard Studios community, one static file on GitHub Pages. It holds no logins, sends nothing anywhere, and is not affiliated with Roblox Corporation. The source is linked at the bottom.';
+  }
+  if (has('thank','thanks','ty ','cool','nice','love')) {
+    return 'Anytime! I\'ll be here refreshing with the page. Anything else about Project 2027?';
+  }
+  return 'I answer from this page\'s own data, so I\'m best at: the current answer, what YES/MAYBE/NO/YEAH mean, the release date, the teaser, the credits, the live stats, and how the automatic checks work. Try one of the buttons below.';
+}
+
+function send(){
+  const inp = document.getElementById('chatinput');
+  const q = inp.value.trim();
+  if (!q) return;
+  addMsg(esc(q), 'me');
+  inp.value = '';
+  setTimeout(() => addMsg(botAnswer(q).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'), 'bot'), 260);
+}
+document.getElementById('chatfab').addEventListener('click', () => {
+  const box = document.getElementById('chatbox');
+  const opening = !box.classList.contains('open');
+  box.classList.toggle('open');
+  if (opening && !log.childElementCount){
+    addMsg('Hey! I\'m the TBS helper bot. I read the same live Roblox data this page does — ask me anything about Project 2027. The answer at the moment: <b>' + (LIVE.answer||'loading…') + '</b>.', 'bot');
+    const chips = document.getElementById('chips');
+    CHIPS.forEach(c => {
+      const b = document.createElement('span');
+      b.className = 'chip'; b.textContent = c;
+      b.onclick = () => { addMsg(esc(c), 'me'); setTimeout(() => addMsg(botAnswer(c).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'), 'bot'), 260); };
+      chips.appendChild(b);
+    });
+  }
+});
+document.getElementById('chatclose').addEventListener('click', () => document.getElementById('chatbox').classList.remove('open'));
+document.getElementById('chatsend').addEventListener('click', send);
+document.getElementById('chatinput').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+
+loadSnapshot();
 refresh();
 setInterval(refresh, 60000);
 </script>
