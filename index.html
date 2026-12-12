@@ -220,6 +220,10 @@ async function getMemberCount(){
   for (const u of attempts){
     try { const r = await fetch(u); if (r.ok) { const j = await r.json(); if (j && j.memberCount != null) return j.memberCount; } } catch(e){}
   }
+  try {
+    const r = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://groups.roblox.com/v1/groups/'+GROUP)}`);
+    if (r.ok) { const j = await r.json(); if (j && j.memberCount != null) return j.memberCount; }
+  } catch(e){}
   return null;
 }
 
@@ -227,7 +231,7 @@ async function getMemberCount(){
 // Each check reads LIVE data where it can. The overall answer is YES only when
 // the group's own Roblox description lists Project 2027 as a current game.
 const checks = [];
-function addCheck(title, detail, state){ checks.push({title, detail, state}); }
+function addCheck(id, title, detail, state){ checks.push({id, title, detail, state}); }
 
 function fmtDate(iso){
   try { return new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }
@@ -237,11 +241,14 @@ function daysAgo(iso){ return (Date.now() - new Date(iso).getTime()) / 86400000;
 
 function renderAnswer(){
   const el = document.getElementById('answer');
-  const groupYes = checks.some(c => c.id==='desc' && c.state==='yes');
+  const desc = checks.find(c => c.id==='desc');
   const yesCount = checks.filter(c => c.state==='yes').length;
   const total = checks.length;
-  if (checks.length === 0) return; // still loading
-  if (groupYes){
+  if (!desc || desc.state==='wait'){
+    el.textContent = '\u2026';
+    el.className = 'answer';
+    document.getElementById('why').innerHTML = 'Could not read the group description just now \u2014 it refreshes automatically.';
+  } else if (desc.state==='yes'){
     el.textContent = 'YES';
     el.className = 'answer yes';
     document.getElementById('why').innerHTML = '<b>Project 2027 is real.</b> The Tableboard Studios Roblox group description currently lists <b>Project 2027 (2027)</b> under Current Games, marked "To be announced".';
@@ -276,8 +283,8 @@ async function refresh(){
     const has2027 = /project\s*2027/i.test(d);
     const currentPart = d.split(/discontinued games/i)[0];
     const inCurrent = /project\s*2027/i.test(currentPart);
-    addCheck('desc', `Tableboard Studios' group description on Roblox${has2027 ? ' mentions Project 2027' : ' does not mention Project 2027'}.`, has2027 ? 'yes' : 'no');
-    addCheck('current', inCurrent ? 'It is listed under Current Games (not discontinued).' : 'It is not listed under Current Games.', inCurrent ? 'yes' : 'no');
+    addCheck('desc', 'Group description on Roblox', `The Tableboard Studios group description${has2027 ? ' mentions Project 2027' : ' does not mention Project 2027'}.`, has2027 ? 'yes' : 'no');
+    addCheck('current', 'Listed under Current Games', inCurrent ? 'It is listed under Current Games (not discontinued).' : 'It is not listed under Current Games.', inCurrent ? 'yes' : 'no');
   } else {
     addCheck('desc','Could not read the group description right now.','wait');
     addCheck('current','Could not read the group description right now.','wait');
@@ -286,7 +293,7 @@ async function refresh(){
   // Check 3: is the studio actively shipping? (Cruise Ship Simulator updated)
   if (game && game.updated){
     const fresh = daysAgo(game.updated) < 14;
-    addCheck('active', `Cruise Ship Simulator last updated ${fmtDate(game.updated)}${fresh ? ' — under two weeks ago, the studio is actively building.' : '.'}`, fresh ? 'yes' : 'no');
+    addCheck('active', 'The studio is actively building', `Cruise Ship Simulator last updated ${fmtDate(game.updated)}${fresh ? ' — under two weeks ago, the studio is actively building.' : '.'}`, fresh ? 'yes' : 'no');
     document.getElementById('s-updated').textContent = fmtDate(game.updated);
     document.getElementById('s-visits').textContent = game.visits ? game.visits.toLocaleString() : '—';
     document.getElementById('s-playing').textContent = game.playing != null ? game.playing.toLocaleString() : '—';
@@ -296,10 +303,10 @@ async function refresh(){
   }
 
   // Check 4: the studio's own announcement
-  addCheck('tease','Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: "Are you ready for our next project? We sure are!" — credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.','yes');
+  addCheck('tease', 'The studio announced it themselves', 'Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: "Are you ready for our next project? We sure are!" — credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.', 'yes');
 
   // Check 5: a dedicated Project 2027 experience exists yet?
-  addCheck('place','No public Roblox place for Project 2027 exists yet — it is announced as "To be announced".','no');
+  addCheck('place', 'A public Project 2027 place', 'No public Roblox place for Project 2027 exists yet — it is announced as "To be announced".', 'no');
 
   if (members != null) document.getElementById('s-members').textContent = members.toLocaleString();
   if (group && group.created) document.getElementById('s-created').textContent = fmtDate(group.created);
