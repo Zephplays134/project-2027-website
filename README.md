@@ -24,3 +24,7 @@ Settings → Pages → Deploy from branch → `main` → `/ (root)`.
 ---
 
 Made by Roblox Tableboard Studios. Not affiliated with Roblox Corporation.
+
+## Addon: the Dec 11 announcement
+
+The page carries the full next-project announcement from Lead Developer & CEO Bryce_TBS posted in the Tableboard Studios Discord on Dec 11, 2026: the 6-second lighthouse teaser, "Are you ready for our next project? We sure are!", credits to Senior Developers @gt_awsomejos and @Dxrq1, the @Game Development Pings tag, and the reaction counts. The live yes/no answer key and real-time Roblox data above it are unchanged.

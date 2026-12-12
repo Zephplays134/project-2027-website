@@ -57,6 +57,46 @@
   .btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;
     text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--navy2)}
   .btn.primary{background:linear-gradient(135deg,#2b62a8,#1d3f6e);border-color:#3a6ea8}
+  .announce{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:26px;overflow:hidden}
+  .a-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .a-avatar{width:42px;height:42px;border-radius:50%;flex:none;background:linear-gradient(135deg,#2b62a8,#16345c);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  .a-name{font-weight:700;font-size:15px}
+  .a-badge{font-size:11px;color:var(--dim);font-weight:500;margin-left:6px}
+  .a-date{font-size:12px;color:var(--dim)}
+  .a-body{padding:16px 18px}
+  .a-msg{font-size:19px;font-weight:700;line-height:1.4;margin-bottom:10px}
+  .a-cred{font-size:14px;color:var(--dim);margin-bottom:14px}
+  .a-cred b{color:var(--ink);font-weight:600}
+  .a-ping{display:inline-block;font-size:12px;font-weight:700;color:var(--beam);
+    border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-bottom:14px}
+  .reactions{display:flex;flex-wrap:wrap;gap:8px}
+  .rx{font-size:12px;color:var(--beam);border:1px solid var(--line);border-radius:8px;
+    padding:4px 10px;background:rgba(159,199,255,.06)}
+  .rx b{color:var(--ink);font-weight:700}
+  .teaser{position:relative;height:210px;border-radius:12px;margin-bottom:16px;overflow:hidden;
+    background:linear-gradient(180deg,#060d1a 0%,#0b1a33 55%,#0d2340 100%)}
+  .teaser .fog{position:absolute;inset:0;background:
+    radial-gradient(60% 50% at 30% 60%,rgba(120,150,200,.10),transparent),
+    radial-gradient(50% 40% at 75% 70%,rgba(90,120,180,.08),transparent)}
+  .teaser .beam{position:absolute;top:34px;left:58%;width:200px;height:8px;transform-origin:left center;
+    background:linear-gradient(90deg,rgba(255,230,170,.85),rgba(255,230,170,0));
+    filter:blur(1px);animation:sweep 6s ease-in-out infinite;border-radius:8px}
+  .teaser .beam.b2{animation-delay:3s;opacity:.5}
+  @keyframes sweep{0%,45%,100%{transform:rotate(0deg)}22%{transform:rotate(-28deg)}}
+  .teaser .lh{position:absolute;bottom:44px;left:60%;transform:translateX(-50%);width:26px;height:96px;
+    background:linear-gradient(90deg,#d8e2ef 0 8px,#0e1c33 8px 13px,#d8e2ef 13px 18px,#0e1c33 18px);border-radius:6px 6px 2px 2px}
+  .teaser .lh::before{content:"";position:absolute;top:-12px;left:5px;width:16px;height:16px;border-radius:50%;
+    background:#ffd166;box-shadow:0 0 18px 6px rgba(255,209,102,.55)}
+  .teaser .rock{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:150px;height:44px;
+    background:#0a1526;border-radius:50% 50% 0 0/80% 80% 0 0}
+  .teaser .sea{position:absolute;bottom:0;left:0;right:0;height:44px;
+    background:linear-gradient(180deg,rgba(13,35,64,0),#0a1830)}
+  .teaser .brand-word{position:absolute;top:44%;left:8%;font-size:13px;letter-spacing:.34em;
+    color:rgba(200,215,235,.28);font-weight:700}
+  .teaser .len{position:absolute;right:12px;bottom:10px;font-size:11px;color:var(--dim);
+    background:rgba(0,0,0,.45);border-radius:6px;padding:2px 7px}
+  .teaser-cap{font-size:12px;color:var(--dim);margin-top:6px}
   footer{margin-top:44px;color:var(--dim);font-size:13px;text-align:center}
   footer a{color:var(--beam)}
   .stamp{color:var(--dim);font-size:12px;margin-top:8px}
@@ -78,6 +118,44 @@
     <div class="why" id="why">Reading live Roblox data…</div>
     <div class="score" id="score"></div>
     <div class="stamp" id="checked"></div>
+  </section>
+
+  <section class="announce">
+    <div class="a-head">
+      <div class="a-avatar">B</div>
+      <div>
+        <div class="a-name">Bryce_TBS <span class="a-badge">Lead Developer &amp; CEO 🛡️ TBS</span></div>
+        <div class="a-date">Tableboard Studios Discord · Dec 11, 2026, 10:21 AM · forwarded</div>
+      </div>
+    </div>
+    <div class="a-body">
+      <div class="teaser">
+        <div class="fog"></div>
+        <div class="beam"></div><div class="beam b2"></div>
+        <div class="sea"></div><div class="rock"></div><div class="lh"></div>
+        <div class="brand-word">TABLEBOARD STUDIOS</div>
+        <div class="len">0:06 teaser</div>
+      </div>
+      <div class="a-msg">“Are you ready for our next project? We sure are!”</div>
+      <div class="a-cred">Credits <b>@gt_awsomejos</b> | Senior Developer &nbsp;and&nbsp; <b>@Dxrq1</b> | Senior Developer</div>
+      <span class="a-ping">@Game Development Pings</span>
+      <div class="reactions">
+        <span class="rx">🔥 <b>35</b></span>
+        <span class="rx">❤️ <b>16</b></span>
+        <span class="rx">DEMO <b>15</b></span>
+        <span class="rx">CRAZY <b>16</b></span>
+        <span class="rx">🎊 <b>10</b></span>
+        <span class="rx">😲 <b>9</b></span>
+        <span class="rx">W <b>12</b></span>
+        <span class="rx">H <b>12</b></span>
+        <span class="rx">E <b>11</b></span>
+        <span class="rx">N <b>11</b></span>
+        <span class="rx">❓ <b>10</b></span>
+        <span class="rx">🐭 <b>4</b></span>
+        <span class="rx">🇺🇸 <b>3</b></span>
+      </div>
+      <div class="teaser-cap">Teaser: a lighthouse in fog sweeping its beam over the sea, with the TABLEBOARD STUDIOS title. The next project is Project 2027 — this page's live answer key reads Roblox in real time below.</div>
+    </div>
   </section>
 
   <h2>Answer key</h2>
@@ -218,7 +296,7 @@ async function refresh(){
   }
 
   // Check 4: the studio's own announcement
-  addCheck('tease','Lead Developer & CEO Bryce_TBS announced in the Tableboard Studios Discord on Dec 11, 2026: "Are you ready for our next project? We sure are!"','yes');
+  addCheck('tease','Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: "Are you ready for our next project? We sure are!" — credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.','yes');
 
   // Check 5: a dedicated Project 2027 experience exists yet?
   addCheck('place','No public Roblox place for Project 2027 exists yet — it is announced as "To be announced".','no');
