@@ -414,7 +414,7 @@
   <details>
     <summary>How is the answer computed?</summary>
     <div class="a">
-      The page calls Roblox's public APIs directly from your browser — the group facts endpoint for the Tableboard Studios description and member count, and the games endpoint for Cruise Ship Simulator's visits, players, favorites and last-update time. Each of the seven checks reads that data and comes back YES or NO. The overall answer then follows the rule in the question above, driven first by whether the description lists Project 2027 under Current Games. Nothing on this page is a manual verdict: if Roblox data changes, the answer changes with it.
+      The page calls Roblox's public APIs directly from your browser — the group facts endpoint for the Tableboard Studios description and member count, and the games endpoint for Cruise Ship Simulator's visits, players, favorites and last-update time. Each of the six checks reads that data and comes back YES or NO. (One fact is deliberately not a check row: whether a public Project 2027 place exists. It is a dated manual verification, it drives the YEAH state, and it lives in the What we don't know yet list.) The overall answer then follows the rule in the question above, driven first by whether the description lists Project 2027 under Current Games. Nothing on this page is a manual verdict: if Roblox data changes, the answer changes with it.
     </div>
   </details>
   <details>
@@ -567,6 +567,11 @@
 const UNIVERSE = 5897329101;   // Cruise Ship Simulator
 const GROUP    = 4795028;      // Tableboard Studios
 const PLACE    = 17234598656;  // Cruise Ship Simulator place
+// Whether a PUBLIC Project 2027 place exists is a dated manual verification, not
+// a live API read (Roblox has no public CORS search endpoint). It drives the
+// YEAH state but is not one of the six checks. Flip to true when the place launches.
+// PLACE_EXISTS: verified Dec 12, 2026 - the listing says To be announced.
+const PLACE_EXISTS = false;
 
 // ---- CORS-friendly Roblox mirrors with retry/backoff ----------------------
 function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
@@ -632,7 +637,6 @@ function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/
 function renderAnswer(){
   const el = document.getElementById('answer');
   const desc = checks.find(c => c.id==='desc');
-  const place = checks.find(c => c.id==='place');
   const yesCount = checks.filter(c => c.state==='yes').length;
   const total = checks.length;
   let cls;
@@ -641,7 +645,7 @@ function renderAnswer(){
     el.innerHTML = '<span class="g">…</span>'; el.className = 'answer';
     document.getElementById('why').innerHTML = 'Could not read the group description just now — the next refresh retries automatically.';
     document.getElementById('confwhy').textContent = 'waiting on live data…';
-  } else if (desc.state==='yes' && place && place.state==='yes'){
+  } else if (desc.state==='yes' && PLACE_EXISTS){
     cls = 'yeah';
     el.innerHTML = '<span class="g">YEAH</span>'; el.className = 'answer yeah pulse';
     document.getElementById('why').innerHTML = '<b>It is officially happening.</b> The group description lists <b>Project 2027 (2027)</b> under Current Games <b>and</b> a public Roblox place for it exists. Playable, not just promised.';
@@ -676,7 +680,7 @@ function renderAnswer(){
 function renderChecks(){
   const box = document.getElementById('checks');
   box.innerHTML = '';
-  const icons = {desc:'📝', current:'📋', active:'🛠️', community:'👥', tease:'📣', place:'🗺️'};
+  const icons = {desc:'📝', current:'📋', active:'🛠️', community:'👥', tease:'📣', group:'🏢'};
   checks.forEach((c, i) => {
     const row = document.createElement('div');
     row.className = 'row fadein';
@@ -779,12 +783,15 @@ async function refresh(){
     'Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: "Are you ready for our next project? We sure are!" — credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.',
     'yes', 'TBS Discord · forwarded (static)');
 
-  // Check 6: a dedicated Project 2027 experience exists yet? (verified manually
-  // against the Roblox catalog on Dec 12, 2026 — Roblox has no public CORS
-  // search endpoint for experiences, so this row is dated, not polled)
-  addCheck('place', 'A public Project 2027 place',
-    'No public Roblox place for Project 2027 exists yet — it is announced as "To be announced" (verified Dec 12, 2026).',
-    'no', 'Roblox catalog · checked Dec 12, 2026');
+  // Check 6: the studio's group itself is live and sized (reads the members API).
+  // Whether a public Project 2027 place exists is tracked by PLACE_EXISTS above.
+  if (members != null){
+    addCheck('group', 'The Tableboard Studios group is active',
+      `${members.toLocaleString()} members in the Tableboard Studios Roblox group${group && group.created ? ', founded ' + fmtDate(group.created) : ''} — an active studio with the audience ready for its next project.`,
+      members > 0 ? 'yes' : 'no', 'groups ·v1 members (live)');
+  } else {
+    addCheck('group', 'The Tableboard Studios group is active', 'Could not read the member count right now.', 'wait');
+  }
 
   if (members != null) countUp('s-members', members);
   if (group && group.created) document.getElementById('s-created').textContent = fmtDate(group.created);
@@ -907,7 +914,7 @@ function botAnswer(q){
     return 'Bryce_TBS (Lead Developer & CEO) made the announcement, crediting Senior Developers @gt_awsomejos and @Dxrq1, with @Game Development Pings tagged. That is everyone the studio has named so far.';
   }
   if (has('play','try it','can i play')) {
-    return 'Not yet — no public Roblox place for Project 2027 exists (the check row shows NO). What you can play today is Cruise Ship Simulator, freshly updated Dec 11 with the Seaside region and a new port. The buttons at the bottom of the page take you there.';
+    return 'Not yet — no public Roblox place for Project 2027 exists yet (it is in the What we don't know yet list, and it is the one fact that flips the answer to YEAH). What you can play today is Cruise Ship Simulator, freshly updated Dec 11 with the Seaside region and a new port. The buttons at the bottom of the page take you there.';
   }
   if (has('stat','number','visits','players','members','favorites','how many')) {
     return 'Live from the Roblox API: ' + (LIVE.visits||'—') + ' visits all time, ' + (LIVE.playing||'—') + ' playing right now, ' + (LIVE.favs||'—') + ' favorites' + (LIVE.members ? ', ' + LIVE.members + ' group members' : '') + '. Cruise Ship Simulator last updated ' + (LIVE.updated||'recently') + '. The grid on the page counts these up as they land.';

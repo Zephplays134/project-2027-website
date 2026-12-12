@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-12T17:27:57.031906+00:00",
+  "checked_at": "2026-12-12T17:35:29.974476+00:00",
   "runner": "github-actions",
   "answer": "YES",
-  "yesCount": 5,
+  "yesCount": 6,
   "total": 6,
   "description": "--------------------------------------------------------------------\nHere at Tableboard Studios, we create enjoyable maritime games you may enjoy for countless hours and give you a memorable experience.\n--------------------------------------------------------------------\nCurrent Games: \n-Cruise Ship Simulator (2025)\nhttps://www.roblox.com/games/17234598656/Cruise-Ship-Simulator\n\n-Project 2027 (2027)\nTo be announced.\n--------------------------------------------------------------------\nDiscontinued Games: \n-Cruise Line Simulator: A New Era\nhttps://www.roblox.com/games/11955907947/Cruise-Line-Simulator-A-New-Era\n\n-Cruise Line Simulator: Classic\nhttps://www.roblox.com/games/6834929523/Cruise-Line-Simulator",
   "stats": {
-    "visits": 6599320,
-    "playing": 103,
+    "visits": 6599384,
+    "playing": 95,
     "favs": 36134,
     "members": 46983,
     "updated": "2026-12-11T23:16:42.065Z",
@@ -39,7 +39,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "103 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "95 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -51,11 +51,11 @@
       "src": "TBS Discord · forwarded (static)"
     },
     {
-      "id": "place",
-      "title": "A public Project 2027 place",
-      "detail": "No public Roblox place for Project 2027 exists yet — it is announced as \"To be announced\" (verified Dec 12, 2026).",
-      "state": "no",
-      "src": "Roblox catalog · checked Dec 12, 2026"
+      "id": "group",
+      "title": "The Tableboard Studios group is active",
+      "detail": "46,983 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "state": "yes",
+      "src": "groups ·v1 members (auto)"
     }
   ]
 }

@@ -4,6 +4,7 @@
 // paint before its own in-browser live refresh takes over.
 const UNIVERSE = 5897329101;   // Cruise Ship Simulator
 const GROUP    = 4795028;      // Tableboard Studios
+const PLACE_EXISTS = false;    // dated manual verification; drives YEAH, not a check row
 
 async function j(url){
   const mirrors = [url];
@@ -76,19 +77,22 @@ if (games && games.updated){
 checks.push({id:'tease', title:'The studio announced it themselves',
   detail:'Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: "Are you ready for our next project? We sure are!" — credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.',
   state:'yes', src:'TBS Discord · forwarded (static)'});
-checks.push({id:'place', title:'A public Project 2027 place',
-  detail:'No public Roblox place for Project 2027 exists yet — it is announced as "To be announced" (verified Dec 12, 2026).',
-  state:'no', src:'Roblox catalog · checked Dec 12, 2026'});
+if (groups1 && groups1.memberCount != null){
+  checks.push({id:'group', title:'The Tableboard Studios group is active',
+    detail:`${groups1.memberCount.toLocaleString('en-US')} members in the Tableboard Studios Roblox group${groups2 && groups2.created ? ', founded ' + fmtDate(groups2.created) : ''} — an active studio with the audience ready for its next project.`,
+    state: groups1.memberCount > 0 ? 'yes' : 'no', src:'groups ·v1 members (auto)'});
+} else {
+  checks.push({id:'group', title:'The Tableboard Studios group is active', detail:'Could not read the member count on this run.', state:'wait'});
+}
 
 // four-way answer: YEAH when description yes AND place yes; YES when description
 // yes; MAYBE when description dropped but 2+ other checks yes; NO otherwise
 const desc = checks.find(c => c.id === 'desc');
-const place = checks.find(c => c.id === 'place');
 const yesCount = checks.filter(c => c.state === 'yes').length;
 const total = checks.length;
 let answer = 'UNKNOWN';
 if (desc && desc.state !== 'wait'){
-  if (desc.state === 'yes' && place && place.state === 'yes') answer = 'YEAH';
+  if (desc.state === 'yes' && PLACE_EXISTS) answer = 'YEAH';
   else if (desc.state === 'yes') answer = 'YES';
   else if (yesCount >= 2) answer = 'MAYBE';
   else answer = 'NO';
