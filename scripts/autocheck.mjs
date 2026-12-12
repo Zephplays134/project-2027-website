@@ -36,6 +36,36 @@ const games = await j(`https://games.roproxy.com/v1/games?universeIds=${UNIVERSE
 await pause(400);
 const groups1 = await j(`https://groups.roproxy.com/v1/groups/${GROUP}`);
 
+await pause(400);
+const ggames = await j(`https://games.roproxy.com/v2/groups/${GROUP}/games?accessFilter=1&limit=50&sortOrder=Desc`);
+
+// testing server watch: a private test place is invisible to every public API,
+// so the watch reads the group public/unlisted game list and flags anything
+// new against the previous snapshot baseline, test-named, or touched recently
+let testing = null;
+if (ggames && Array.isArray(ggames.data)){
+  const fsT = await import("node:fs");
+  let prevKnown = null;
+  try {
+    const prev = JSON.parse(fsT.readFileSync("data/checks.json", "utf8"));
+    if (prev && prev.testing && Array.isArray(prev.testing.knownIds)) prevKnown = prev.testing.knownIds;
+  } catch (e) {}
+  const flagged = [];
+  for (const g of ggames.data){
+    const recent = g.updated && daysAgo(g.updated) < 3;
+    const testy = /(project\s*202[7]|\btest\b|\bbeta\b)/i.test(g.name || "");
+    const isNew = prevKnown && !prevKnown.includes(g.id);
+    if (g.id !== UNIVERSE && (recent || testy || isNew)) flagged.push({id: g.id, name: g.name, updated: g.updated || null, newOne: !!isNew});
+  }
+  testing = {
+    universeCount: ggames.data.length,
+    knownIds: ggames.data.map(g => g.id),
+    flagged,
+    status: flagged.length ? "SIGNAL" : "NO PUBLIC SIGNAL",
+    games: ggames.data.slice(0, 50).map(g => ({id: g.id, name: g.name, updated: g.updated || null}))
+  };
+}
+
 const checks = [];
 let description = null;
 
@@ -103,6 +133,7 @@ const snapshot = {
   runner: 'github-actions',
   answer, yesCount, total,
   description,
+  testing,
   stats: games ? {
     visits: games.visits ?? null, playing: games.playing ?? null,
     favs: games.favoritedCount ?? null,
@@ -115,4 +146,4 @@ const snapshot = {
 
 const fs = await import('node:fs');
 fs.writeFileSync('data/checks.json', JSON.stringify(snapshot, null, 2));
-console.log(`answer=${answer} ${yesCount}/${total} checks say yes; snapshot written.`);
+console.log(`answer=${answer} ${yesCount}/${total} checks say yes; testing=${testing ? testing.status + ' (' + testing.universeCount + ' universes, ' + testing.flagged.length + ' flagged)' : 'unavailable'}; snapshot written.`);

@@ -108,6 +108,8 @@
   .mark.yes{background:var(--yes-soft);color:var(--yes);border:1px solid rgba(46,230,168,.4)}
   .mark.no{background:var(--no-soft);color:var(--no);border:1px solid rgba(255,107,122,.4)}
   .mark.maybe{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(255,209,102,.45)}
+  .mark.na{background:rgba(122,162,255,.12);color:#8ab0ff;border:1px solid rgba(122,162,255,.4)}
+  .aiwhy{margin:8px 0 0;padding-left:18px;opacity:.85;font-size:12.5px;line-height:1.6}
   .mark.yeah{background:var(--beam-soft);color:var(--beam);border:1px solid rgba(159,199,255,.45)}
   .mark.wait{background:rgba(159,199,255,.1);color:var(--beam);border:1px solid var(--line)}
   .row .txt{flex:1;min-width:0}
@@ -335,6 +337,20 @@
   <h2>Answer key<span class="h2sub">Every row reads Roblox live where it can. The big answer above is computed from these.</span></h2>
   <div class="card" id="checks">
     <div class="row"><div class="icon sk">⏳</div><div class="txt"><div class="t sk">Loading checks…</div></div></div>
+  </div>
+
+  <h2>Testing server watch<span class="h2sub">Project 2027 gets built on private test places, which no public Roblox API can see. This watch reads the public signals that reveal one, and an on-page AI analyst reasons over the same live data every refresh.</span></h2>
+  <div class="card">
+    <div class="row"><div class="icon">🔒</div><div class="mark na" id="tsStatus">…</div><div class="txt"><div class="t">Testing server status</div><div class="d" id="tsWhy">Reading the public game list…</div><div class="src" id="tsSrc">reads: games ·v2 group game list (live)</div></div></div>
+    <div class="row"><div class="icon">📦</div><div class="mark na" id="tsCount">…</div><div class="txt"><div class="t">Universes under Tableboard Studios</div><div class="d" id="tsCountD">…</div><div class="src" id="tsCountSrc">reads: games ·v2 groups/4795028/games (live)</div></div></div>
+    <div class="row"><div class="icon">🚩</div><div class="mark na" id="tsFlag">…</div><div class="txt"><div class="t">New or test-named universes</div><div class="d" id="tsFlagD">…</div><div class="src" id="tsFlagSrc">compares the live list against the automatic-check baseline</div></div></div>
+  </div>
+  <div class="card">
+    <div class="row"><div class="icon">🧠</div><div class="mark na" id="aiPct">…</div><div class="txt">
+      <div class="t">AI status analyst</div>
+      <div class="d">Reads this page&apos;s live data on every refresh and reasons about the testing server, with its reasoning shown. Runs locally in your browser — no server, no API key, nothing leaves the page.</div>
+      <ul class="aiwhy" id="aiReasons"></ul>
+    </div></div>
   </div>
 
   <h2>Live group description<span class="h2sub">The exact text on the Tableboard Studios Roblox group page right now — Project 2027 highlighted. This is the row that carries the most weight.</span></h2>
@@ -620,6 +636,14 @@ async function getMemberCount(){
   ]).then(j => (j && j.memberCount != null) ? j.memberCount : null);
 }
 
+async function getGroupGames(){
+  return fetchWithRetry([
+    `https://games.roproxy.com/v2/groups/${GROUP}/games?accessFilter=1&limit=50&sortOrder=Desc`,
+    `https://games.roblox.com/v2/groups/${GROUP}/games?accessFilter=1&limit=50&sortOrder=Desc`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent("https://games.roblox.com/v2/groups/" + GROUP + "/games?accessFilter=1&limit=50&sortOrder=Desc")}`
+  ]).then(j => (j && Array.isArray(j.data)) ? j.data : null);
+}
+
 // ---- Answer key ------------------------------------------------------------
 // Four-way: YEAH when the description lists Project 2027 AND a public place
 // exists; YES when the description lists it; MAYBE when the description dropped
@@ -722,15 +746,20 @@ async function refresh(){
   const g1 = await getGroup(); await sleep(250);
   const g2 = await getJson();  await sleep(250);
   const g3 = await getMemberCount();
+  await sleep(250);
+  const g4 = await getGroupGames();
   if (g1) HOLD.group   = {v: g1, at: Date.now()};
   if (g2) HOLD.game    = {v: g2, at: Date.now()};
   if (g3 != null) HOLD.members = {v: g3, at: Date.now()};
+  if (g4) HOLD.games = {v: g4, at: Date.now()};
   saveHold();
   const groupHeld = !g1 && holdFresh(HOLD.group);
   const gameHeld  = !g2 && holdFresh(HOLD.game);
   const group   = g1 || (groupHeld ? HOLD.group.v : null);
   const game    = g2 || (gameHeld  ? HOLD.game.v  : null);
   const members = g3 != null ? g3 : (holdFresh(HOLD.members) ? HOLD.members.v : null);
+  const gamesHeld = !g4 && holdFresh(HOLD.games);
+  const games = g4 || (gamesHeld ? HOLD.games.v : null);
   const gsrc = 'groups ·v2 description ' + (groupHeld ? '(held · last read ' + holdTime(HOLD.group) + ')' : '(live)');
   const ysrc = 'games ·v1 ' + (gameHeld ? '(held · last read ' + holdTime(HOLD.game) + ')' : '(live)');
   checks.length = 0;
@@ -798,6 +827,8 @@ async function refresh(){
 
   renderChecks();
   renderAnswer();
+  renderTesting(games, members, game);
+  
 }
 
 
@@ -823,6 +854,8 @@ async function loadSnapshot(){
       HOLD.game = {v: {updated: snap.stats.updated, playing: snap.stats.playing, visits: snap.stats.visits, favoritedCount: snap.stats.favs}, at: at};
     if (!HOLD.members && snap.stats && snap.stats.members != null)
       HOLD.members = {v: snap.stats.members, at: at};
+    if (!HOLD.games && snap.testing && Array.isArray(snap.testing.games))
+      HOLD.games = {v: snap.testing.games, at: at};
     if (!HOLD.group && snap.description)
       HOLD.group = {v: {description: snap.description, created: snap.stats && snap.stats.created}, at: at};
     saveHold();
@@ -840,8 +873,10 @@ async function loadSnapshot(){
       }
       if (snap.stats.created) document.getElementById('s-created').textContent = fmtDate(snap.stats.created);
     }
+    TS_BASE = snap.testing || TS_BASE;
     renderChecks();
     renderAnswer();
+    renderTesting(snap.testing && snap.testing.games ? snap.testing.games : (HOLD.games ? HOLD.games.v : null), snap.stats ? snap.stats.members : null, snap.stats ? {updated: snap.stats.updated} : null);
     const st = document.getElementById('autostamp');
     if (st && snap.checked_at) st.textContent = 'Last automatic check: ' + new Date(snap.checked_at).toLocaleString() + ' · GitHub re-runs every 30 minutes · this page still re-reads Roblox live every 60s';
   } catch(e){}
@@ -868,8 +903,77 @@ renderAnswer = function(){
   if (u && u.textContent && u.textContent !== '—') LIVE.updated = u.textContent;
 };
 
+// ---- testing server watch + AI status analyst ------------------------------
+let TS_BASE = null;
+const TS_LIVE = {score:null, count:null, flagged:0, verdict:"...", when:""};
+
+function renderTesting(games, members, game){
+  const st = document.getElementById("tsStatus");
+  if (!st) return;
+  const why = document.getElementById("tsWhy");
+  const src = document.getElementById("tsSrc");
+  const cEl = document.getElementById("tsCount"), cD = document.getElementById("tsCountD");
+  const fEl = document.getElementById("tsFlag"), fD = document.getElementById("tsFlagD");
+  const pEl = document.getElementById("aiPct"), rBox = document.getElementById("aiReasons");
+
+  if (!games){
+    st.textContent = "…";
+    why.textContent = TS_BASE ? "Holding the last automatic reading (" + fmtDate(TS_BASE.checked_at) + "): " + TS_BASE.universeCount + " universes under the group, " + (TS_BASE.flagged && TS_BASE.flagged.length ? TS_BASE.flagged.length + " flagged." : "none flagged.") : "Reading the public game list…";
+    pEl.textContent = "…";
+    return;
+  }
+
+  // flag anything that could be testing activity: a test-named universe, a
+  // recently-touched universe other than the main game, or a brand-new id
+  const fl = [];
+  for (const g of games){
+    const recent = g.updated && daysAgo(g.updated) < 3;
+    const testy = /(project\s*202[7]|\btest\b|\bbeta\b)/i.test(g.name || "");
+    const isNew = TS_BASE && Array.isArray(TS_BASE.knownIds) && !TS_BASE.knownIds.includes(g.id);
+    if (g.id !== UNIVERSE && (recent || testy || isNew)) fl.push(Object.assign({}, g, {newOne: !!isNew}));
+  }
+  const seen = {}, fl2 = [];
+  for (const f of fl){ if (!seen[f.id]){ seen[f.id] = 1; fl2.push(f); } }
+
+  const count = games.length;
+  TS_LIVE.count = count; TS_LIVE.flagged = fl2.length;
+  let newest = null, newestName = "";
+  for (const g of games) if (g.updated && (!newest || new Date(g.updated) > new Date(newest))){ newest = g.updated; newestName = g.name; }
+
+  st.textContent = "NOT PUBLIC";
+  why.textContent = "A testing server is a private Roblox place, and private places are invisible to every public Roblox API, so no public trace is expected while it tests. What is observable: " + count + " universes under the Tableboard Studios group, none of them Project 2027.";
+  src.textContent = "reads: games ·v2 groups/" + GROUP + "/games (live) · private places are never listed";
+
+  cEl.textContent = String(count);
+  cD.textContent = "Newest activity: " + (newestName ? newestName + ", " + fmtDate(newest) + "." : "none listed") + " A new Project 2027 universe would appear on this list the moment it goes public.";
+
+  if (fl2.length){
+    fEl.textContent = fl2.length + " FLAG" + (fl2.length > 1 ? "S" : "");
+    fD.textContent = fl2.map(f => (f.newOne ? "NEW: " : "") + f.name).join(" · ") + ". Possible test activity, worth watching.";
+  } else {
+    fEl.textContent = "NONE";
+    fD.textContent = "No new or test-named universes against the automatic-check baseline. The old extras (Untitled Game, void) have sat untouched for months.";
+  }
+
+  // AI analyst: deterministic reasoning over the same live data, shown openly
+  const R = []; let score = 0;
+  R.push("Live list read: " + count + " universes under the group, " + fl2.length + " flagged. A clean public list is the strongest single signal that nothing test-related has gone public.");
+  if (fl2.length){ score += 35; R.push("Flagged: " + fl2.map(f => f.name).join(", ") + " — testing-server signal raised."); }
+  const upd = game && game.updated ? daysAgo(game.updated) : null;
+  if (upd != null && upd < 2){ score += 20; R.push("Cruise Ship Simulator was updated about " + Math.max(1, Math.round(upd)) + " day(s) ago — the team is in build mode, the likeliest window for test sessions."); }
+  else if (upd != null) R.push("Cruise Ship Simulator was last updated " + fmtDate(game.updated) + " — no fresh build activity in the last two days.");
+  R.push("Project 2027 is announced and in build-out through 2026, which is exactly when testing happens, but testing itself stays invisible until the studio makes something public.");
+  if (members) R.push(members.toLocaleString() + " members in the group; test news breaks in the TBS Discord first, which this page cannot read live.");
+  R.push("Honest limit: a private test place leaves no public signal at all, so no signal does not mean no testing.");
+  TS_LIVE.score = Math.min(100, score);
+  TS_LIVE.verdict = TS_LIVE.score >= 50 ? "STRONG SIGNALS" : (TS_LIVE.score >= 20 ? "EARLY SIGNALS" : "NO PUBLIC SIGNAL");
+  pEl.textContent = TS_LIVE.score + "%";
+  rBox.innerHTML = R.map(r => "<li>" + esc(r) + "</li>").join("");
+  TS_LIVE.when = new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+}
+
 // ---- helper bot ------------------------------------------------------------
-const CHIPS = ["What's the answer right now?", "When does it come out?", "What does YEAH mean?", "Show the stats", "How do automatic checks work?"];
+const CHIPS = ["What's the answer right now?", "Testing server status?", "When does it come out?", "What does YEAH mean?", "Show the stats", "How do automatic checks work?"];
 const log = document.getElementById('chatlog');
 function stamp(){ return new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); }
 function addMsg(text, who){
@@ -912,6 +1016,12 @@ function botAnswer(q){
   }
   if (has('credit','developer','who is making','bryce','gt_awsomejos','dxrq1')) {
     return 'Bryce_TBS (Lead Developer & CEO) made the announcement, crediting Senior Developers @gt_awsomejos and @Dxrq1, with @Game Development Pings tagged. That is everyone the studio has named so far.';
+  }
+  if (has('test server','testing server','playtest','beta')) {
+    if (TS_LIVE.count == null) return "The testing server watch is still reading its first live list. Give it a few seconds and ask again.";
+    return TS_LIVE.verdict === "NO PUBLIC SIGNAL"
+      ? "No public testing signal: " + TS_LIVE.count + " universes under the Tableboard Studios group and none is Project 2027 or new. Private test places leave no public trace, so the watch waits for the moment one becomes visible."
+      : "The testing server watch has " + TS_LIVE.flagged + " flag(s) — possible test activity just went public. Details are in the Testing server watch section.";
   }
   if (has('play','try it','can i play')) {
     return 'Not yet — no public Roblox place for Project 2027 exists yet (it is in the unknowns list on this page, and it is the one fact that flips the answer to YEAH). What you can play today is Cruise Ship Simulator, freshly updated Dec 11 with the Seaside region and a new port. The buttons at the bottom of the page take you there.';

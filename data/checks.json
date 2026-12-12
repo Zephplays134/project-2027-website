@@ -20,42 +20,311 @@
       "title": "Group description on Roblox",
       "detail": "The Tableboard Studios group description mentions Project 2027.",
       "state": "yes",
-      "src": "groups ·v2 description (auto)"
+      "src": "groups \u00b7v2 description (auto)"
     },
     {
       "id": "current",
       "title": "Listed under Current Games",
       "detail": "It is listed under Current Games (not discontinued).",
       "state": "yes",
-      "src": "groups ·v2 description (auto)"
+      "src": "groups \u00b7v2 description (auto)"
     },
     {
       "id": "active",
       "title": "The studio is actively building",
-      "detail": "Cruise Ship Simulator last updated Dec 11, 2026 — under two weeks ago, the studio is actively building.",
+      "detail": "Cruise Ship Simulator last updated Dec 11, 2026 \u2014 under two weeks ago, the studio is actively building.",
       "state": "yes",
-      "src": "games ·v1 (auto)"
+      "src": "games \u00b7v1 (auto)"
     },
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "95 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "95 players in Cruise Ship Simulator on this automatic run \u2014 the community is live.",
       "state": "yes",
-      "src": "games ·v1 (auto)"
+      "src": "games \u00b7v1 (auto)"
     },
     {
       "id": "tease",
       "title": "The studio announced it themselves",
-      "detail": "Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: \"Are you ready for our next project? We sure are!\" — credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.",
+      "detail": "Lead Developer & CEO Bryce_TBS announced it in the Tableboard Studios Discord on Dec 11, 2026: \"Are you ready for our next project? We sure are!\" \u2014 credits @gt_awsomejos and @Dxrq1 (Senior Developers), @Game Development Pings tagged.",
       "state": "yes",
-      "src": "TBS Discord · forwarded (static)"
+      "src": "TBS Discord \u00b7 forwarded (static)"
     },
     {
       "id": "group",
       "title": "The Tableboard Studios group is active",
-      "detail": "46,983 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "detail": "46,983 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 \u2014 an active studio with the audience ready for its next project.",
       "state": "yes",
-      "src": "groups ·v1 members (auto)"
+      "src": "groups \u00b7v1 members (auto)"
     }
-  ]
+  ],
+  "testing": {
+    "universeCount": 42,
+    "knownIds": [
+      9280554509,
+      5897329101,
+      5611050190,
+      5157737985,
+      4863006824,
+      4231411362,
+      4165960079,
+      4163256423,
+      4161363533,
+      4161347090,
+      3176515598,
+      2599448654,
+      2594938399,
+      2340725671,
+      2245247796,
+      2241907524,
+      2180349087,
+      2018257760,
+      1953181896,
+      1943241961,
+      1928290916,
+      1918033514,
+      1880984796,
+      1880936735,
+      1880888153,
+      1846789427,
+      1702765798,
+      1588750158,
+      1543836955,
+      1537763651,
+      1501183195,
+      1501162066,
+      1453596329,
+      1452822091,
+      1451994261,
+      1451947664,
+      1451944240,
+      1451942473,
+      1310484711,
+      1130343384,
+      1130069300,
+      1120960757
+    ],
+    "flagged": [
+      {
+        "id": 1453596329,
+        "name": "test ship wip",
+        "updated": "2019-12-19T02:50:33.497Z",
+        "newOne": false
+      }
+    ],
+    "status": "SIGNAL",
+    "games": [
+      {
+        "id": 9280554509,
+        "name": "Untitled Game",
+        "updated": "2025-12-01T15:36:00.29Z"
+      },
+      {
+        "id": 5897329101,
+        "name": "[NEW SHIP + PORT!] Cruise Ship Simulator",
+        "updated": "2026-12-04T21:59:18.093Z"
+      },
+      {
+        "id": 5611050190,
+        "name": "Project 67",
+        "updated": "2024-02-06T00:35:46.1Z"
+      },
+      {
+        "id": 5157737985,
+        "name": "cls gui revamp ",
+        "updated": "2023-10-05T14:20:07.143Z"
+      },
+      {
+        "id": 4863006824,
+        "name": "Western Caribbean Region",
+        "updated": "2023-07-12T13:58:53.33Z"
+      },
+      {
+        "id": 4231411362,
+        "name": "Cruise Line Simulator: A New Era",
+        "updated": "2024-12-03T16:24:25.267Z"
+      },
+      {
+        "id": 4165960079,
+        "name": "void",
+        "updated": "2026-05-22T09:04:11.793Z"
+      },
+      {
+        "id": 4163256423,
+        "name": "iiInspiredByDisney's Place Number: 39",
+        "updated": "2022-12-06T21:20:22.667Z"
+      },
+      {
+        "id": 4161363533,
+        "name": "iiInspiredByDisney's Place Number: 37",
+        "updated": "2022-12-06T00:19:40.313Z"
+      },
+      {
+        "id": 4161347090,
+        "name": "iiInspiredByDisney's Place Number: 36",
+        "updated": "2022-12-06T00:05:21.57Z"
+      },
+      {
+        "id": 3176515598,
+        "name": "Railroad Simulator",
+        "updated": "2021-12-18T12:34:46.887Z"
+      },
+      {
+        "id": 2599448654,
+        "name": "Cruise Line Simulator: Classic",
+        "updated": "2024-12-30T15:35:49.28Z"
+      },
+      {
+        "id": 2594938399,
+        "name": "DCL Blocklist Exemption",
+        "updated": "2021-05-17T00:19:17.957Z"
+      },
+      {
+        "id": 2340725671,
+        "name": "TBS Untitled Game",
+        "updated": "2021-02-01T13:23:44.46Z"
+      },
+      {
+        "id": 2245247796,
+        "name": "Lukas [ALPHA]",
+        "updated": "2021-02-10T16:36:47.49Z"
+      },
+      {
+        "id": 2241907524,
+        "name": "BakerJaker123's Place Number: 27",
+        "updated": "2021-02-01T21:41:23.163Z"
+      },
+      {
+        "id": 2180349087,
+        "name": "TBS Ship System Management Portal",
+        "updated": "2021-10-16T05:38:37.627Z"
+      },
+      {
+        "id": 2018257760,
+        "name": "Private Island Tycoon 2 [ALPHA]",
+        "updated": "2021-06-08T10:50:35.997Z"
+      },
+      {
+        "id": 1953181896,
+        "name": "TableBoard Ship System UI Testing Grounds",
+        "updated": "2020-11-30T21:36:03.217Z"
+      },
+      {
+        "id": 1943241961,
+        "name": "TableBoard Studios's Place Number: 23",
+        "updated": "2020-08-15T01:25:46.407Z"
+      },
+      {
+        "id": 1928290916,
+        "name": "Starter Ship building",
+        "updated": "2020-08-07T20:43:15.27Z"
+      },
+      {
+        "id": 1918033514,
+        "name": "iiInspiredByDisney's Place Number: 21",
+        "updated": "2020-08-02T19:53:57.09Z"
+      },
+      {
+        "id": 1880984796,
+        "name": "Tableboard Studios Hub",
+        "updated": "2021-10-16T05:38:33.03Z"
+      },
+      {
+        "id": 1880936735,
+        "name": "hub 2.0",
+        "updated": "2020-07-17T18:46:57.417Z"
+      },
+      {
+        "id": 1880888153,
+        "name": "iiInspiredByDisney's Place Number: 18",
+        "updated": "2020-07-17T18:01:59.263Z"
+      },
+      {
+        "id": 1846789427,
+        "name": "Product Hub",
+        "updated": "2020-07-17T18:27:07.66Z"
+      },
+      {
+        "id": 1702765798,
+        "name": "Port Canaveral for CST",
+        "updated": "2020-04-28T19:02:13.62Z"
+      },
+      {
+        "id": 1588750158,
+        "name": "Ploxy's ships",
+        "updated": "2020-03-03T14:39:16.703Z"
+      },
+      {
+        "id": 1543836955,
+        "name": "Ro scale tycoon",
+        "updated": "2020-02-09T00:59:37.463Z"
+      },
+      {
+        "id": 1537763651,
+        "name": "Railroad Tycoon",
+        "updated": "2020-02-05T01:00:29.923Z"
+      },
+      {
+        "id": 1501183195,
+        "name": "Disney's GUI Making place",
+        "updated": "2020-08-05T02:16:53.48Z"
+      },
+      {
+        "id": 1501162066,
+        "name": "Cargo Ship Tycoon Testing Server",
+        "updated": "2020-07-17T19:09:51.427Z"
+      },
+      {
+        "id": 1453596329,
+        "name": "test ship wip",
+        "updated": "2019-12-19T02:50:33.497Z"
+      },
+      {
+        "id": 1452822091,
+        "name": "Ploxy's models",
+        "updated": "2019-12-18T14:32:39.51Z"
+      },
+      {
+        "id": 1451994261,
+        "name": "Billy's tiling system",
+        "updated": "2019-12-17T23:10:42.31Z"
+      },
+      {
+        "id": 1451947664,
+        "name": "Billy's General Programing area",
+        "updated": "2019-12-17T22:25:38.987Z"
+      },
+      {
+        "id": 1451944240,
+        "name": "Cargo Ship Tycoon Testing Server",
+        "updated": "2019-12-17T22:22:29.17Z"
+      },
+      {
+        "id": 1451942473,
+        "name": "Model Building, Ship Building - iiInspiredByDisney",
+        "updated": "2019-12-17T22:20:36.88Z"
+      },
+      {
+        "id": 1310484711,
+        "name": "Landen's GUI creation center for cargo ship tycoon",
+        "updated": "2019-12-17T22:17:05.05Z"
+      },
+      {
+        "id": 1130343384,
+        "name": "TableBoard Studios's Place Number: 2",
+        "updated": "2019-05-01T03:14:19.55Z"
+      },
+      {
+        "id": 1130069300,
+        "name": "Cargo Ship Tycoon Model Building (DO NOT PUBLISH I",
+        "updated": "2019-06-11T18:50:03.35Z"
+      },
+      {
+        "id": 1120960757,
+        "name": "Cargo Ship Tycoon Alpha",
+        "updated": "2020-08-05T02:54:05.8Z"
+      }
+    ],
+    "checked_at": "2026-12-12T17:35:29.974476+00:00"
+  }
 }
