@@ -1,7 +1,7 @@
 // Service worker: instant repeat loads for the Project 2027 tracker.
 // The page itself and all data JSONs are network-first (fresh numbers always
 // win, cache only covers offline); images and the teaser video are cache-first.
-const CACHE = 'p27-power-v2';
+const CACHE = 'p27-power-v3';
 const CORE = ['./tbs_logo.png', './data/checks.json', './data/history.json', './data/events.json'];
 
 self.addEventListener('install', e => {

@@ -9,6 +9,41 @@ const ROOT = __dirname;
 app.disable('x-powered-by');
 
 app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer-when-downgrade');
+  next();
+});
+
+// Per-IP ceiling on the proxy routes so one runaway client cannot hammer Roblox
+// through this server. Purely in-memory: restarting the service resets it.
+const RATE_WINDOW_MS = 60 * 1000;
+const RATE_MAX = 180;
+const rateBuckets = new Map();
+
+function rateLimit(req, res, next) {
+  const now = Date.now();
+  const key = req.ip || 'unknown';
+  const bucket = rateBuckets.get(key);
+  if (!bucket || now - bucket.start > RATE_WINDOW_MS) {
+    if (rateBuckets.size > 5000) rateBuckets.clear();
+    rateBuckets.set(key, { start: now, count: 1 });
+    return next();
+  }
+  bucket.count += 1;
+  if (bucket.count > RATE_MAX) {
+    res.setHeader('Retry-After', String(Math.ceil((RATE_WINDOW_MS - (now - bucket.start)) / 1000)));
+    return res.status(429).json({ error: 'Too many requests' });
+  }
+  next();
+}
+
+app.use('/api/', rateLimit);
+
+function trimCache() {
+  if (apiCache.size > 200) apiCache.delete(apiCache.keys().next().value);
+}
+
+app.use((req, res, next) => {
   if (
     req.path === '/server.js' ||
     req.path === '/package.json' ||
@@ -152,6 +187,7 @@ app.get('/api/roblox-place', async (req, res) => {
       checkedAt: new Date().toISOString()
     };
     apiCache.set(cacheKey, { at: Date.now(), data });
+    trimCache();
     res.setHeader('X-Cache', 'MISS');
     return res.json(data);
   } catch {
