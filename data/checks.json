@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T07:00:33.939Z",
+  "checked_at": "2026-12-13T23:00:05.178Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -57,7 +57,7 @@
         "id": 10786120141,
         "name": "Operation Seize The Seas",
         "updated": "2026-12-12T20:12:51.159Z",
-        "newOne": true,
+        "newOne": false,
         "testNamed": false
       }
     ],
@@ -76,7 +76,7 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-13T07:00:33.921Z"
+      "checkedAt": "2026-12-13T23:00:05.163Z"
     },
     "project2026": {
       "status": "SHIPPED",
@@ -143,14 +143,6 @@
       ],
       "flagged": [
         {
-          "id": 10786092558,
-          "name": "Operation: Seize The Seas Testing Server",
-          "updated": "2026-12-12T19:45:38.213Z",
-          "created": "2026-12-12T19:45:34.447Z",
-          "newOne": true,
-          "is2027": false
-        },
-        {
           "id": 10764157170,
           "name": "Project 2027 Build System Development",
           "updated": "2026-12-08T16:30:38.79Z",
@@ -175,7 +167,7 @@
         "name": "Project 2027 Testing Server",
         "description": "The official testing server for Tableboard Studios's newest Maritime Simulator. This game and it's contents are NDA, nothing may be posted publicly without permission from the development team.",
         "price": null,
-        "updated": "2026-12-12T21:47:46.9Z",
+        "updated": "2026-12-13T21:23:11.515Z",
         "created": "2025-12-07T01:27:35.247Z",
         "visits": 62,
         "playing": 0,
@@ -228,7 +220,7 @@
           "name": "Project 2027 Testing Server",
           "description": "The official testing server for Tableboard Studios's newest Maritime Simulator. This game and it's contents are NDA, nothing may be posted publicly without permission from the development team.",
           "price": null,
-          "updated": "2026-12-12T21:47:46.9Z",
+          "updated": "2026-12-13T21:23:11.515Z",
           "created": "2025-12-07T01:27:35.247Z",
           "visits": 62,
           "playing": 0,
@@ -635,13 +627,13 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-13T07:00:33.921Z"
+    "checkedAt": "2026-12-13T23:00:05.163Z"
   },
   "stats": {
-    "visits": 6604041,
-    "playing": 36,
-    "favs": 36141,
-    "members": 46990,
+    "visits": 6609407,
+    "playing": 55,
+    "favs": 36156,
+    "members": 46994,
     "updated": "2026-12-11T23:16:42.065Z",
     "updatedNote": "under 2 weeks ago",
     "created": "2019-03-13T02:09:35.973Z"
@@ -671,7 +663,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "36 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "55 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -685,7 +677,7 @@
     {
       "id": "group",
       "title": "The Tableboard Studios group is active",
-      "detail": "46,990 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "detail": "46,994 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
       "state": "yes",
       "src": "groups ·v1 members (auto)"
     }
@@ -694,18 +686,18 @@
     "since": "2026-12-12",
     "points": 2,
     "visits": {
-      "delta": 4223,
-      "perDay": 4223,
+      "delta": 9589,
+      "perDay": 9589,
       "days": 1,
       "from": 6599818,
-      "to": 6604041
+      "to": 6609407
     },
     "members": {
-      "delta": 7,
-      "perDay": 7,
+      "delta": 11,
+      "perDay": 11,
       "days": 1,
       "from": 46983,
-      "to": 46990
+      "to": 46994
     }
   }
 }
