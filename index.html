@@ -2252,22 +2252,23 @@ function evaluateAll(rawPayload, isFromLive){
 // ---- Live Refresh & Poll Countdown ----------------------------------------
 let pollSec = 60;
 let isRefreshing = false;
+let lastRefreshAt = 0;
 async function refresh(){
   if (isRefreshing) return;
   isRefreshing = true;
   const rBtn = document.getElementById('refreshBtn');
   if (rBtn) rBtn.disabled = true;
   try {
-    const g1 = await getGroup(); await sleep(150);
-    const g4 = await getGroupGames(); await sleep(150);
-    const dgInfo = await getDevGroup(); await sleep(150);
-    const dgGames = await getDevGroupGames(); await sleep(150);
+    // Every source is independent, so read them together instead of one after another.
+    const [g1, g4, dgInfo, dgGames, g3, g5] = await Promise.all([
+      getGroup(), getGroupGames(), getDevGroup(), getDevGroupGames(), getMemberCount(), getBadges()
+    ]);
 
     const extraIds = [];
     for (const g of (dgGames || []).concat(g4 || [])){
       if (/project\s*2027|p27/i.test(g.name || '') || (g.updated && daysAgo(g.updated) < 14)) extraIds.push(g.id);
     }
-    const uList = await getUniverses(extraIds); await sleep(150);
+    const uList = await getUniverses(extraIds);
     const g2 = uList ? uList.find(u => u.id === UNIVERSE) || null : null;
     const dServers = uList ? {
       p2027Testing: uList.find(u => u.id === P2027_TEST_UNIVERSE) || null,
@@ -2276,12 +2277,9 @@ async function refresh(){
       cssTesting: uList.find(u => u.id === CSS_TEST_UNIVERSE) || null,
       discovered2027: uList.filter(u => /project\s*2027|p27/i.test(u.name || ''))
     } : null;
-    const g3 = await getMemberCount(); await sleep(150);
-    const g5 = await getBadges(); await sleep(150);
     const targetPlaceId = extractProject2027PlaceId(g1 && g1.description) ||
       String((dServers && dServers.p2027Testing && dServers.p2027Testing.rootPlaceId) || P2027_TEST_PLACE);
-    const pc = await getPlaceAvailability(targetPlaceId);
-    const ps = await getPublicServers(targetPlaceId);
+    const [pc, ps] = await Promise.all([getPlaceAvailability(targetPlaceId), getPublicServers(targetPlaceId)]);
 
     if (g1) HOLD.group = {v: g1, at: Date.now()};
     if (g2) HOLD.game = {v: g2, at: Date.now()};
@@ -2336,17 +2334,27 @@ async function refresh(){
     setDataHealth('offline', 'Something went wrong reading Roblox — retrying every 60 seconds.');
   } finally {
     isRefreshing = false;
+    lastRefreshAt = Date.now();
     pollSec = 60;
     if (rBtn) rBtn.disabled = false;
   }
 }
 
+// A hidden tab stops polling; coming back reads fresh data right away.
 setInterval(() => {
-  pollSec = pollSec > 1 ? pollSec - 1 : 60;
   const cd = document.getElementById('pollCountdown');
+  if (document.hidden){ if (cd) cd.textContent = 'paused'; return; }
+  pollSec = pollSec > 1 ? pollSec - 1 : 60;
   if (cd) cd.textContent = isRefreshing ? '…' : pollSec + 's';
   if (pollSec === 60 && !isRefreshing) refresh();
 }, 1000);
+
+document.addEventListener('visibilitychange', function(){
+  if (!document.hidden && !isRefreshing && Date.now() - lastRefreshAt > 30000){
+    pollSec = 60;
+    refresh();
+  }
+});
 
 document.getElementById('refreshBtn').addEventListener('click', () => {
   pollSec = 60;
