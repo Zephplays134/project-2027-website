@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-12T18:35:34.443Z",
+  "updated": "2026-12-13T07:00:33.939Z",
   "events": [
+    {
+      "at": "2026-12-13T07:00:33.939Z",
+      "kind": "milestone",
+      "text": "Cruise Ship Simulator passed 6,600,000 visits."
+    },
+    {
+      "at": "2026-12-13T07:00:33.939Z",
+      "kind": "devgroup",
+      "text": "New universe on the dev group: \"Operation: Seize The Seas Testing Server\"."
+    },
+    {
+      "at": "2026-12-13T07:00:33.939Z",
+      "kind": "universe",
+      "text": "New universe on the studio group: \"Operation Seize The Seas\"."
+    },
     {
       "at": "2026-12-12T18:30:00.000Z",
       "kind": "site",

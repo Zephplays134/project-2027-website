@@ -1,13 +1,14 @@
 {
-  "checked_at": "2026-12-12T18:35:34.443Z",
+  "checked_at": "2026-12-13T07:00:33.939Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
   "total": 6,
   "description": "--------------------------------------------------------------------\nHere at Tableboard Studios, we create enjoyable maritime games you may enjoy for countless hours and give you a memorable experience.\n--------------------------------------------------------------------\nCurrent Games: \n-Cruise Ship Simulator (2025)\nhttps://www.roblox.com/games/17234598656/Cruise-Ship-Simulator\n\n-Project 2027 (2027)\nTo be announced.\n--------------------------------------------------------------------\nDiscontinued Games: \n-Cruise Line Simulator: A New Era\nhttps://www.roblox.com/games/11955907947/Cruise-Line-Simulator-A-New-Era\n\n-Cruise Line Simulator: Classic\nhttps://www.roblox.com/games/6834929523/Cruise-Line-Simulator",
   "testing": {
-    "universeCount": 42,
+    "universeCount": 43,
     "knownIds": [
+      10786120141,
       9280554509,
       5897329101,
       5611050190,
@@ -51,8 +52,16 @@
       1130069300,
       1120960757
     ],
-    "flagged": [],
-    "status": "NO PUBLIC SIGNAL",
+    "flagged": [
+      {
+        "id": 10786120141,
+        "name": "Operation Seize The Seas",
+        "updated": "2026-12-12T20:12:51.159Z",
+        "newOne": true,
+        "testNamed": false
+      }
+    ],
+    "status": "SIGNAL",
     "readiness": {
       "ready": false,
       "unavailable": true,
@@ -67,11 +76,11 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-12T18:35:34.425Z"
+      "checkedAt": "2026-12-13T07:00:33.921Z"
     },
     "project2026": {
       "status": "SHIPPED",
-      "detail": "No separate public Project 2026 testing server is active across the 42 group universes — Project 2026 (Spirit class & Safety Systems) has shipped into Cruise Ship Simulator (updated Dec 11, 2026). 4 older test places on the group remain inactive.",
+      "detail": "No separate public Project 2026 testing server is active across the 43 group universes — Project 2026 (Spirit class & Safety Systems) has shipped into Cruise Ship Simulator (updated Dec 11, 2026). 4 older test places on the group remain inactive.",
       "legacyTestCount": 4
     },
     "devGroup": {
@@ -81,6 +90,7 @@
       "description": "Invite-Only Development group of Tableboard Studios. \nLink to Main Group: https://www.roblox.com/groups/4795028/TableBoard-Studios#!/about \n----------------------------------------------- \n—Work in Progress—\nProject 2027 (Release: TBA)\nCruise Ship Simulator\n\n—Completed Games—\nCruise Line Simulator",
       "universeCount": 50,
       "knownIds": [
+        10786092558,
         10764157170,
         10762906811,
         9954712124,
@@ -129,10 +139,17 @@
         4832960550,
         4806474863,
         4806449015,
-        4522917662,
-        4455053752
+        4522917662
       ],
       "flagged": [
+        {
+          "id": 10786092558,
+          "name": "Operation: Seize The Seas Testing Server",
+          "updated": "2026-12-12T19:45:38.213Z",
+          "created": "2026-12-12T19:45:34.447Z",
+          "newOne": true,
+          "is2027": false
+        },
         {
           "id": 10764157170,
           "name": "Project 2027 Build System Development",
@@ -144,7 +161,7 @@
         {
           "id": 9312735138,
           "name": "Project 2027 Testing Server",
-          "updated": "2026-12-03T15:49:50.337Z",
+          "updated": "2026-12-12T20:15:23.083Z",
           "created": "2025-12-07T01:27:35.37Z",
           "newOne": false,
           "is2027": true
@@ -158,9 +175,9 @@
         "name": "Project 2027 Testing Server",
         "description": "The official testing server for Tableboard Studios's newest Maritime Simulator. This game and it's contents are NDA, nothing may be posted publicly without permission from the development team.",
         "price": null,
-        "updated": "2026-12-12T18:14:51.327Z",
+        "updated": "2026-12-12T21:47:46.9Z",
         "created": "2025-12-07T01:27:35.247Z",
-        "visits": 59,
+        "visits": 62,
         "playing": 0,
         "favoritedCount": 4,
         "maxPlayers": 50
@@ -211,9 +228,9 @@
           "name": "Project 2027 Testing Server",
           "description": "The official testing server for Tableboard Studios's newest Maritime Simulator. This game and it's contents are NDA, nothing may be posted publicly without permission from the development team.",
           "price": null,
-          "updated": "2026-12-12T18:14:51.327Z",
+          "updated": "2026-12-12T21:47:46.9Z",
           "created": "2025-12-07T01:27:35.247Z",
-          "visits": 59,
+          "visits": 62,
           "playing": 0,
           "favoritedCount": 4,
           "maxPlayers": 50
@@ -235,6 +252,11 @@
     },
     "badges2027": [],
     "games": [
+      {
+        "id": 10786120141,
+        "name": "Operation Seize The Seas",
+        "updated": "2026-12-12T20:12:51.159Z"
+      },
       {
         "id": 9280554509,
         "name": "Untitled Game",
@@ -448,6 +470,12 @@
     ],
     "devGames": [
       {
+        "id": 10786092558,
+        "name": "Operation: Seize The Seas Testing Server",
+        "updated": "2026-12-12T19:45:38.213Z",
+        "created": "2026-12-12T19:45:34.447Z"
+      },
+      {
         "id": 10764157170,
         "name": "Project 2027 Build System Development",
         "updated": "2026-12-08T16:30:38.79Z",
@@ -492,7 +520,7 @@
       {
         "id": 9312735138,
         "name": "Project 2027 Testing Server",
-        "updated": "2026-12-03T15:49:50.337Z",
+        "updated": "2026-12-12T20:15:23.083Z",
         "created": "2025-12-07T01:27:35.37Z"
       },
       {
@@ -590,12 +618,6 @@
         "name": "CptTrxpic's Place Number: 77",
         "updated": "2024-02-22T22:19:18.703Z",
         "created": "2024-02-22T22:19:18.703Z"
-      },
-      {
-        "id": 5638302379,
-        "name": "oh oh its magicccc u knowwwwww",
-        "updated": "2024-02-13T00:34:02.203Z",
-        "created": "2024-02-13T00:33:41.057Z"
       }
     ]
   },
@@ -613,13 +635,13 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-12T18:35:34.425Z"
+    "checkedAt": "2026-12-13T07:00:33.921Z"
   },
   "stats": {
-    "visits": 6599818,
-    "playing": 96,
-    "favs": 36134,
-    "members": 46983,
+    "visits": 6604041,
+    "playing": 36,
+    "favs": 36141,
+    "members": 46990,
     "updated": "2026-12-11T23:16:42.065Z",
     "updatedNote": "under 2 weeks ago",
     "created": "2019-03-13T02:09:35.973Z"
@@ -649,7 +671,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "96 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "36 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -663,15 +685,27 @@
     {
       "id": "group",
       "title": "The Tableboard Studios group is active",
-      "detail": "46,983 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "detail": "46,990 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
       "state": "yes",
       "src": "groups ·v1 members (auto)"
     }
   ],
   "momentum": {
     "since": "2026-12-12",
-    "points": 1,
-    "visits": null,
-    "members": null
+    "points": 2,
+    "visits": {
+      "delta": 4223,
+      "perDay": 4223,
+      "days": 1,
+      "from": 6599818,
+      "to": 6604041
+    },
+    "members": {
+      "delta": 7,
+      "perDay": 7,
+      "days": 1,
+      "from": 46983,
+      "to": 46990
+    }
   }
 }
