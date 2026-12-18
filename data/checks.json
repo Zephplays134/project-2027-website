@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T17:48:58.156Z",
+  "checked_at": "2026-12-18T21:39:30.135Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -68,7 +68,7 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-18T17:48:58.141Z"
+      "checkedAt": "2026-12-18T21:39:30.120Z"
     },
     "project2026": {
       "status": "SHIPPED",
@@ -78,7 +78,7 @@
     "devGroup": {
       "id": 7714371,
       "name": "Tableboard Studios Development",
-      "memberCount": 33,
+      "memberCount": 34,
       "description": "Invite-Only Development group of Tableboard Studios. \nLink to Main Group: https://www.roblox.com/groups/4795028/TableBoard-Studios#!/about \n----------------------------------------------- \n—Work in Progress—\nProject 2027 (Release: TBA)\nCruise Ship Simulator\n\n—Completed Games—\nCruise Line Simulator",
       "universeCount": 50,
       "knownIds": [
@@ -159,7 +159,7 @@
         "name": "Project 2027 Testing Server",
         "description": "The official testing server for Tableboard Studios's newest Maritime Simulator. This game and it's contents are NDA, nothing may be posted publicly without permission from the development team.",
         "price": null,
-        "updated": "2026-12-18T17:48:14.245Z",
+        "updated": "2026-12-18T21:38:55.776Z",
         "created": "2025-12-07T01:27:35.247Z",
         "visits": 74,
         "playing": 0,
@@ -198,9 +198,9 @@
         "name": "Cruise Ship Simulator Testing Server",
         "description": "Coming soon...\nMain Game Link: https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator",
         "price": null,
-        "updated": "2026-12-18T17:47:20.547Z",
+        "updated": "2026-12-18T21:39:12.978Z",
         "created": "2024-04-21T05:03:09.89Z",
-        "visits": 5934,
+        "visits": 5940,
         "playing": 0,
         "favoritedCount": 45,
         "maxPlayers": 30
@@ -212,7 +212,7 @@
           "name": "Project 2027 Testing Server",
           "description": "The official testing server for Tableboard Studios's newest Maritime Simulator. This game and it's contents are NDA, nothing may be posted publicly without permission from the development team.",
           "price": null,
-          "updated": "2026-12-18T17:48:14.245Z",
+          "updated": "2026-12-18T21:38:55.776Z",
           "created": "2025-12-07T01:27:35.247Z",
           "visits": 74,
           "playing": 0,
@@ -619,12 +619,12 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-18T17:48:58.141Z"
+    "checkedAt": "2026-12-18T21:39:30.120Z"
   },
   "stats": {
-    "visits": 6634693,
-    "playing": 50,
-    "favs": 36197,
+    "visits": 6635845,
+    "playing": 64,
+    "favs": 36198,
     "members": 47033,
     "updated": "2026-12-18T16:26:03.277Z",
     "updatedNote": "under 2 weeks ago",
@@ -655,7 +655,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "50 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "64 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -678,11 +678,11 @@
     "since": "2026-12-12",
     "points": 7,
     "visits": {
-      "delta": 34875,
-      "perDay": 5813,
+      "delta": 36027,
+      "perDay": 6005,
       "days": 6,
       "from": 6599818,
-      "to": 6634693
+      "to": 6635845
     },
     "members": {
       "delta": 50,
