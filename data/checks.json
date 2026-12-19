@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T12:58:16.410Z",
+  "checked_at": "2026-12-19T17:31:04.481Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -68,7 +68,7 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-19T12:58:16.395Z"
+      "checkedAt": "2026-12-19T17:31:04.469Z"
     },
     "project2026": {
       "status": "SHIPPED",
@@ -161,36 +161,36 @@
         "price": null,
         "updated": "2026-12-19T12:31:02.146Z",
         "created": "2025-12-07T01:27:35.247Z",
-        "visits": 0,
+        "visits": 74,
         "playing": 0,
-        "favoritedCount": 0,
-        "maxPlayers": 0
+        "favoritedCount": 5,
+        "maxPlayers": 50
       },
       "p2027Build": {
         "id": 10764157170,
         "rootPlaceId": 86392170052784,
         "name": "Project 2027 Build System Development",
-        "description": "",
+        "description": null,
         "price": null,
         "updated": "2026-12-08T16:30:38.624Z",
         "created": "2026-08-28T14:34:24.322Z",
-        "visits": 0,
+        "visits": 32,
         "playing": 0,
-        "favoritedCount": 0,
-        "maxPlayers": 0
+        "favoritedCount": 3,
+        "maxPlayers": 50
       },
       "p2026Dev": {
         "id": 10762906811,
         "rootPlaceId": 119628144738935,
         "name": "P26 Ship Handling Development Place",
-        "description": "",
+        "description": null,
         "price": null,
         "updated": "2026-08-27T15:04:10.578Z",
         "created": "2026-08-26T22:19:19.256Z",
         "visits": 0,
         "playing": 0,
         "favoritedCount": 0,
-        "maxPlayers": 0
+        "maxPlayers": 50
       },
       "cssTesting": {
         "id": 5897327079,
@@ -198,12 +198,12 @@
         "name": "Cruise Ship Simulator Testing Server",
         "description": "Coming soon...\nMain Game Link: https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator",
         "price": null,
-        "updated": "2026-12-19T12:52:43.947Z",
+        "updated": "2026-12-19T13:25:31.319Z",
         "created": "2024-04-21T05:03:09.89Z",
-        "visits": 0,
+        "visits": 5945,
         "playing": 0,
-        "favoritedCount": 0,
-        "maxPlayers": 0
+        "favoritedCount": 45,
+        "maxPlayers": 30
       },
       "discovered2027": [
         {
@@ -214,23 +214,23 @@
           "price": null,
           "updated": "2026-12-19T12:31:02.146Z",
           "created": "2025-12-07T01:27:35.247Z",
-          "visits": 0,
+          "visits": 74,
           "playing": 0,
-          "favoritedCount": 0,
-          "maxPlayers": 0
+          "favoritedCount": 5,
+          "maxPlayers": 50
         },
         {
           "id": 10764157170,
           "rootPlaceId": 86392170052784,
           "name": "Project 2027 Build System Development",
-          "description": "",
+          "description": null,
           "price": null,
           "updated": "2026-12-08T16:30:38.624Z",
           "created": "2026-08-28T14:34:24.322Z",
-          "visits": 0,
+          "visits": 32,
           "playing": 0,
-          "favoritedCount": 0,
-          "maxPlayers": 0
+          "favoritedCount": 3,
+          "maxPlayers": 50
         }
       ]
     },
@@ -619,13 +619,13 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-19T12:58:16.395Z"
+    "checkedAt": "2026-12-19T17:31:04.469Z"
   },
   "stats": {
-    "visits": 0,
-    "playing": 67,
-    "favs": 0,
-    "members": 47040,
+    "visits": 6642083,
+    "playing": 87,
+    "favs": 36207,
+    "members": 47039,
     "updated": "2026-12-18T16:26:03.277Z",
     "updatedNote": "under 2 weeks ago",
     "created": "2019-03-13T02:09:35.973Z"
@@ -655,7 +655,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "67 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "87 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -669,7 +669,7 @@
     {
       "id": "group",
       "title": "The Tableboard Studios group is active",
-      "detail": "47,040 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "detail": "47,039 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
       "state": "yes",
       "src": "groups ·v1 members (auto)"
     }
@@ -678,18 +678,18 @@
     "since": "2026-12-12",
     "points": 8,
     "visits": {
-      "delta": -6599818,
-      "perDay": -942831,
+      "delta": 42265,
+      "perDay": 6038,
       "days": 7,
       "from": 6599818,
-      "to": 0
+      "to": 6642083
     },
     "members": {
-      "delta": 57,
+      "delta": 56,
       "perDay": 8,
       "days": 7,
       "from": 46983,
-      "to": 47040
+      "to": 47039
     }
   }
 }
