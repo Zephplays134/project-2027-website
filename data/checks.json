@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T20:56:02.516Z",
+  "checked_at": "2026-12-19T23:44:48.413Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -68,7 +68,7 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-19T20:56:02.502Z"
+      "checkedAt": "2026-12-19T23:44:48.401Z"
     },
     "project2026": {
       "status": "SHIPPED",
@@ -619,13 +619,13 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-19T20:56:02.502Z"
+    "checkedAt": "2026-12-19T23:44:48.401Z"
   },
   "stats": {
-    "visits": 6643393,
-    "playing": 86,
-    "favs": 36209,
-    "members": 47045,
+    "visits": 6644247,
+    "playing": 48,
+    "favs": 36210,
+    "members": 47047,
     "updated": "2026-12-18T16:26:03.277Z",
     "updatedNote": "under 2 weeks ago",
     "created": "2019-03-13T02:09:35.973Z"
@@ -655,7 +655,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "86 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "48 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -669,7 +669,7 @@
     {
       "id": "group",
       "title": "The Tableboard Studios group is active",
-      "detail": "47,045 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "detail": "47,047 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
       "state": "yes",
       "src": "groups ·v1 members (auto)"
     }
@@ -678,18 +678,18 @@
     "since": "2026-12-12",
     "points": 8,
     "visits": {
-      "delta": 43575,
-      "perDay": 6225,
+      "delta": 44429,
+      "perDay": 6347,
       "days": 7,
       "from": 6599818,
-      "to": 6643393
+      "to": 6644247
     },
     "members": {
-      "delta": 62,
+      "delta": 64,
       "perDay": 9,
       "days": 7,
       "from": 46983,
-      "to": 47045
+      "to": 47047
     }
   }
 }
