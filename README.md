@@ -57,3 +57,10 @@ Connects Roblox Studio to the tracker in both directions.
 ```
 
 The site's **Roblox Studio link** section shows the feed live (a LIVE pill once it exists, WAITING before that), and the on-page helper bot answers studio questions with the same steps. Studio itself cannot write to GitHub, so the file is committed like any other (or ask Fo).
+
+## Addon: music player (Dec 20, 2026)
+
+- A floating 🎵 button (bottom-left, opposite the helper bot) opens the **TBS Music Player**: add audio files from your device with the button or drag & drop, and build a playlist with prev/next/loop, seek bar and volume.
+- **Speed modes**: Nightcore 1.25x (faster and higher-pitched, the classic nightcore sound), Daycore 0.8x, or Original. The speed choice and volume are remembered between visits.
+- **100% local**: audio is played straight from the file picker via object URLs, nothing is uploaded anywhere (GitHub Pages is static, so a playlist lasts for the visit).
+- The helper bot grew a **music intent** — ask it about the player and it opens it for you — and "Open the music player" joined the default chips.

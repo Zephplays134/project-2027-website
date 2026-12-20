@@ -280,6 +280,52 @@
   .chat-in button{background:linear-gradient(135deg,#2b62a8,#1d3f6e);border:1px solid #3a6ea8;color:#fff;
     border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer;font-size:14px}
 
+  /* ---------- music player ---------- */
+  .musicfab{position:fixed;left:20px;bottom:20px;width:58px;height:58px;border-radius:50%;border:1px solid rgba(159,199,255,.45);
+    background:linear-gradient(135deg,#2b62a8,#16345c);color:#fff;font-size:24px;cursor:pointer;z-index:60;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+  .musicfab:hover{transform:scale(1.07)}
+  .musicbox{position:fixed;left:20px;bottom:88px;width:min(350px,calc(100vw - 32px));height:min(500px,72vh);z-index:60;
+    background:linear-gradient(180deg,rgba(16,31,56,.98),rgba(11,21,38,.98));border:1px solid var(--line);border-radius:18px;
+    display:none;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+  .musicbox.open{display:flex}
+  .musicbox.drag{border-color:var(--yes);box-shadow:0 0 0 2px rgba(46,230,168,.4),0 18px 60px rgba(0,0,0,.55)}
+  .mhead{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(159,199,255,.05);
+    font-weight:800;font-size:14px}
+  .mhead button{margin-left:auto;background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer}
+  .mnow{padding:10px 14px 2px;font-size:13px;font-weight:700;color:var(--beam);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mctrls{padding:8px 14px 12px;display:flex;flex-direction:column;gap:9px}
+  .mseekrow input[type=range]{width:100%;accent-color:#9fc7ff;cursor:pointer}
+  .mtime{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);font-variant-numeric:tabular-nums;margin-top:-4px}
+  .mctl{display:flex;align-items:center;justify-content:center;gap:9px}
+  .mctl button{background:rgba(159,199,255,.08);border:1px solid var(--line);color:var(--ink);border-radius:12px;
+    font-size:15px;cursor:pointer;height:38px;min-width:46px;transition:background .15s}
+  .mctl button:hover{background:rgba(159,199,255,.16)}
+  .mctl .mplay{width:56px;font-size:18px;background:linear-gradient(135deg,#2b62a8,#1d3f6e);border-color:#3a6ea8;color:#fff}
+  .mctl .mbtn-on{border-color:rgba(46,230,168,.55);color:var(--yes);background:rgba(46,230,168,.1)}
+  .mvol{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+  .mvol input{flex:1;accent-color:#9fc7ff;cursor:pointer}
+  .mspeed{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .mspeed .mlabel{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--faint)}
+  .mchip{font-size:11.5px;font-weight:700;color:var(--beam);background:rgba(159,199,255,.07);border:1px solid var(--line);
+    border-radius:999px;padding:5px 11px;cursor:pointer}
+  .mchip:hover{background:rgba(159,199,255,.15)}
+  .mchip.mchip-on{background:rgba(46,230,168,.14);color:var(--yes);border-color:rgba(46,230,168,.5)}
+  .mup{display:flex;flex-direction:column;gap:5px}
+  #mupload{background:linear-gradient(135deg,#2b62a8,#1d3f6e);border:1px solid #3a6ea8;color:#fff;border-radius:10px;
+    padding:9px 12px;font-weight:800;cursor:pointer;font-size:13px}
+  #mupload:hover{filter:brightness(1.12)}
+  .mhint{font-size:10.5px;color:var(--faint);line-height:1.45}
+  .mlist{list-style:none;flex:1;overflow-y:auto;border-top:1px solid var(--line);padding:7px;display:flex;flex-direction:column;gap:2px}
+  .mtrack{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;cursor:pointer;font-size:12.5px;color:var(--dim)}
+  .mtrack:hover{background:rgba(159,199,255,.08);color:var(--ink)}
+  .mtrack.on{background:rgba(46,230,168,.1);color:var(--ink)}
+  .mtrack .mdot{width:14px;text-align:center;color:var(--yes);font-size:11px;flex-shrink:0}
+  .mtrack .tn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtrack .tx{background:none;border:none;color:var(--faint);cursor:pointer;font-size:13px;padding:2px 5px;flex-shrink:0}
+  .mtrack .tx:hover{color:var(--no)}
+  .mempty{font-size:12px;color:var(--faint);padding:10px 8px;text-align:center;line-height:1.5}
+
   /* ---------- smart navigation & quick ask ---------- */
   header{flex-wrap:wrap}
   .navlinks{display:flex;align-items:center;gap:14px;margin-left:14px;flex-wrap:wrap}
@@ -918,6 +964,35 @@
     <input id="chatinput" type="text" placeholder="Ask about Project 2027…" autocomplete="off">
     <button id="chatsend">Send</button>
   </div>
+</div>
+
+<div class="musicfab" id="musicfab" title="TBS music player">🎵</div>
+<div class="musicbox" id="musicbox" role="dialog" aria-label="TBS music player">
+  <div class="mhead"><span>🎵 TBS Music Player</span><button id="musicclose" aria-label="Close music player">✕</button></div>
+  <div class="mnow" id="mnow">Nothing playing</div>
+  <audio id="maudio" preload="metadata"></audio>
+  <div class="mctrls">
+    <div class="mseekrow"><input type="range" id="mseek" min="0" max="1000" value="0" step="1" aria-label="Seek"></div>
+    <div class="mtime"><span id="mcur">0:00</span><span id="mdur">0:00</span></div>
+    <div class="mctl">
+      <button id="mprev" title="Previous track">⏮</button>
+      <button id="mplay" class="mplay" title="Play or pause">▶</button>
+      <button id="mnext" title="Next track">⏭</button>
+      <button id="mloop" title="Loop the playlist">🔁</button>
+    </div>
+    <div class="mvol"><span>🔈</span><input type="range" id="mvol" min="0" max="100" value="80" aria-label="Volume"></div>
+    <div class="mspeed" id="mspeed"><span class="mlabel">SPEED</span>
+      <button class="mchip" data-mode="original">Original</button>
+      <button class="mchip" data-mode="nightcore">Nightcore 1.25x</button>
+      <button class="mchip" data-mode="daycore">Daycore 0.8x</button>
+    </div>
+    <div class="mup">
+      <input type="file" id="mfile" accept="audio/*" multiple hidden>
+      <button id="mupload">＋ Add music from your device</button>
+      <span class="mhint">or drop audio files anywhere on this panel · files stay on your device, nothing is uploaded anywhere</span>
+    </div>
+  </div>
+  <ul class="mlist" id="mlist"></ul>
 </div>
 
 <script>
@@ -2195,7 +2270,8 @@ const DEFAULT_CHIPS = [
   "How many devs & how old is the server?",
   "How fast is the studio growing?",
   "Connect Roblox Studio",
-  "What's the answer right now?"
+  "What's the answer right now?",
+  "Open the music player"
 ];
 
 function editDist(a, b){
@@ -2229,7 +2305,8 @@ const INTENT_DICT = {
   maybe: ['maybe'],
   noMeaning: ['what does no','meaning of no'],
   release: ['when','release','date','come out','launch','countdown','2027 begins','days left'],
-  teaser: ['teaser','video','lighthouse','trailer','music'],
+  teaser: ['teaser','video','lighthouse','trailer','teaser music'],
+  music: ['music','music player','nightcore','daycore','song','songs','audio','playlist'],
   play: ['play','try','playable','link','join game'],
   stats: ['stat','stats','visits','favorites','active','playing','numbers','cruise ship simulator','css'],
   growth: ['growth','growing','momentum','trend','how fast','velocity'],
@@ -2315,6 +2392,10 @@ function renderIntentSection(intent){
       return `**Release Date:** **TBA (2027)** — no month, day, or season is announced yet. **${document.getElementById('cdays').textContent} days** remain until January 1, 2027.`;
     case 'teaser':
       return '**Dec 11 Teaser:** A 6-second video posted by Bryce_TBS showing a lighthouse in fog sweeping its beam over the sea with the TABLEBOARD STUDIOS title and music. It plays right on this page.';
+    case 'music': {
+      if (typeof window.__openMusic === 'function') { try{ window.__openMusic(); }catch(e){} }
+      return "**Music player:** right on this page — the **\ud83c\udfb5 button at the bottom-left**. Add audio files from your device (button or drag & drop), build a playlist, then pick a speed: **Nightcore 1.25x** (faster and higher-pitched, the classic sound), **Daycore 0.8x**, or **Original**. Everything plays in your browser, nothing is uploaded anywhere.";
+    }
     case 'play':
       return TS_LIVE.autoReady
         ? `**Can you play yet?** **YES!** Automatic detection confirms Project 2027 is ready (${TS_LIVE.readinessReason}).`
@@ -2337,6 +2418,7 @@ function smartChipsFor(intents){
   if (intents.includes('price')) return ["What is the build status?", "Compare Project 2026 and 2027", "Can I play it yet?"];
   if (intents.includes('contents')) return ["What are the server specs?", "How many devs are in the dev group?", "What is the build status?"];
   if (intents.includes('updatedToday') || intents.includes('testServer')) return ["What are the server specs?", "How old is the testing server?", "What's the answer right now?"];
+  if (intents.includes('music')) return ["What is the teaser video?", "What's the answer right now?", "Compare Project 2026 and 2027"];
   return DEFAULT_CHIPS;
 }
 
@@ -2659,6 +2741,153 @@ loadStudioFeed().catch(function(){});
     }
     setTimeout(function(){ b.textContent = 'Copy the bridge code'; }, 2500);
   });
+})();
+</script>
+<script>
+(function(){
+  const fab=document.getElementById('musicfab'), box=document.getElementById('musicbox'), closeBtn=document.getElementById('musicclose');
+  const audio=document.getElementById('maudio');
+  const listEl=document.getElementById('mlist'), fileIn=document.getElementById('mfile'), uploadBtn=document.getElementById('mupload');
+  const playBtn=document.getElementById('mplay'), prevBtn=document.getElementById('mprev'), nextBtn=document.getElementById('mnext'), loopBtn=document.getElementById('mloop');
+  const seek=document.getElementById('mseek'), curEl=document.getElementById('mcur'), durEl=document.getElementById('mdur');
+  const vol=document.getElementById('mvol'), nowEl=document.getElementById('mnow'), speedWrap=document.getElementById('mspeed');
+
+  const MODES={ original:{rate:1}, nightcore:{rate:1.25}, daycore:{rate:0.8} };
+  let tracks=[], cur=-1, loop=true, seekDrag=false;
+
+  let modeName='nightcore';
+  try{ const s=localStorage.getItem('p27-music-mode'); if(s&&MODES[s]) modeName=s; }catch(e){}
+  try{ const v=localStorage.getItem('p27-music-vol'); if(v!==null) vol.value=v; }catch(e){}
+  audio.volume=vol.value/100;
+
+  function applyMode(){
+    const m=MODES[modeName];
+    audio.playbackRate=m.rate;
+    const keep=(modeName==='original');
+    if('preservesPitch' in audio) audio.preservesPitch=keep;
+    if('mozPreservesPitch' in audio) audio.mozPreservesPitch=keep;
+    if('webkitPreservesPitch' in audio) audio.webkitPreservesPitch=keep;
+    speedWrap.querySelectorAll('.mchip').forEach(b=>b.classList.toggle('mchip-on', b.dataset.mode===modeName));
+    try{ localStorage.setItem('p27-music-mode', modeName); }catch(e){}
+  }
+
+  function fmt(s){ if(!isFinite(s)||s<0) s=0; const m=Math.floor(s/60), r=Math.floor(s%60); return m+':'+String(r).padStart(2,'0'); }
+
+  function render(){
+    listEl.innerHTML='';
+    if(!tracks.length){
+      const li=document.createElement('li');
+      li.className='mempty';
+      li.textContent='No tracks yet. Add music above or drop files here.';
+      listEl.appendChild(li);
+      return;
+    }
+    tracks.forEach((t,i)=>{
+      const li=document.createElement('li');
+      li.className='mtrack'+(i===cur?' on':'');
+      const dot=document.createElement('span');
+      dot.className='mdot';
+      dot.textContent=(i===cur&&!audio.paused)?'♪':'';
+      const tn=document.createElement('span');
+      tn.className='tn';
+      tn.textContent=t.name;
+      tn.title=t.name;
+      const tx=document.createElement('button');
+      tx.className='tx'; tx.textContent='✕'; tx.title='Remove from playlist';
+      tx.addEventListener('click', ev=>{ ev.stopPropagation(); removeTrack(i); });
+      li.append(dot,tn,tx);
+      li.addEventListener('click', ()=>playAt(i));
+      listEl.appendChild(li);
+    });
+  }
+
+  function playAt(i){
+    if(i<0||i>=tracks.length) return;
+    cur=i;
+    audio.src=tracks[i].url;
+    nowEl.textContent='▶ '+tracks[i].name;
+    audio.play().catch(()=>{ nowEl.textContent='Tap ▶ to play (the browser blocked autoplay)'; });
+    render();
+  }
+
+  function addFiles(files){
+    let added=0;
+    for(const f of files){
+      const ok=(f.type&&f.type.startsWith('audio/'))||/\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|webm|mp4)$/i.test(f.name);
+      if(!ok) continue;
+      tracks.push({ name:f.name.replace(/\.[^.]+$/,''), url:URL.createObjectURL(f) });
+      added++;
+    }
+    if(added){ render(); if(cur<0) playAt(0); }
+  }
+
+  function removeTrack(i){
+    const wasCur=(i===cur);
+    try{ URL.revokeObjectURL(tracks[i].url); }catch(e){}
+    tracks.splice(i,1);
+    if(!tracks.length){ stopAll(); return; }
+    if(wasCur) playAt(Math.min(i,tracks.length-1));
+    else{ if(i<cur) cur--; render(); }
+  }
+
+  function stopAll(){
+    audio.pause();
+    audio.removeAttribute('src');
+    try{ audio.load(); }catch(e){}
+    cur=-1; nowEl.textContent='Nothing playing';
+    durEl.textContent='0:00'; curEl.textContent='0:00'; seek.value=0;
+    render();
+  }
+
+  function nextTrack(auto){
+    if(!tracks.length) return;
+    if(cur+1<tracks.length) playAt(cur+1);
+    else if(loop) playAt(0);
+    else if(auto) stopAll();
+  }
+  function prevTrack(){
+    if(!tracks.length) return;
+    if(audio.currentTime>3){ audio.currentTime=0; return; }
+    playAt((cur-1+tracks.length)%tracks.length);
+  }
+
+  playBtn.addEventListener('click',()=>{
+    if(!tracks.length){ fileIn.click(); return; }
+    if(cur<0){ playAt(0); return; }
+    if(audio.paused) audio.play().catch(()=>{});
+    else audio.pause();
+  });
+  nextBtn.addEventListener('click',()=>nextTrack(false));
+  prevBtn.addEventListener('click',prevTrack);
+  loopBtn.addEventListener('click',()=>{ loop=!loop; loopBtn.classList.toggle('mbtn-on',loop); });
+  loopBtn.classList.add('mbtn-on');
+
+  audio.addEventListener('play',()=>{ playBtn.textContent='⏸'; render(); });
+  audio.addEventListener('pause',()=>{ playBtn.textContent='▶'; render(); });
+  audio.addEventListener('ended',()=>nextTrack(true));
+  audio.addEventListener('loadedmetadata',()=>{ durEl.textContent=fmt(audio.duration); });
+  audio.addEventListener('error',()=>{ if(tracks.length&&cur>=0) nowEl.textContent='That file could not be played in this browser'; });
+  audio.addEventListener('timeupdate',()=>{
+    if(!seekDrag&&audio.duration) seek.value=Math.round(audio.currentTime/audio.duration*1000);
+    curEl.textContent=fmt(audio.currentTime);
+  });
+  seek.addEventListener('input',()=>{ seekDrag=true; if(audio.duration) audio.currentTime=seek.value/1000*audio.duration; });
+  seek.addEventListener('change',()=>{ seekDrag=false; });
+  vol.addEventListener('input',()=>{ audio.volume=vol.value/100; try{ localStorage.setItem('p27-music-vol', vol.value); }catch(e){} });
+
+  uploadBtn.addEventListener('click',()=>fileIn.click());
+  fileIn.addEventListener('change',()=>{ addFiles(fileIn.files); fileIn.value=''; });
+
+  ['dragover','dragenter'].forEach(ev=>box.addEventListener(ev,e=>{ e.preventDefault(); box.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev=>box.addEventListener(ev,e=>{ e.preventDefault(); box.classList.remove('drag'); }));
+  box.addEventListener('drop',e=>{ if(e.dataTransfer&&e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+
+  fab.addEventListener('click',()=>box.classList.toggle('open'));
+  closeBtn.addEventListener('click',()=>box.classList.remove('open'));
+  window.__openMusic=function(){ box.classList.add('open'); };
+
+  applyMode();
+  render();
 })();
 </script>
 </body>
