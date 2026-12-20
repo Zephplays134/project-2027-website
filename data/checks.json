@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20T15:36:10.454Z",
+  "checked_at": "2026-12-20T19:49:19.208Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -68,7 +68,7 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-20T15:36:10.438Z"
+      "checkedAt": "2026-12-20T19:49:19.194Z"
     },
     "project2026": {
       "status": "SHIPPED",
@@ -161,7 +161,7 @@
         "price": null,
         "updated": "2026-12-19T12:31:02.146Z",
         "created": "2025-12-07T01:27:35.247Z",
-        "visits": 74,
+        "visits": 76,
         "playing": 0,
         "favoritedCount": 5,
         "maxPlayers": 50
@@ -198,9 +198,9 @@
         "name": "Cruise Ship Simulator Testing Server",
         "description": "Coming soon...\nMain Game Link: https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator",
         "price": null,
-        "updated": "2026-12-20T15:02:00.225Z",
+        "updated": "2026-12-20T16:44:01.871Z",
         "created": "2024-04-21T05:03:09.89Z",
-        "visits": 5948,
+        "visits": 5951,
         "playing": 0,
         "favoritedCount": 45,
         "maxPlayers": 30
@@ -214,7 +214,7 @@
           "price": null,
           "updated": "2026-12-19T12:31:02.146Z",
           "created": "2025-12-07T01:27:35.247Z",
-          "visits": 74,
+          "visits": 76,
           "playing": 0,
           "favoritedCount": 5,
           "maxPlayers": 50
@@ -619,13 +619,13 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-20T15:36:10.438Z"
+    "checkedAt": "2026-12-20T19:49:19.194Z"
   },
   "stats": {
-    "visits": 6648731,
-    "playing": 70,
-    "favs": 36216,
-    "members": 47046,
+    "visits": 6650374,
+    "playing": 83,
+    "favs": 36219,
+    "members": 47045,
     "updated": "2026-12-20T13:44:29.974Z",
     "updatedNote": "under 2 weeks ago",
     "created": "2019-03-13T02:09:35.973Z"
@@ -655,7 +655,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "70 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "83 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -669,7 +669,7 @@
     {
       "id": "group",
       "title": "The Tableboard Studios group is active",
-      "detail": "47,046 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "detail": "47,045 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
       "state": "yes",
       "src": "groups ·v1 members (auto)"
     }
@@ -678,18 +678,18 @@
     "since": "2026-12-12",
     "points": 9,
     "visits": {
-      "delta": 48913,
-      "perDay": 6114,
+      "delta": 50556,
+      "perDay": 6320,
       "days": 8,
       "from": 6599818,
-      "to": 6648731
+      "to": 6650374
     },
     "members": {
-      "delta": 63,
+      "delta": 62,
       "perDay": 8,
       "days": 8,
       "from": 46983,
-      "to": 47046
+      "to": 47045
     }
   }
 }
