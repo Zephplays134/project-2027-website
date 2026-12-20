@@ -57,3 +57,11 @@ Connects Roblox Studio to the tracker in both directions.
 ```
 
 The site's **Roblox Studio link** section shows the feed live (a LIVE pill once it exists, WAITING before that), and the on-page helper bot answers studio questions with the same steps. Studio itself cannot write to GitHub, so the file is committed like any other (or ask Fo).
+
+## Addon: safety systems & major revamp (Dec 13, 2026)
+
+Three changes land together.
+
+- **New bulletin section** (`#sec-bulletin`, nav link **Bulletin**): the forwarded Dec 13 studio post, "Safety systems, rebuilt — and our biggest revamp yet." Two side-by-side panels — the new safety stack (alarm suite v2, damage control, muster & evacuation, fire suppression) and what the revamp changes (one ship console, new damage & stability model, Build System integration, readability pass) — flagged **ANNOUNCED / NOT SHIPPED / STILL NDA**, with an explicit note on what the tracker can actually verify. Also in the dated news feed and the 2026 → 2027 comparison table.
+- **Visual revamp ("Harbor Chart")**: warm graphite surfaces, amber and sea-glass accents, serif headlines with monospace section eyebrows and numbered sections, a sticky header rail, a chart-grid backdrop and a sharpened card/control geometry. Presentation only — every check, answer rule and live number behaves exactly as before.
+- **Tracker safety hardening**: a data-health strip under the search bar states plainly whether values are live, read from the 24-hour last-known cache, or unavailable (and reacts to the browser going offline); the server sends `X-Content-Type-Options` and `Referrer-Policy` headers, rate-limits the `/api/` proxy routes per IP (180 requests/minute, HTTP 429 with `Retry-After`), and bounds the place-check cache. The footer now states the privacy position: no accounts, no ads, no analytics cookies.
