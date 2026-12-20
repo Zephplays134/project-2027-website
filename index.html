@@ -307,6 +307,7 @@
   .mvol input{flex:1;accent-color:#9fc7ff;cursor:pointer}
   .mspeed{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .mspeed .mlabel{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--faint)}
+  .mrate{font-size:11px;font-weight:800;color:var(--yes)}
   .mchip{font-size:11.5px;font-weight:700;color:var(--beam);background:rgba(159,199,255,.07);border:1px solid var(--line);
     border-radius:999px;padding:5px 11px;cursor:pointer}
   .mchip:hover{background:rgba(159,199,255,.15)}
@@ -981,7 +982,7 @@
       <button id="mloop" title="Loop the playlist">🔁</button>
     </div>
     <div class="mvol"><span>🔈</span><input type="range" id="mvol" min="0" max="100" value="80" aria-label="Volume"></div>
-    <div class="mspeed" id="mspeed"><span class="mlabel">SPEED</span>
+    <div class="mspeed" id="mspeed"><span class="mlabel">SPEED</span><span class="mrate" id="mrate"></span>
       <button class="mchip" data-mode="original">Original</button>
       <button class="mchip" data-mode="nightcore">Nightcore 1.25x</button>
       <button class="mchip" data-mode="daycore">Daycore 0.8x</button>
@@ -2750,7 +2751,7 @@ loadStudioFeed().catch(function(){});
   const listEl=document.getElementById('mlist'), fileIn=document.getElementById('mfile'), uploadBtn=document.getElementById('mupload');
   const playBtn=document.getElementById('mplay'), prevBtn=document.getElementById('mprev'), nextBtn=document.getElementById('mnext'), loopBtn=document.getElementById('mloop');
   const seek=document.getElementById('mseek'), curEl=document.getElementById('mcur'), durEl=document.getElementById('mdur');
-  const vol=document.getElementById('mvol'), nowEl=document.getElementById('mnow'), speedWrap=document.getElementById('mspeed');
+  const vol=document.getElementById('mvol'), nowEl=document.getElementById('mnow'), speedWrap=document.getElementById('mspeed'), mrate=document.getElementById('mrate');
 
   const MODES={ original:{rate:1}, nightcore:{rate:1.25}, daycore:{rate:0.8} };
   let tracks=[], cur=-1, loop=true, seekDrag=false;
@@ -2768,6 +2769,7 @@ loadStudioFeed().catch(function(){});
     if('mozPreservesPitch' in audio) audio.mozPreservesPitch=keep;
     if('webkitPreservesPitch' in audio) audio.webkitPreservesPitch=keep;
     speedWrap.querySelectorAll('.mchip').forEach(b=>b.classList.toggle('mchip-on', b.dataset.mode===modeName));
+    mrate.textContent = m.rate===1 ? '' : m.rate+'x';
     try{ localStorage.setItem('p27-music-mode', modeName); }catch(e){}
   }
 
@@ -2805,6 +2807,7 @@ loadStudioFeed().catch(function(){});
     if(i<0||i>=tracks.length) return;
     cur=i;
     audio.src=tracks[i].url;
+    applyMode();
     nowEl.textContent='▶ '+tracks[i].name;
     audio.play().catch(()=>{ nowEl.textContent='Tap ▶ to play (the browser blocked autoplay)'; });
     render();
@@ -2865,7 +2868,8 @@ loadStudioFeed().catch(function(){});
   audio.addEventListener('play',()=>{ playBtn.textContent='⏸'; render(); });
   audio.addEventListener('pause',()=>{ playBtn.textContent='▶'; render(); });
   audio.addEventListener('ended',()=>nextTrack(true));
-  audio.addEventListener('loadedmetadata',()=>{ durEl.textContent=fmt(audio.duration); });
+  audio.addEventListener('loadedmetadata',()=>{ durEl.textContent=fmt(audio.duration); applyMode(); });
+  audio.addEventListener('ratechange',()=>{ mrate.textContent = audio.playbackRate===1 ? '' : (Math.round(audio.playbackRate*100)/100)+'x'; });
   audio.addEventListener('error',()=>{ if(tracks.length&&cur>=0) nowEl.textContent='That file could not be played in this browser'; });
   audio.addEventListener('timeupdate',()=>{
     if(!seekDrag&&audio.duration) seek.value=Math.round(audio.currentTime/audio.duration*1000);
