@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T16:30:30.674Z",
+  "checked_at": "2026-12-22T21:50:00.836Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -68,7 +68,7 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-22T16:30:30.655Z"
+      "checkedAt": "2026-12-22T21:50:00.820Z"
     },
     "project2026": {
       "status": "SHIPPED",
@@ -198,9 +198,9 @@
         "name": "Cruise Ship Simulator Testing Server",
         "description": "Coming soon...\nMain Game Link: https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator",
         "price": null,
-        "updated": "2026-12-22T16:16:08.047Z",
+        "updated": "2026-12-22T20:23:48.853Z",
         "created": "2024-04-21T05:03:09.89Z",
-        "visits": 5955,
+        "visits": 5961,
         "playing": 0,
         "favoritedCount": 45,
         "maxPlayers": 30
@@ -619,13 +619,13 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-22T16:30:30.655Z"
+    "checkedAt": "2026-12-22T21:50:00.820Z"
   },
   "stats": {
-    "visits": 6662943,
-    "playing": 80,
-    "favs": 36254,
-    "members": 47071,
+    "visits": 6665052,
+    "playing": 53,
+    "favs": 36255,
+    "members": 47072,
     "updated": "2026-12-20T13:44:29.974Z",
     "updatedNote": "under 2 weeks ago",
     "created": "2019-03-13T02:09:35.973Z"
@@ -655,7 +655,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "80 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "53 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -669,7 +669,7 @@
     {
       "id": "group",
       "title": "The Tableboard Studios group is active",
-      "detail": "47,071 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "detail": "47,072 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
       "state": "yes",
       "src": "groups ·v1 members (auto)"
     }
@@ -678,18 +678,18 @@
     "since": "2026-12-12",
     "points": 11,
     "visits": {
-      "delta": 63125,
-      "perDay": 6313,
+      "delta": 65234,
+      "perDay": 6523,
       "days": 10,
       "from": 6599818,
-      "to": 6662943
+      "to": 6665052
     },
     "members": {
-      "delta": 88,
+      "delta": 89,
       "perDay": 9,
       "days": 10,
       "from": 46983,
-      "to": 47071
+      "to": 47072
     }
   }
 }
