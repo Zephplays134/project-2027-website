@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T01:58:25.836Z",
+  "checked_at": "2026-12-23T08:40:00.253Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -68,7 +68,7 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-23T01:58:25.821Z"
+      "checkedAt": "2026-12-23T08:40:00.234Z"
     },
     "project2026": {
       "status": "SHIPPED",
@@ -619,12 +619,12 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-23T01:58:25.821Z"
+    "checkedAt": "2026-12-23T08:40:00.234Z"
   },
   "stats": {
-    "visits": 6666322,
-    "playing": 53,
-    "favs": 36257,
+    "visits": 6667747,
+    "playing": 26,
+    "favs": 36263,
     "members": 47076,
     "updated": "2026-12-20T13:44:29.974Z",
     "updatedNote": "under 2 weeks ago",
@@ -655,7 +655,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "53 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "26 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -678,11 +678,11 @@
     "since": "2026-12-12",
     "points": 12,
     "visits": {
-      "delta": 66504,
-      "perDay": 6046,
+      "delta": 67929,
+      "perDay": 6175,
       "days": 11,
       "from": 6599818,
-      "to": 6666322
+      "to": 6667747
     },
     "members": {
       "delta": 93,
