@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T21:50:00.836Z",
+  "checked_at": "2026-12-23T01:58:25.836Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -68,7 +68,7 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-22T21:50:00.820Z"
+      "checkedAt": "2026-12-23T01:58:25.821Z"
     },
     "project2026": {
       "status": "SHIPPED",
@@ -200,7 +200,7 @@
         "price": null,
         "updated": "2026-12-22T20:23:48.853Z",
         "created": "2024-04-21T05:03:09.89Z",
-        "visits": 5961,
+        "visits": 5962,
         "playing": 0,
         "favoritedCount": 45,
         "maxPlayers": 30
@@ -619,13 +619,13 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-22T21:50:00.820Z"
+    "checkedAt": "2026-12-23T01:58:25.821Z"
   },
   "stats": {
-    "visits": 6665052,
+    "visits": 6666322,
     "playing": 53,
-    "favs": 36255,
-    "members": 47072,
+    "favs": 36257,
+    "members": 47076,
     "updated": "2026-12-20T13:44:29.974Z",
     "updatedNote": "under 2 weeks ago",
     "created": "2019-03-13T02:09:35.973Z"
@@ -669,27 +669,27 @@
     {
       "id": "group",
       "title": "The Tableboard Studios group is active",
-      "detail": "47,072 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "detail": "47,076 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
       "state": "yes",
       "src": "groups ·v1 members (auto)"
     }
   ],
   "momentum": {
     "since": "2026-12-12",
-    "points": 11,
+    "points": 12,
     "visits": {
-      "delta": 65234,
-      "perDay": 6523,
-      "days": 10,
+      "delta": 66504,
+      "perDay": 6046,
+      "days": 11,
       "from": 6599818,
-      "to": 6665052
+      "to": 6666322
     },
     "members": {
-      "delta": 89,
-      "perDay": 9,
-      "days": 10,
+      "delta": 93,
+      "perDay": 8,
+      "days": 11,
       "from": 46983,
-      "to": 47072
+      "to": 47076
     }
   }
 }
