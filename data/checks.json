@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T01:44:58.338Z",
+  "checked_at": "2026-12-24T08:22:35.315Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -68,11 +68,11 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-24T01:44:58.325Z"
+      "checkedAt": "2026-12-24T08:22:35.296Z"
     },
     "project2026": {
       "status": "SHIPPED",
-      "detail": "No separate public Project 2026 testing server is active across the 43 group universes — Project 2026 (Spirit class & Safety Systems) has shipped into Cruise Ship Simulator (updated Dec 20, 2026). 4 older test places on the group remain inactive.",
+      "detail": "No separate public Project 2026 testing server is active across the 43 group universes — Project 2026 (Spirit class & Safety Systems) has shipped into Cruise Ship Simulator (updated Dec 24, 2026). 4 older test places on the group remain inactive.",
       "legacyTestCount": 4
     },
     "devGroup": {
@@ -198,9 +198,9 @@
         "name": "Cruise Ship Simulator Testing Server",
         "description": "Coming soon...\nMain Game Link: https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator",
         "price": null,
-        "updated": "2026-12-24T01:34:46.435Z",
+        "updated": "2026-12-24T05:26:17.666Z",
         "created": "2024-04-21T05:03:09.89Z",
-        "visits": 5970,
+        "visits": 5984,
         "playing": 0,
         "favoritedCount": 45,
         "maxPlayers": 30
@@ -619,14 +619,14 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-24T01:44:58.325Z"
+    "checkedAt": "2026-12-24T08:22:35.296Z"
   },
   "stats": {
-    "visits": 6673191,
-    "playing": 50,
-    "favs": 36282,
+    "visits": 6674736,
+    "playing": 33,
+    "favs": 36290,
     "members": 47081,
-    "updated": "2026-12-20T13:44:29.974Z",
+    "updated": "2026-12-24T04:49:31.022Z",
     "updatedNote": "under 2 weeks ago",
     "created": "2019-03-13T02:09:35.973Z"
   },
@@ -648,14 +648,14 @@
     {
       "id": "active",
       "title": "The studio is actively building",
-      "detail": "Cruise Ship Simulator last updated Dec 20, 2026 — under two weeks ago, the studio is actively building.",
+      "detail": "Cruise Ship Simulator last updated Dec 24, 2026 — under two weeks ago, the studio is actively building.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "50 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "33 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -678,11 +678,11 @@
     "since": "2026-12-12",
     "points": 13,
     "visits": {
-      "delta": 73373,
-      "perDay": 6114,
+      "delta": 74918,
+      "perDay": 6243,
       "days": 12,
       "from": 6599818,
-      "to": 6673191
+      "to": 6674736
     },
     "members": {
       "delta": 98,
