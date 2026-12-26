@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-26T15:05:13.478Z",
+  "updated": "2026-12-26T19:34:14.275Z",
   "events": [
+    {
+      "at": "2026-12-26T19:34:14.275Z",
+      "kind": "milestone",
+      "text": "Cruise Ship Simulator passed 6,700,000 visits."
+    },
     {
       "at": "2026-12-19T17:31:04.481Z",
       "kind": "milestone",
