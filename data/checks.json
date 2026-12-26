@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T01:31:21.081Z",
+  "checked_at": "2026-12-26T08:14:48.957Z",
   "runner": "github-actions",
   "answer": "YES",
   "yesCount": 6,
@@ -68,7 +68,7 @@
         "descriptionHasGameLink": false,
         "ndaDroppedAndServersLive": false
       },
-      "checkedAt": "2026-12-26T01:31:21.066Z"
+      "checkedAt": "2026-12-26T08:14:48.943Z"
     },
     "project2026": {
       "status": "SHIPPED",
@@ -249,7 +249,7 @@
       {
         "id": 5897329101,
         "name": "(REALISM UPDATE!) Cruise Ship Simulator",
-        "updated": "2026-12-24T14:58:03.935Z"
+        "updated": "2026-12-24T14:58:03.937Z"
       },
       {
         "id": 5611050190,
@@ -619,13 +619,13 @@
       "descriptionHasGameLink": false,
       "ndaDroppedAndServersLive": false
     },
-    "checkedAt": "2026-12-26T01:31:21.066Z"
+    "checkedAt": "2026-12-26T08:14:48.943Z"
   },
   "stats": {
-    "visits": 6693652,
-    "playing": 91,
-    "favs": 36323,
-    "members": 47106,
+    "visits": 6696414,
+    "playing": 39,
+    "favs": 36327,
+    "members": 47109,
     "updated": "2026-12-25T16:34:10.763Z",
     "updatedNote": "under 2 weeks ago",
     "created": "2019-03-13T02:09:35.973Z"
@@ -655,7 +655,7 @@
     {
       "id": "community",
       "title": "Players are on right now",
-      "detail": "91 players in Cruise Ship Simulator on this automatic run — the community is live.",
+      "detail": "39 players in Cruise Ship Simulator on this automatic run — the community is live.",
       "state": "yes",
       "src": "games ·v1 (auto)"
     },
@@ -669,7 +669,7 @@
     {
       "id": "group",
       "title": "The Tableboard Studios group is active",
-      "detail": "47,106 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
+      "detail": "47,109 members in the Tableboard Studios Roblox group, founded Mar 13, 2019 — an active studio with the audience ready for its next project.",
       "state": "yes",
       "src": "groups ·v1 members (auto)"
     }
@@ -678,18 +678,18 @@
     "since": "2026-12-12",
     "points": 15,
     "visits": {
-      "delta": 93834,
-      "perDay": 6702,
+      "delta": 96596,
+      "perDay": 6900,
       "days": 14,
       "from": 6599818,
-      "to": 6693652
+      "to": 6696414
     },
     "members": {
-      "delta": 123,
+      "delta": 126,
       "perDay": 9,
       "days": 14,
       "from": 46983,
-      "to": 47106
+      "to": 47109
     }
   }
 }
